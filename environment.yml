@@ -1,0 +1,13 @@
+name: shadow-demo
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy>=1.23
+  - rasterio>=1.3
+  - pyproj>=3.4
+  - pytorch
+  - pip
+  - pip:
+      # Install your private compiled core wheel manually after creating the env:
+      # pip install wheels/shadow_core-0.1.0-<python>-<platform>.whl

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shadow-demo-public"
+version = "0.1.0"
+description = "Public demo wrapper for single-time terrain/building shadow simulation using a private compiled core."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+    "rasterio>=1.3",
+    "pyproj>=3.4",
+]
+authors = [{name = "Shadow Simulation Project"}]
+license = {text = "Research demo only; no open-source license granted."}
+
+[project.scripts]
+shadow-demo = "shadow_demo.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
