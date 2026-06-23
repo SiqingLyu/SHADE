@@ -1,8 +1,6 @@
-# Private Shadow Core Wheel Staging Directory
+# Shadow Core Wheel Directory
 
-Wheel files are intentionally not committed to this public source repository.
-
-Download a matching `shadow_core-*.whl` asset from the GitHub Release page or obtain it from the project owner, then place it in this directory before running the demo locally.
+Download a matching `shadow_core-*.whl` asset from the GitHub Release page, then place it in this directory before running the demo locally.
 
 Example filename pattern:
 
@@ -36,5 +34,3 @@ shadow = project_shadows_graphical(
     return_envelope=False,
 )
 ```
-
-Do not commit wheel files, private source code, build scripts, `.pyx`, `.c`, `.cpp`, or `.cu` files to the public source repository.

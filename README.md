@@ -2,28 +2,21 @@
 
 This is a public demo repository for single-time shadow simulation over DEM or DSM height rasters. The repository contains the runnable demo wrapper, raster IO, solar-position utilities, command-line scripts, real sample inputs, and expected outputs.
 
-The core shadow projection algorithm is not open sourced in this repository. It must be installed separately as a precompiled `shadow_core` wheel.
+The projection engine is distributed separately as a precompiled `shadow_core` wheel. Download the wheel from the project release assets before running the demo.
 
 ## What Is Included
 
 - Command-line demo for a single timestamp.
 - Raster reading, NoData handling, CRS handling, pixel-size estimation, and GeoTIFF output.
 - NOAA-style solar position and sun-vector utilities.
-- A stable interface to the private compiled core.
+- A stable interface to the compiled `shadow_core` package.
 - Two real demo samples:
   - A terrain DEM near lon/lat 117.5, 27.3.
   - A JAX_355 DSM sample that includes building heights.
 - Expected simulation outputs for both samples.
 - Timing JSON output for reproducibility and debugging.
 
-## What Is Not Included
-
-- Core shadow projection source code.
-- Private build scripts such as `setup.py` or `prepare_core.py`.
-- `private_src/` or `shadow_core_windows_builder_private/`.
-- GPU projection internals, height-layering logic, scatter/gather internals, or other implementation details that could reveal the core algorithm.
-
-The public code calls the closed core only through:
+The demo calls the compiled projection package through:
 
 ```python
 from shadow_core import project_shadows_graphical
@@ -32,7 +25,7 @@ from shadow_core import project_shadows_graphical
 ## Repository Layout
 
 ```text
-shadow_demo_github_public/
+SHADE/
 |-- README.md
 |-- LICENSE.md
 |-- requirements.txt
@@ -47,8 +40,7 @@ shadow_demo_github_public/
 |   `-- sample_metadata.json
 |-- docs/
 |   |-- CORE_API.md
-|   |-- INPUT_SPEC.md
-|   `-- GITHUB_RELEASE_CHECKLIST.md
+|   `-- INPUT_SPEC.md
 |-- examples/
 |   |-- run_demo_windows.bat
 |   `-- run_demo_linux.sh
@@ -85,7 +77,7 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-Install the private core wheel after the public dependencies are ready. Wheel files are not committed to this source repository; download the matching `shadow_core-*.whl` asset from the GitHub Release page or obtain it from the project owner, then place it in `wheels/`.
+Install the compiled core wheel after the public dependencies are ready. Download the matching `shadow_core-*.whl` asset from the GitHub Release page, then place it in `wheels/`.
 
 ```bash
 pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
@@ -97,7 +89,7 @@ Example after downloading a matching wheel from a Release:
 pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
 ```
 
-The exact wheel tag must match the local Python version, operating system, CPU architecture, and any CUDA/PyTorch requirements used by the private build.
+The exact wheel tag must match the local Python version, operating system, CPU architecture, and CUDA/PyTorch environment.
 
 Check the environment:
 
@@ -174,7 +166,7 @@ The demo writes a single-band `uint8` GeoTIFF:
 255 = nodata / invalid
 ```
 
-The private core returns the opposite internal binary convention:
+The compiled core returns the opposite binary convention:
 
 ```text
 1 = shadow
@@ -191,23 +183,12 @@ For geographic CRS inputs such as EPSG:4326, the demo estimates meter-scale pixe
 
 More details are in [docs/INPUT_SPEC.md](docs/INPUT_SPEC.md).
 
-## Private Core API
+## Core Wheel API
 
-The private wheel must expose:
+The compiled wheel must expose:
 
 ```python
 from shadow_core import project_shadows_graphical
 ```
 
 See [docs/CORE_API.md](docs/CORE_API.md) for the expected function signature and data conventions.
-
-## Release Safety
-
-Before publishing to GitHub, run through [docs/GITHUB_RELEASE_CHECKLIST.md](docs/GITHUB_RELEASE_CHECKLIST.md). The public repository must not contain private source code, private build directories, or build intermediates.
-
-Wheel distribution options:
-
-- Upload the closed wheel as a GitHub Release asset. This is the recommended release mode for this repository.
-- Provide the wheel privately to reviewers or collaborators.
-- Use a private package index.
-- Do not commit wheel files into the source repository unless you explicitly accept binary redistribution risk.

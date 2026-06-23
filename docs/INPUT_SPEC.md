@@ -24,7 +24,7 @@ Each input raster must include:
 The demo uses the raster metadata to:
 
 - Estimate the center longitude and latitude for solar-position calculation.
-- Estimate `dx` and `dy` in meters before calling the private core.
+- Estimate `dx` and `dy` in meters before calling the compiled core package.
 
 For projected CRS inputs, transform units are assumed to be meters. For geographic CRS inputs such as EPSG:4326, longitude/latitude resolution is converted approximately to meters at the raster center latitude.
 
@@ -113,7 +113,7 @@ The demo forwards:
 - `dy`: pixel height in meters.
 - `min_sun_z`: low-sun threshold for the private core.
 - `min_height_bin`: height discretization interval in meters.
-- `max_iterations`: safety cap for private core execution.
+- `max_iterations`: execution cap for core package execution.
 - `return_envelope=False`: binary shadow output.
 
 ## Output Raster
@@ -128,14 +128,14 @@ Public output encoding:
 255 = nodata / invalid
 ```
 
-Private core output convention:
+Core package output convention:
 
 ```text
 1 = shadow
 0 = non-shadow / sunlit
 ```
 
-The public demo converts the private convention to the public output encoding.
+The public demo converts the core package convention to the public output encoding.
 
 ## Bundled Real Samples
 

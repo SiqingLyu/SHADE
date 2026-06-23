@@ -1,6 +1,6 @@
-# Private Core API
+# Core Wheel API
 
-This document defines the minimum API that the private `shadow_core` wheel must expose for the public demo.
+This document defines the API expected from the compiled `shadow_core` wheel used by the demo.
 
 ## Import Contract
 
@@ -14,7 +14,7 @@ The installed wheel must therefore provide a Python package or extension module 
 
 ## Function Signature
 
-The private package must expose a callable function compatible with:
+The package must expose a callable function compatible with:
 
 ```python
 project_shadows_graphical(
@@ -66,7 +66,7 @@ z = up
 
 `min_height_bin` is the minimum height discretization interval in meters. The public default is `0.5`.
 
-`max_iterations` is a safety cap for the private core. The public default is `20000`.
+`max_iterations` is an execution cap. The public default is `20000`.
 
 `return_envelope` controls the return type:
 
@@ -94,16 +94,6 @@ When `return_envelope=True`, return the core-defined envelope array, typically `
 
 ## Error Handling
 
-The private core should raise clear exceptions for invalid inputs, unsupported devices, CUDA/PyTorch mismatches, memory exhaustion, invalid sun vectors, non-positive pixel sizes, and iteration safety failures.
+The core package should raise clear exceptions for invalid inputs, unsupported devices, CUDA/PyTorch mismatches, memory exhaustion, invalid sun vectors, non-positive pixel sizes, and execution-limit failures.
 
-The public demo records major runtime stages in a timing JSON file to help diagnose failures without exposing core implementation details.
-
-## Do Not Publish
-
-Do not include the following in the public repository:
-
-- Core projection source code.
-- Build scripts that reconstruct the wheel from private source.
-- `.pyx`, `.cpp`, `.cu`, `.h`, or similar implementation files.
-- Detailed pseudocode that reveals the private algorithm.
-- Production scheduling or optimization scripts that expose core implementation strategy.
+The public demo records major runtime stages in a timing JSON file to help diagnose failures.
