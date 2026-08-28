@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+
+# Generated demonstration products and training checkpoints.
+storey_estimation/output/
+radiation_estimation/outputs/
+

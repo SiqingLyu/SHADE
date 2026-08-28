@@ -1,0 +1,29 @@
+{
+  "checkpoint_epoch": 65,
+  "device": "cpu",
+  "input_file": "demo_input_4band.tif",
+  "input_sha256": "08a03275fa30ba847e2870264979c458ada3ab42067d283fed1672b397a13bf0",
+  "checkpoint_sha256": "3987b3786783c36932ba213f174401dba3fe7dbc04950fba747d3fee2955460a",
+  "input_shape_chw": [
+    4,
+    128,
+    128
+  ],
+  "raw_output_shape": [
+    128,
+    128
+  ],
+  "raw_min": -0.25162550806999207,
+  "raw_max": 2.7620339393615723,
+  "raw_mean": 0.8223636150360107,
+  "raw_std": 0.42162519693374634,
+  "rounded_unique_values": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "raw_output_sha256": "94bf7d8532934ea1e3a03ba419635030eae3afd03b5e3331773a3dfd9940dd34",
+  "rounded_output_sha256": "3d63f68a52df60d5282f45b68fe300fdb6adf0ba21f0e72871e1795f1bb05c07",
+  "torch_version": "2.9.0+cpu"
+}

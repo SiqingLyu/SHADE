@@ -1,0 +1,23 @@
+model:
+  arch: SEASON_UNET
+  img_res: 64
+  in_channels: 4
+  out_class: 1
+
+data:
+  img_rows: 64
+  img_cols: same
+  n_maxdisp: 192
+  channels: 20
+
+training:
+  shuffle: true
+  lr: 0.001
+  nos_task: true
+  epochs: 151
+  batch_size: 64
+  check_val_every_n_epoch: 1
+  max_epochs: 2000
+
+test:
+  checkpoint: weights/Best_finetune_65.tar

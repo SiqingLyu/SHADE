@@ -1,0 +1,9 @@
+The bundled demo_input_4band.tif is generated from:
+  Sentinel2_2020_102.0_36.3.tif
+
+Construction:
+  1. Read the center 128 x 128 window.
+  2. Preserve its four source bands in their original order.
+
+The source window, CRS, affine transform, data type, and band order are retained.
+The checkpoint and Unet_61cities configuration both specify four input channels.
