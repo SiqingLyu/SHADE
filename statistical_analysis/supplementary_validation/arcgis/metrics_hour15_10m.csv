@@ -1,0 +1,28 @@
+﻿metric,value
+reference,ArcGIS
+prediction,Ours
+positive_class,shadow
+positive_value,0
+valid_pixels,3445110
+TP,235396
+TN,3047927
+FP,1176
+FN,160611
+OA,0.9530386547889618
+Precision_shadow,0.9950289975144988
+Recall_shadow,0.594423835942294
+F1_shadow,0.7442422211296928
+IoU_shadow,0.5926638350583988
+Specificity,0.9996143127995348
+NPV,0.9499426218420975
+Precision_sunlit,0.9499426218420975
+Recall_sunlit,0.9996143127995348
+F1_sunlit,0.9741456884471321
+IoU_sunlit,0.9495945744698749
+eval_grid_source,ours
+eval_width,1856
+eval_height,1858
+eval_crs,EPSG:4326
+eval_transform,"| 0.00, 0.00, 110.50|
+| 0.00,-0.00, 40.80|
+| 0.00, 0.00, 1.00|"

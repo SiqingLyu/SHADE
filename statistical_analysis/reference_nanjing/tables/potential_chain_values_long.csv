@@ -1,0 +1,81 @@
+﻿stage,method,group,value,unit_note,group_label,stage_label
+physical,ours,total,451858242298.78125,same_as_physical_raster_sum,Total,"Physical
+potential"
+physical,ours,rural,136660809715.57812,same_as_physical_raster_sum,Rural,"Physical
+potential"
+physical,ours,urban_residential,99520127690.41406,same_as_physical_raster_sum,Urban residential,"Physical
+potential"
+physical,ours,industry,114927079351.6875,same_as_physical_raster_sum,Industry,"Physical
+potential"
+physical,ours,public,100750215962.00781,same_as_physical_raster_sum,Public,"Physical
+potential"
+physical,shi,total,420722157386.1094,same_as_physical_raster_sum,Total,"Physical
+potential"
+physical,shi,rural,148204602732.5437,same_as_physical_raster_sum,Rural,"Physical
+potential"
+physical,shi,urban_residential,82612477350.21875,same_as_physical_raster_sum,Urban residential,"Physical
+potential"
+physical,shi,industry,104273345831.87329,same_as_physical_raster_sum,Industry,"Physical
+potential"
+physical,shi,public,85631730789.3186,same_as_physical_raster_sum,Public,"Physical
+potential"
+technical,ours,total,32403761171.303223,same_as_technical_raster_sum,Total,"Technical
+potential"
+technical,shi,total,25016994146.823242,same_as_technical_raster_sum,Total,"Technical
+potential"
+technical,ours,rural,7451649355.436035,same_as_technical_raster_sum,Rural,"Technical
+potential"
+technical,shi,rural,6529255715.802641,same_as_technical_raster_sum,Rural,"Technical
+potential"
+technical,ours,urban_residential,7069596402.847168,same_as_technical_raster_sum,Urban residential,"Technical
+potential"
+technical,shi,urban_residential,4596310334.039917,same_as_technical_raster_sum,Urban residential,"Technical
+potential"
+technical,ours,industry,10179503861.416016,same_as_technical_raster_sum,Industry,"Technical
+potential"
+technical,shi,industry,8168475902.521011,same_as_technical_raster_sum,Industry,"Technical
+potential"
+technical,ours,public,7703011552.900391,same_as_technical_raster_sum,Public,"Technical
+potential"
+technical,shi,public,5722952218.827076,same_as_technical_raster_sum,Public,"Technical
+potential"
+deployable,ours,total,18959424525.20398,same_as_deployable_raster_sum,Total,"Deployable
+potential"
+deployable,shi,total,16462214168.877686,same_as_deployable_raster_sum,Total,"Deployable
+potential"
+deployable,ours,rural,1609556304.173584,same_as_deployable_raster_sum,Rural,"Deployable
+potential"
+deployable,shi,rural,1625784660.1603804,same_as_deployable_raster_sum,Rural,"Deployable
+potential"
+deployable,ours,urban_residential,5167875014.468262,same_as_deployable_raster_sum,Urban residential,"Deployable
+potential"
+deployable,shi,urban_residential,4596310334.039917,same_as_deployable_raster_sum,Urban residential,"Deployable
+potential"
+deployable,ours,industry,4478981673.215088,same_as_deployable_raster_sum,Industry,"Deployable
+potential"
+deployable,shi,industry,4517166953.6241455,same_as_deployable_raster_sum,Industry,"Deployable
+potential"
+deployable,ours,public,7703011552.900391,same_as_deployable_raster_sum,Public,"Deployable
+potential"
+deployable,shi,public,5722952218.827076,same_as_deployable_raster_sum,Public,"Deployable
+potential"
+revenue,ours,total,11609845728.841476,CNY,Total,"Economic
+revenue"
+revenue,shi,total,10175934092.311049,CNY,Total,"Economic
+revenue"
+revenue,ours,rural,757210527.1917845,CNY,Rural,"Economic
+revenue"
+revenue,shi,rural,764896212.4138021,CNY,Rural,"Economic
+revenue"
+revenue,ours,urban_residential,2426224867.445672,CNY,Urban residential,"Economic
+revenue"
+revenue,shi,urban_residential,2200831126.063876,CNY,Urban residential,"Economic
+revenue"
+revenue,ours,industry,3071848116.863363,CNY,Industry,"Economic
+revenue"
+revenue,shi,industry,3119133555.8009963,CNY,Industry,"Economic
+revenue"
+revenue,ours,public,5354562217.340656,CNY,Public,"Economic
+revenue"
+revenue,shi,public,4091073198.0323706,CNY,Public,"Economic
+revenue"

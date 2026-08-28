@@ -4,6 +4,7 @@ This release accompanies *Dynamic terrain-building shadows reshape rooftop photo
 
 - `storey_estimation/`: pixel-wise building-storey inference from four-band Sentinel-2 imagery using SEASONet.  It includes a real 128 × 128 GeoTIFF patch, the compatible checkpoint, expected outputs, and a CPU reproducibility check.
 - `radiation_estimation/`: source code and compact processed data for the two-stage total-radiation (Rs) and diffuse-fraction (Kd) estimation workflow.  It includes a fast installation/model smoke test and optional short training/inference commands.
+- `statistical_analysis/`: compact real-data reproductions of the manuscript's statistical analyses, selected validation summaries, and an RPV physical/technical-potential workflow demo.
 
 The repository uses only relative paths.  The supplied samples demonstrate installation and execution; they are not the full national input data and cannot reproduce the study's national products or reported aggregate metrics.
 
@@ -43,6 +44,18 @@ python radiation_estimation/verify_installation.py
 
 This test verifies that all compact input files can be read and that each published model performs a CPU forward pass.  Optional one-epoch training and inference commands are documented in [radiation_estimation/README.md](radiation_estimation/README.md).
 
+### Statistical and RPV analyses
+
+Use an environment with the dependencies declared below (it can be separate from the model environments):
+
+```bash
+python -m pip install -r statistical_analysis/requirements.txt
+python statistical_analysis/run_demo.py
+python statistical_analysis/verify_demo.py
+```
+
+The statistical package uses a deterministic national sample, a real Beijing 1-km patch, compact Nanjing analysis products, and selected validation tables.  Its `rpv_estimation/` folder contains a runnable physical-potential reconstruction on the Beijing patch plus four selected original-scale RPV production scripts; see [statistical_analysis/rpv_estimation/README.md](statistical_analysis/rpv_estimation/README.md).
+
 ## Data and availability
 
 The example Sentinel-2 patch preserves source imagery georeferencing; its extraction provenance is in `storey_estimation/data/PROVENANCE.txt`.  Radiation demo tables are processed, compact test subsets from 1–15 August 2018.  They are supplied solely for functional verification.
@@ -52,4 +65,3 @@ The full-resolution imagery, nationwide prediction products, and complete train/
 ## License
 
 The source code and author-created example artifacts are released under the [MIT License](LICENSE).  This license does not grant rights to third-party data, software, or trademarks.
-

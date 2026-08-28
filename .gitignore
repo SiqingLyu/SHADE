@@ -6,4 +6,5 @@ __pycache__/
 # Generated demonstration products and training checkpoints.
 storey_estimation/output/
 radiation_estimation/outputs/
-
+statistical_analysis/__pycache__/
+statistical_analysis/rpv_estimation/__pycache__/

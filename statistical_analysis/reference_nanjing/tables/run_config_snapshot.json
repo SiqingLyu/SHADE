@@ -1,0 +1,116 @@
+{
+  "USE_CITY_MASK": true,
+  "CITY_SHP": "K:\\1.SourceData\\ShpRoIs\\ChinaAdminDivisonSHP-master\\3. City\\city.shp",
+  "CITY_NAME_KEYWORDS": [
+    "南京",
+    "南京市",
+    "Nanjing"
+  ],
+  "CITY_NAME_FIELD": "ct_name",
+  "FR_DIR": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\RebuildResults_v2",
+  "PHYSICAL_TYPE_DIR": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m",
+  "PHYSICAL_OURS_FILES": {
+    "total": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_ours_dynamic_total_1000m.tif",
+    "rural": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_ours_dynamic_rural_1000m.tif",
+    "urban_residential": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_ours_dynamic_urban_residential_1000m.tif",
+    "industry": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_ours_dynamic_industry_1000m.tif",
+    "public": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_ours_dynamic_public_1000m.tif"
+  },
+  "PHYSICAL_SHI_FILES": {
+    "total": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_shi_static_total_1000m.tif",
+    "rural": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_shi_static_rural_1000m.tif",
+    "urban_residential": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_shi_static_urban_residential_1000m.tif",
+    "industry": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_shi_static_industry_1000m.tif",
+    "public": "K:\\2.Statistic\\Capacity\\PV_PHYSICAL_National_from_Radiation_TypeArea\\physical\\1000m\\physical_shi_static_public_1000m.tif"
+  },
+  "TECH_OURS_TOTAL": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_shi_vs_ours_mastergrid_v2\\01_ours_dynamic\\technical\\1000m\\tech_ours_dynamic_total_1000m.tif",
+  "TECH_SHI_TOTAL": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_shi_vs_ours_mastergrid_v2\\02_shi_static\\technical\\1000m\\tech_shi_static_total_1000m.tif",
+  "DEPLOY_OURS_TOTAL": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_shi_vs_ours_mastergrid_v2\\01_ours_dynamic\\deployable\\1000m\\deployable_ours_dynamic_total_1000m.tif",
+  "DEPLOY_SHI_TOTAL": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_shi_vs_ours_mastergrid_v2\\02_shi_static\\deployable\\1000m\\deployable_shi_static_total_1000m.tif",
+  "REVENUE_CSV": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_shi_vs_ours_mastergrid_v2\\04_revenue_compare_by_type_dual_denom_areafixed_with_totalamount_oldone\\tables\\revenue_by_type_dual_denom_summary_all.csv",
+  "REVENUE_EXPORT_MODE": "historical_fixed_fit",
+  "REVENUE_COMPONENT": "total",
+  "GROUPS": [
+    "total",
+    "rural",
+    "urban_residential",
+    "industry",
+    "public"
+  ],
+  "PLOT_GROUPS": [
+    "rural",
+    "urban_residential",
+    "industry",
+    "public"
+  ],
+  "GROUP_LABELS": {
+    "total": "Total",
+    "rural": "Rural",
+    "urban_residential": "Urban residential",
+    "industry": "Industry",
+    "public": "Public"
+  },
+  "GROUP_SYNONYMS": {
+    "rural": [
+      "rural",
+      "nonurban",
+      "non_urban",
+      "village"
+    ],
+    "urban_residential": [
+      "urban_residential",
+      "residential",
+      "urbanresidential",
+      "urban-residential"
+    ],
+    "industry": [
+      "industry",
+      "industrial"
+    ],
+    "public": [
+      "public",
+      "commercial_public",
+      "public_service",
+      "service"
+    ],
+    "total": [
+      "total",
+      "all"
+    ]
+  },
+  "explicit_group_paths": {
+    "fr": {},
+    "technical_ours": {},
+    "technical_shi": {},
+    "deployable_ours": {},
+    "deployable_shi": {}
+  },
+  "POTENTIAL_RESAMPLING": "nearest",
+  "FR_RESAMPLING": "nearest",
+  "NODATA_VALUES": [
+    -9999,
+    -9999.0,
+    -3.4028235e+38
+  ],
+  "TREAT_NEGATIVE_AS_NODATA": false,
+  "CLIP_FR_TO_0_1": true,
+  "STRICT_GROUP_RASTERS": true,
+  "SAVE_PHYSICAL_SPLIT_TIFS": true,
+  "FIG_DPI": 300,
+  "FONT_FAMILY": "Times New Roman",
+  "FIG_WIDTH": 8,
+  "FIG_HEIGHT": 12,
+  "BAR_WIDTH": 0.62,
+  "GROUP_COLORS": {
+    "rural": "#1f77b4",
+    "urban_residential": "#ff7f0e",
+    "industry": "#2ca02c",
+    "public": "#d62728",
+    "total": "#9467bd"
+  },
+  "METHOD_LABELS": {
+    "ours": "Ours dynamic",
+    "shi": "Static"
+  },
+  "OUT_DIR": "K:\\3.Analysis\\Comparison\\Shi et.al.,2025\\Nanjing_potential_chain_diff_and_importance_use_static_physical_outputs"
+}

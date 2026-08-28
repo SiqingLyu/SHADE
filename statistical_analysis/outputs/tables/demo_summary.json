@@ -1,0 +1,27 @@
+{
+  "sample_cells": 60000,
+  "dr": {
+    "n": 60000,
+    "mean": 0.0009084285643627803,
+    "median": -0.00698658935599104,
+    "p05": -0.04387361226419495,
+    "p25": -0.015335523199467908,
+    "p75": -0.0023626405166471266,
+    "p95": 0.09311731112497679
+  },
+  "shadow_loss_fraction": {
+    "n": 60000,
+    "mean": 0.014429680470012243,
+    "median": 0.009147114817729859,
+    "p05": 0.0018713725617602833,
+    "p25": 0.004795401949615086,
+    "p75": 0.017800682021374747,
+    "p95": 0.045670543587865625
+  },
+  "formulae": {
+    "DR": "(dynamic_actual - static_physical) / dynamic_actual",
+    "shadow_loss_fraction": "(dynamic_theory - dynamic_actual) / dynamic_theory",
+    "building_marginal_loss": "terrain_only - dynamic_actual",
+    "terrain_marginal_loss": "building_only - dynamic_actual"
+  }
+}

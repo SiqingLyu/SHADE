@@ -1,0 +1,16 @@
+{
+  "sampling": {
+    "method": "deterministic spatial hash followed by even thinning if needed",
+    "hash_modulus": 31,
+    "maximum_rows": 60000,
+    "actual_rows": 60000,
+    "validity_rule": "dynamic_actual > 0; dynamic_theory > 0; static_physical > 0; roof_area_km2 > 0; all fields finite"
+  },
+  "dr_definition": "(dynamic_actual - static_physical) / dynamic_actual",
+  "beijing_bbox_wgs84": [
+    115.4,
+    39.4,
+    117.6,
+    41.1
+  ]
+}
