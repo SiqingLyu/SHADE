@@ -1,0 +1,12 @@
+# Unified CPU environment for all public SHADE demonstrations.
+numpy==1.24.4
+pandas==2.0.1
+matplotlib==3.6.2
+rasterio==1.4.4
+pyarrow>=9
+torch==2.9.0
+torchvision==0.24.0
+segmentation-models-pytorch==0.3.3
+scikit-learn>=1.2
+tqdm>=4.64
+

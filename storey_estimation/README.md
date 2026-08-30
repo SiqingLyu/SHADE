@@ -4,6 +4,8 @@ This CPU-runnable demo loads the bundled SEASONet checkpoint, predicts building-
 
 ## Run
 
+From this directory:
+
 ```bash
 conda env create -f environment.yml
 conda activate seasonet-storey-demo
@@ -11,6 +13,8 @@ python verify_demo.py
 ```
 
 Alternatively, install the pinned packages in `requirements.txt` into a compatible Python 3.11 environment.  Successful verification ends with `PASS: output matches the bundled numerical reference.`
+
+For the repository-wide one-command test, follow the root [README](../README.md) and run `python run_all_demos.py` from the repository root.  Before either route, ensure that `weights/Best_finetune_65.tar` was downloaded by Git LFS.
 
 ## Input and output
 

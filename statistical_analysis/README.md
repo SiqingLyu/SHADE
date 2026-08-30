@@ -14,10 +14,14 @@ The package was tested on Windows 11 (build 26100) with Python 3.11.13, NumPy 1.
 
 Installing the listed Python packages typically takes approximately 2–10 minutes, depending on network and package-cache speed. The complete statistical demo and verification took approximately 5 seconds on the tested computer.
 
+From this directory:
+
 ```text
 python run_demo.py
 python verify_demo.py
 ```
+
+From the repository root, the equivalent commands are `python statistical_analysis/run_demo.py` and `python statistical_analysis/verify_demo.py`.  The root `environment.yml` provides a single CPU environment for every SHADE demo.
 
 Successful execution reports that 60,000 real sampled cells were processed, followed by a `PASS` verification message. Generated files are written to `outputs/figures` and `outputs/tables`.
 

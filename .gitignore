@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv*/
+.conda-*/
 .pytest_cache/
 
 # Generated demonstration products and training checkpoints.

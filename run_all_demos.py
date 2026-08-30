@@ -1,4 +1,4 @@
-"""Run the short reproducibility checks for both public SHADE demos."""
+"""Run the short reproducibility checks for all public SHADE demos."""
 
 from __future__ import annotations
 
@@ -18,9 +18,10 @@ def run(directory: str, script: str) -> None:
 def main() -> None:
     run("storey_estimation", "verify_demo.py")
     run("radiation_estimation", "verify_installation.py")
-    print("\nPASS: both SHADE demos completed successfully.")
+    run("statistical_analysis", "run_demo.py")
+    run("statistical_analysis", "verify_demo.py")
+    print("\nPASS: all SHADE demos completed successfully.")
 
 
 if __name__ == "__main__":
     main()
-

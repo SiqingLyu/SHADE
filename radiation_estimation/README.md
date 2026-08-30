@@ -16,6 +16,8 @@ python radiation_estimation/verify_installation.py
 
 The smoke test reads every bundled Feather file and executes forward passes through each model on CPU.  It does not train models or modify data.
 
+Alternatively, the root `environment.yml` installs all three SHADE demos in one Python 3.11 CPU environment; run `python run_all_demos.py` from the repository root after activation.
+
 ## Optional functional training demo
 
 Run these commands from `radiation_estimation/`.  They use one epoch and a held-out-station split to verify loading, optimization, checkpoint writing, and inference.  They are not intended to reproduce manuscript performance.
