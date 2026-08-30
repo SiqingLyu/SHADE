@@ -58,7 +58,7 @@ The marginal component values are counterfactual differences. They are not const
 - `rpv_patch_physical_potential.png`
 - CSV summaries and `demo_summary.json`
 
-## Scope
+## Reproducibility scope
 
 The full production workflow converts hourly radiation, terrain/building shadow masks, rooftop area, and functional land-use inputs into national rasters before the statistical analysis. Those source collections are too large for this compact package. Their locations and the full-data entry scripts are documented in the mapping and provenance files so that the bundled values remain traceable.
 
@@ -68,4 +68,4 @@ The demo runs on CPU and requires no network connection or model training. Requi
 
 `run_demo.py` expects `data/national_realdata_sample.csv` to contain the fields `longitude`, `latitude`, `dynamic_actual`, `dynamic_theory`, `static_physical`, `building_only`, `terrain_only`, `roof_area_km2`, and `local_relief_m`. Values must follow the same units and grid-cell meaning documented in the provenance files. The Beijing GeoTIFF must contain the same seven variables in the band order recorded in its band descriptions. Nanjing Fig. 5 calculations read the final table at `reference_nanjing/tables/potential_chain_values_and_diff_ratio.csv`.
 
-For full national reproduction, replace the bundled sample products with aligned full-resolution rasters and use the production scripts identified in `FIGURE_SCRIPT_DATA_MAP.csv`. Those scripts retain their original data-path configuration so that the complete workflow remains traceable.
+The original-scale scripts identified in `FIGURE_SCRIPT_DATA_MAP.csv` retain their historical full-data path configuration for inspection and traceability. The compact demo is the supported executable path in this repository; the national workflow requires the source collections described in the manuscript.

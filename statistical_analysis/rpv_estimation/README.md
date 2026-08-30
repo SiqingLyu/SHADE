@@ -25,5 +25,4 @@ Outputs are written to `../outputs/tables/rpv_patch_summary.csv` and `../outputs
 | `03_national_dynamic_technical_from_cf_typearea.py` | National dynamic technical potential: accumulates hourly capacity factor × sunlit rooftop area with the deployment and power-density factors. |
 | `04_nanjing_dynamic_pipeline.py` | Nanjing master-grid dynamic pipeline feeding the physical-to-economic potential chain shown in main Fig. 5. |
 
-These original-scale scripts retain their historical data paths and require the full aligned national/hourly input collections described in their headers.  They are provided for inspection and traceability, not as commands for the compact demo.  The many exploratory, intermediate, alternative-resolution, validation-only, and unused scripts in `Shadow_new` are intentionally excluded.
-
+These original-scale scripts retain their historical data paths and require the full aligned national/hourly input collections described in their headers. They are provided for inspection and traceability, not as commands for the compact demo. Exploratory, intermediate and alternative-resolution scripts not used for the reported analyses are omitted.

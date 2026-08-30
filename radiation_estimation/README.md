@@ -1,26 +1,51 @@
 # Two-stage radiation-estimation demo
 
-This folder implements the sequential sparse-to-dense workflow used in the study:
+This folder provides source code and compact processed data for reviewers to inspect the two-stage radiation-estimation workflow described in the manuscript and Supplementary Notes 6.1.1–6.1.2 and 6.2.
 
-1. Stage 1 estimates total shortwave radiation (Rs) and then diffuse fraction (Kd) from target-plus-neighbour meteorological-station sequences.  Diffuse radiation is reconstructed as `Rdif = Rs × Kd`.
-2. Stage 2 maps pixel-level Rs and Kd from Himawari-8, ERA5, MERRA-2, spatial, and temporal predictors; Rdif is reconstructed with the same relationship.
+## Method represented by the code
 
-## Installation and fast test
+1. Stage 1 estimates hourly total shortwave radiation (`Rs`) from target-plus-neighbour meteorological-station sequences.
+2. A separate Stage-1 Transformer estimates diffuse fraction (`Kd`) conditioned on Rs; diffuse radiation is reconstructed as `Rdif = Rs × Kd`.
+3. Stage 2 combines satellite, reanalysis, spatial and temporal predictors to estimate pixel-level Rs and Kd, with Rdif reconstructed by the same physical relationship.
 
-From the repository root, create a Python 3.8+ environment and install this folder's dependencies:
+## Installation and verification
+
+With the root `shade-demo` environment activated, run from the repository root:
+
+```bash
+python radiation_estimation/verify_installation.py
+```
+
+The verification reads every supplied Feather file and performs CPU forward passes through the Stage-1 Rs model, Stage-1 Kd model and Stage-2 model. It does not train a model or modify the input data. Successful completion ends with `PASS: radiation-estimation data and model smoke test completed.`
+
+For a separate Python 3.8+ environment:
 
 ```bash
 python -m pip install -r radiation_estimation/requirements.txt
 python radiation_estimation/verify_installation.py
 ```
 
-The smoke test reads every bundled Feather file and executes forward passes through each model on CPU.  It does not train models or modify data.
+## Supplied processed subsets
 
-Alternatively, the root `environment.yml` installs all three SHADE demos in one Python 3.11 CPU environment; run `python run_all_demos.py` from the repository root after activation.
+| File | Rows | Date/time coverage | Purpose |
+| --- | ---: | --- | --- |
+| `Stage1_Rs_target.feather` | 18,815 | 1–15 August 2018 | Observed Rs targets and matched-base positions |
+| `Stage1_Rs_base.feather` | 771,983 | 1–15 August 2018 | Base-station meteorological inputs for Rs |
+| `Stage1_Rdif_target.feather` | 3,106 | 1–15 August 2018 | Observed Rdif targets and matched-base positions |
+| `Stage1_Rdif_base.feather` | 771,983 | 1–15 August 2018 | Base inputs including expanded predicted Rs |
+| `Stage2_samplebased.feather` | 598,992 | 1–15 August 2018 | Pixel-level multi-source Stage-2 samples |
 
-## Optional functional training demo
+`Matching_Indices` stores zero-based positions in the corresponding base table. The loaders reset the base table to a zero-based `RangeIndex` and access matches with `iloc`; positions in the processed subsets were remapped accordingly. Reviewers can inspect examples with:
 
-Run these commands from `radiation_estimation/`.  They use one epoch and a held-out-station split to verify loading, optimization, checkpoint writing, and inference.  They are not intended to reproduce manuscript performance.
+```bash
+cd radiation_estimation
+python stage1/inspect_matching_rows.py --dataset rs
+python stage1/inspect_matching_rows.py --dataset rdif
+```
+
+## Short functional training and inference
+
+The following commands run one epoch with a held-out-station split. They test data loading, optimization, checkpoint writing and inference; they are not intended to reproduce manuscript performance. Run them from `radiation_estimation/`:
 
 ```bash
 python stage1/Rs_derived_train.py --validation station --epochs 1 --batch-size 512
@@ -33,18 +58,14 @@ python stage2/stage2_train_Kd.py --validation station --epochs 1 --batch-size 10
 python stage2/stage2_inference_Kd.py --checkpoint outputs/stage2/station_validation/best.pth --batch-size 1024
 ```
 
-Lower the batch size if memory is insufficient.  The code uses CUDA when available and otherwise falls back to CPU; Stage 2 training is substantially faster with a GPU.
+Lower the batch size if memory is insufficient. CUDA is used when available; CPU execution is supported but Stage-2 training is substantially slower.
 
-## Included data and limitations
+## Validation design and objectives
 
-`demo_data/` contains processed compact test subsets for 1–15 August 2018.  The five Feather tables are sufficient to exercise the published loaders and train/inference entry points.  They do not represent the full national data distribution and must not be used to reproduce reported national metrics.
+The training entry points support shuffled ten-fold sample validation (`kfold`) and independent held-out-station validation (`station`). Stage-1 Rs and Stage 2 use 13 held-out stations; Stage-1 Kd/Rdif uses the five stations with diffuse-radiation observations. Held-out target observations are excluded from training, and held-out Rs stations are also removed from auxiliary training sequences.
 
-The complete input datasets and national prediction pipeline are intentionally not distributed.  Third-party source data must be obtained from their respective providers.
+Stage-1 Rs uses 17 features per station token and minimizes Rs mean squared error. Stage-1 Kd uses 18 features, sigmoid-bounds Kd, and minimizes weighted Kd mean squared error. Stage 2 uses 22 main, three spatial and eight temporal features; Softplus constrains Rs and sigmoid constrains Kd. Training reports RMSE, MAE and mean bias error.
 
-## Layout
+## Reproducibility scope
 
-```text
-demo_data/    compact processed test inputs
-stage1/       station-sequence Transformer implementations and commands
-stage2/       pixel-level residual MLP implementation and commands
-```
+The processed 15-day subset is for functional verification and is not representative of the full seasonal or national distribution. No pretrained radiation checkpoint is supplied; the inference commands use checkpoints produced by the corresponding short training commands. The complete source observations, national production inputs and national output rasters are not included.

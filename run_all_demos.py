@@ -1,4 +1,4 @@
-"""Run the short reproducibility checks for all public SHADE demos."""
+"""Run all short checks in the SHADE reviewer reproducibility package."""
 
 from __future__ import annotations
 
