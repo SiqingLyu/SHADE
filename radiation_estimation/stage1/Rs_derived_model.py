@@ -187,7 +187,7 @@ class self_attention_model(_StationTransformer):
 
     def __init__(self, split_in=False, device=None, **kwargs):
         if split_in:
-            raise ValueError("The reviewer package supports the all-feature input only.")
+            raise ValueError("This demo supports the all-feature input only.")
         super().__init__(
             input_dim=17,
             output_activation=None,
@@ -201,7 +201,7 @@ class self_attention_model_Rdif(_StationTransformer):
 
     def __init__(self, split_in=False, device=None, **kwargs):
         if split_in:
-            raise ValueError("The reviewer package supports the all-feature input only.")
+            raise ValueError("This demo supports the all-feature input only.")
         super().__init__(
             input_dim=18,
             output_activation=nn.Sigmoid(),

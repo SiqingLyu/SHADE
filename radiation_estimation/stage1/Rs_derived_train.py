@@ -1,4 +1,4 @@
-"""Train the Stage-1 total-radiation estimator on reviewer-demo data."""
+"""Train the Stage-1 total-radiation estimator on the bundled demo data."""
 
 import argparse
 import random

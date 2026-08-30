@@ -1,6 +1,6 @@
 # Two-stage radiation-estimation demo
 
-This folder provides source code and compact processed data for reviewers to inspect the two-stage radiation-estimation workflow described in the manuscript and Supplementary Notes 6.1.1–6.1.2 and 6.2.
+This folder provides source code and compact processed data for users to inspect the two-stage radiation-estimation workflow described in the manuscript and Supplementary Notes 6.1.1–6.1.2 and 6.2.
 
 ## Method represented by the code
 
@@ -35,7 +35,7 @@ python radiation_estimation/verify_installation.py
 | `Stage1_Rdif_base.feather` | 771,983 | 1–15 August 2018 | Base inputs including expanded predicted Rs |
 | `Stage2_samplebased.feather` | 598,992 | 1–15 August 2018 | Pixel-level multi-source Stage-2 samples |
 
-`Matching_Indices` stores zero-based positions in the corresponding base table. The loaders reset the base table to a zero-based `RangeIndex` and access matches with `iloc`; positions in the processed subsets were remapped accordingly. Reviewers can inspect examples with:
+`Matching_Indices` stores zero-based positions in the corresponding base table. The loaders reset the base table to a zero-based `RangeIndex` and access matches with `iloc`; positions in the processed subsets were remapped accordingly. Users can inspect examples with:
 
 ```bash
 cd radiation_estimation

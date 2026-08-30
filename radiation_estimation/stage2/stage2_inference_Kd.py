@@ -1,4 +1,4 @@
-"""Run Stage-2 Rs, Kd, and Rdif inference on reviewer-demo pixels."""
+"""Run Stage-2 Rs, Kd, and Rdif inference on the bundled demo pixels."""
 
 import argparse
 from pathlib import Path

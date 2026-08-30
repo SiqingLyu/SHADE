@@ -1,4 +1,4 @@
-"""Run Stage-1 Kd and Rdif inference on the reviewer-demo target/base pair."""
+"""Run Stage-1 Kd and Rdif inference on the bundled demo target/base pair."""
 
 import argparse
 from pathlib import Path

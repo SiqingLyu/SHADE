@@ -1,4 +1,4 @@
-"""Train the Stage-1 diffuse-fraction estimator on reviewer-demo data."""
+"""Train the Stage-1 diffuse-fraction estimator on the bundled demo data."""
 
 import argparse
 import random

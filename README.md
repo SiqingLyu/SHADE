@@ -1,6 +1,6 @@
-# SHADE reviewer reproducibility package
+# SHADE reproducibility package
 
-This repository accompanies the manuscript *Dynamic terrain-building shadows reshape rooftop photovoltaic potential across China*. It provides compact, CPU-runnable material for reviewers to inspect and execute the principal learned and analytical components without the full national source collections.
+This repository accompanies the manuscript *Dynamic terrain-building shadows reshape rooftop photovoltaic potential across China*. It provides compact, CPU-runnable material for users to inspect and execute the principal learned and analytical components without the full national source collections.
 
 ## Package contents
 
@@ -10,7 +10,7 @@ This repository accompanies the manuscript *Dynamic terrain-building shadows res
 
 All runnable demo paths are relative to the repository. The bundled subsets verify software execution, equations, preprocessing and file handling; they are not substitutes for the full national datasets and do not reproduce the manuscript's national aggregate results.
 
-## Reviewer quick start
+## Quick start
 
 Prerequisites are Git, [Git LFS](https://git-lfs.com/) and Conda on a 64-bit Windows, Linux or macOS computer. A GPU is not required.
 
@@ -45,7 +45,7 @@ python run_all_demos.py
 
 ## Independent checks
 
-After activating `shade-demo`, reviewers may run components separately from the repository root:
+After activating `shade-demo`, users may run components separately from the repository root:
 
 ```bash
 python storey_estimation/verify_demo.py

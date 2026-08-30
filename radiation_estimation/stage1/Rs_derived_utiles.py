@@ -1,4 +1,4 @@
-"""Training routines retained for the Stage-1 reviewer package."""
+"""Training routines for the bundled Stage-1 demonstration."""
 
 import copy
 import json

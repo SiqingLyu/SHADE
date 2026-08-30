@@ -1,4 +1,4 @@
-"""Train the Stage-2 Rs/Kd estimator on reviewer-demo data."""
+"""Train the Stage-2 Rs/Kd estimator on the bundled demo data."""
 
 import argparse
 import random

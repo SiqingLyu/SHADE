@@ -1,4 +1,4 @@
-"""CPU/GPU inference for the self-contained SEASONet reviewer demo."""
+"""CPU/GPU inference for the self-contained SEASONet demo."""
 
 from __future__ import annotations
 
