@@ -5,22 +5,22 @@
     "sunlit": 1,
     "nodata_invalid": 255
   },
-  "private_core_input_convention": {
-    "shadow": 1,
-    "non_shadow_sunlit": 0
-  },
   "samples": [
     {
       "id": "terrain_dem_117p5_27p3",
       "input": "sample_dem_117p5_27p3.tif",
       "expected_output": "sample_dem_117p5_27p3_sunlit_expected.tif",
       "surface_type": "DEM",
-      "center_lon_approx": 117.5,
-      "center_lat_approx": 27.3,
       "recommended_datetime": "2018-06-15 18:00:00",
       "recommended_tz_offset": 8.0,
       "time_note": "Beijing time, UTC+8.",
-      "recommended_command": "python run_demo.py --input demo_data/sample_dem_117p5_27p3.tif --output outputs/sample_dem_117p5_27p3_sunlit.tif --datetime \"2018-06-15 18:00:00\" --tz-offset 8"
+      "recommended_command": "python run_demo.py --input demo_data/sample_dem_117p5_27p3.tif --output outputs/sample_dem_117p5_27p3_sunlit.tif --datetime \"2018-06-15 18:00:00\" --tz-offset 8",
+      "expected_output_note": "SHADE v0.2.0 software regression output; adaptive height sampling, deduction=1.0, projected-grid convergence correction. Not an independent observation.",
+      "expected_sha256": "68414264d9ee0f54d26014933f899abafcf85c228e01d3ac0ebc499291327661",
+      "center_lon": 117.75001,
+      "tile_lower_left_lon": 117.5,
+      "tile_lower_left_lat": 27.3,
+      "center_lat": 27.550161
     },
     {
       "id": "urban_dsm_jax_355",
@@ -32,15 +32,28 @@
       "crop_id": 0,
       "crs": "EPSG:32617",
       "pixel_size_m": 0.5,
-      "metadata_source": "S_EO_shadow_validation_samples_v2/03_metadata/processed_shadow_dsm_native_10m_metadata_v7.json",
       "metadata_acquisition_date": "20141005160138",
       "recommended_datetime": "2014-10-05 16:01:38",
       "recommended_tz_offset": 0.0,
       "time_note": "Metadata timestamp for JAX_355 crop_id=0; use UTC offset 0 unless a project-specific local timezone convention is supplied.",
       "metadata_sun_elevation_deg": 50.8,
       "metadata_sun_azimuth_deg": 150.3,
-      "expected_output_note": "This expected output was regenerated with the public demo command and the packaged shadow_core wheel in the conda pytorch environment, so the bundled demo comparison is pixel-identical.",
-      "recommended_command": "python run_demo.py --input demo_data/sample_dsm_jax_355.tif --output outputs/sample_dsm_jax_355_sunlit.tif --datetime \"2014-10-05 16:01:38\" --tz-offset 0"
+      "expected_output_note": "SHADE v0.2.0 software regression output; adaptive height sampling, deduction=1.0, projected-grid convergence correction. Not an independent observation.",
+      "recommended_command": "python run_demo.py --input demo_data/sample_dsm_jax_355.tif --output outputs/sample_dsm_jax_355_sunlit.tif --datetime \"2014-10-05 16:01:38\" --tz-offset 0",
+      "expected_sha256": "a77020603b56e53d05554d2b6813a0c2e4a729fc06e4685c7d46f94312e7b938",
+      "center_lon": -81.657898,
+      "center_lat": 30.316627
     }
-  ]
+  ],
+  "core_input_convention": {
+    "shadow": 1,
+    "non_shadow_sunlit": 0
+  },
+  "version": "0.2.0",
+  "parameters": {
+    "backend": "cupy",
+    "deduction": 1.0,
+    "min_height_bin": 0.0,
+    "min_sun_z": 0.03
+  }
 }

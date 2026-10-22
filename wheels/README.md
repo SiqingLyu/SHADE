@@ -1,36 +1,8 @@
-# Shadow Core Wheel Directory
+# Compiled projection engine
 
-Download a matching `shadow_core-*.whl` asset from the GitHub Release page, then place it in this directory before running the demo locally.
+Download a matching v0.2.0 wheel from [GitHub Releases](https://github.com/SiqingLyu/SHADE/releases/tag/v0.2.0) and place it here.
 
-Example filename pattern:
+- Windows x86-64, CPython 3.11: `shadow_core-0.2.0-cp311-cp311-win_amd64.whl`
+- Linux x86-64, CPython 3.11, glibc 2.17 or later: `shadow_core-0.2.0-cp311-cp311-manylinux_2_17_x86_64.whl`
 
-```text
-shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
-```
-
-Install the wheel that matches your Python version and platform after downloading it:
-
-```bash
-pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
-```
-
-The expected package API is:
-
-```python
-from shadow_core import project_shadows_graphical
-```
-
-The wheel must expose:
-
-```python
-shadow = project_shadows_graphical(
-    height_array,
-    sun_vector,
-    dx,
-    dy=None,
-    min_sun_z=0.03,
-    min_height_bin=0.5,
-    max_iterations=20000,
-    return_envelope=False,
-)
-```
+Install only the wheel matching your operating system and Python interpreter. Install one compatible CuPy distribution separately, as described in the repository README. PyTorch is not required.

@@ -1,39 +1,24 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Check whether the public dependencies and the private core are available."""
-
-from __future__ import annotations
-
-import importlib
+"""Check dependencies and execute the CuPy projection engine."""
 import sys
-from pathlib import Path
+import numpy as np
+import rasterio
+import pyproj
+import shadow_core
 
-repo_root = Path(__file__).resolve().parents[1]
-src_dir = repo_root / "src"
-if str(src_dir) not in sys.path:
-    sys.path.insert(0, str(src_dir))
+def main():
+    import cupy as cp
+    if shadow_core.__version__ != '0.2.0':
+        raise RuntimeError('shadow_core 0.2.0 is required.')
+    z = np.zeros((17, 19), np.float32)
+    z[8, 9] = 12.0
+    gpu = shadow_core.project_shadows_graphical(z, (0.6, 0.0, 0.8), 1.0)
+    cpu = shadow_core.project_shadows_graphical(z, (0.6, 0.0, 0.8), 1.0, backend='numpy')
+    np.testing.assert_array_equal(gpu, cpu)
+    name = cp.cuda.runtime.getDeviceProperties(0)['name']
+    if isinstance(name, bytes): name = name.decode()
+    print(f'Python {sys.version.split()[0]}; shadow_core {shadow_core.__version__}; CuPy {cp.__version__}')
+    print(f'GPU: {name}')
+    print(f'NumPy {np.__version__}; Rasterio {rasterio.__version__}; PyProj {pyproj.__version__}')
+    print('PASS: CuPy kernel execution and CPU reference agree; deduction=1.0.')
 
-MODULES = ["numpy", "rasterio", "pyproj", "torch"]
-
-print("Python:", sys.version.replace("\n", " "))
-for name in MODULES:
-    try:
-        mod = importlib.import_module(name)
-        print(f"[OK] {name}: {getattr(mod, '__version__', 'unknown')}")
-        if name == "torch":
-            cuda_available = bool(mod.cuda.is_available())
-            print(f"     torch CUDA visible: {cuda_available}")
-            if cuda_available:
-                print(f"     CUDA device count : {mod.cuda.device_count()}")
-    except Exception as exc:
-        print(f"[FAIL] {name}: {exc}")
-
-try:
-    from shadow_demo.core_interface import get_projector
-    projector = get_projector()
-    print(f"[OK] shadow_core.project_shadows_graphical: {projector}")
-except Exception as exc:
-    print("[WARN] private shadow core is not ready:")
-    print(exc)
-    print("Download a matching shadow_core-*.whl from GitHub Release, place it in wheels/, then install it:")
-    print("  pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl")
+if __name__ == '__main__': main()

@@ -47,7 +47,8 @@ def estimate_pixel_size_meters(src, center_lat: float) -> tuple[float, float]:
     yres = abs(transform.e)
 
     if src.crs is not None and src.crs.is_projected:
-        return float(xres), float(yres)
+        _, factor = src.crs.linear_units_factor
+        return float(xres * factor), float(yres * factor)
 
     lat_rad = math.radians(center_lat)
     meters_per_degree_lat = (
@@ -75,6 +76,13 @@ def read_height_raster(src) -> tuple[np.ndarray, np.ndarray]:
         valid_mask: bool 2-D array. True means valid input/output cell.
     """
 
+    if src.count != 1:
+        raise ValueError('Input must have exactly one band.')
+    if src.crs is None:
+        raise ValueError('Input must have CRS metadata.')
+    t = src.transform
+    if t.b != 0 or t.d != 0 or t.a <= 0 or t.e >= 0:
+        raise ValueError('Input must use a north-up grid; reproject rotated or south-up rasters.')
     arr = src.read(1).astype(np.float32)
     valid = src.read_masks(1) > 0
 

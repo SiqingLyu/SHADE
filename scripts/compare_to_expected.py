@@ -1,47 +1,26 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""Compare a generated demo output with the bundled expected output."""
-
-from __future__ import annotations
-
+"""Require exact raster geometry, validity masks, and pixel values."""
 import argparse
-from pathlib import Path
-
 import numpy as np
 import rasterio
 
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Compare generated and expected sunlit/shadow rasters.")
-    parser.add_argument("--generated", "--actual", dest="generated", default="outputs/sample_dem_117p5_27p3_sunlit.tif")
-    parser.add_argument("--expected", default="demo_data/sample_dem_117p5_27p3_sunlit_expected.tif")
-    args = parser.parse_args()
-
-    generated = Path(args.generated)
-    expected = Path(args.expected)
-    if not generated.exists():
-        raise FileNotFoundError(f"Generated output not found: {generated}")
-    if not expected.exists():
-        raise FileNotFoundError(f"Expected output not found: {expected}")
-
+def compare(generated, expected):
     with rasterio.open(generated) as g, rasterio.open(expected) as e:
-        ga = g.read(1)
-        ea = e.read(1)
-        if ga.shape != ea.shape:
-            raise RuntimeError(f"Shape mismatch: generated={ga.shape}, expected={ea.shape}")
-        valid = (ga != 255) & (ea != 255)
-        if not np.any(valid):
-            raise RuntimeError("No valid pixels to compare.")
-        total = int(np.sum(valid))
-        match = int(np.sum(ga[valid] == ea[valid]))
-        diff = total - match
-        oa = match / total
+        if g.shape != e.shape or g.crs != e.crs or g.transform != e.transform:
+            raise RuntimeError('Raster geometry differs from the reference.')
+        ga, ea = g.read(1), e.read(1)
+        if not np.isin(ga, [0, 1, 255]).all():
+            raise RuntimeError('Generated raster has invalid output values.')
+        if not np.array_equal(g.read_masks(1), e.read_masks(1)):
+            raise RuntimeError('Raster validity masks differ.')
+        diff = int(np.count_nonzero(ga != ea))
+        if diff: raise RuntimeError(f'{diff} pixels differ from the reference.')
+        print(f'PASS: {int(np.count_nonzero(ea != 255))} valid pixels; 0 differences.')
 
-    print(f"Valid pixels : {total}")
-    print(f"Matched      : {match}")
-    print(f"Different    : {diff}")
-    print(f"OA           : {oa:.8f}")
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--generated', '--actual', dest='generated', required=True)
+    p.add_argument('--expected', required=True)
+    a = p.parse_args()
+    compare(a.generated, a.expected)
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__': main()

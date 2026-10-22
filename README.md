@@ -1,194 +1,113 @@
-# Shadow Simulation Demo
+# SHADE v0.2.0
 
-This is a public demo repository for single-time shadow simulation over DEM or DSM height rasters. The repository contains the runnable demo wrapper, raster IO, solar-position utilities, command-line scripts, real sample inputs, and expected outputs.
+SHADE simulates terrain and building shadows from a single-band height raster and a solar direction. Version 0.2.0 uses a CuPy fused CUDA kernel for shadow-envelope updates, adaptive height sampling, and a final height-step deduction coefficient of **1.0**.
 
-The projection engine is distributed separately as a precompiled `shadow_core` wheel. Download the wheel from the project release assets before running the demo.
+This repository provides the command-line interface, raster and solar utilities, two real example inputs, and version-specific reference outputs. The `shadow_core` projection engine is distributed as a compiled wheel in [GitHub Releases](https://github.com/SiqingLyu/SHADE/releases/tag/v0.2.0).
 
-## What Is Included
+## Requirements
 
-- Command-line demo for a single timestamp.
-- Raster reading, NoData handling, CRS handling, pixel-size estimation, and GeoTIFF output.
-- NOAA-style solar position and sun-vector utilities.
-- A stable interface to the compiled `shadow_core` package.
-- Two real demo samples:
-  - A terrain DEM near lon/lat 117.5, 27.3.
-  - A JAX_355 DSM sample that includes building heights.
-- Expected simulation outputs for both samples.
-- Timing JSON output for reproducibility and debugging.
+- 64-bit Windows or Linux and Python 3.11 for the supplied wheels.
+- An NVIDIA GPU with a compatible driver, CUDA Toolkit, and NVRTC.
+- One CuPy distribution matching the installed CUDA Toolkit.
 
-The demo calls the compiled projection package through:
-
-```python
-from shadow_core import project_shadows_graphical
-```
-
-## Repository Layout
-
-```text
-SHADE/
-|-- README.md
-|-- LICENSE.md
-|-- requirements.txt
-|-- environment.yml
-|-- pyproject.toml
-|-- run_demo.py
-|-- demo_data/
-|   |-- sample_dem_117p5_27p3.tif
-|   |-- sample_dem_117p5_27p3_sunlit_expected.tif
-|   |-- sample_dsm_jax_355.tif
-|   |-- sample_dsm_jax_355_sunlit_expected.tif
-|   `-- sample_metadata.json
-|-- docs/
-|   |-- CORE_API.md
-|   `-- INPUT_SPEC.md
-|-- examples/
-|   |-- run_demo_windows.bat
-|   `-- run_demo_linux.sh
-|-- scripts/
-|   |-- check_environment.py
-|   `-- compare_to_expected.py
-|-- src/
-|   `-- shadow_demo/
-|       |-- __init__.py
-|       |-- cli.py
-|       |-- core_interface.py
-|       |-- raster_io.py
-|       |-- solar.py
-|       `-- timing.py
-|-- wheels/
-|   `-- README.md
-`-- outputs/
-    `-- .gitkeep
-```
+PyTorch is not required. CuPy compiles the CUDA kernel on first use and caches it for subsequent runs. First-call elapsed time includes compilation and should not be interpreted as warmed-up kernel timing.
 
 ## Installation
 
-Create the environment:
-
 ```bash
-conda env create -f environment.yml
-conda activate shadow-demo
+git clone --branch v0.2.0 https://github.com/SiqingLyu/SHADE.git
+cd SHADE
+conda create -n shade python=3.11 pip -y
+conda activate shade
+python -m pip install -r requirements.txt
 ```
 
-Or install with pip:
+Install **one** CuPy package for your CUDA installation:
 
 ```bash
-pip install -r requirements.txt
-pip install -e .
+# CUDA 11.2–11.8
+python -m pip install "cupy-cuda11x>=12,<14"
 ```
-
-Install the compiled core wheel after the public dependencies are ready. Download the matching `shadow_core-*.whl` asset from the GitHub Release page, then place it in `wheels/`.
 
 ```bash
-pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
+# CUDA 12.x
+python -m pip install "cupy-cuda12x>=12,<14"
 ```
 
-Example after downloading a matching wheel from a Release:
+Download the matching `shadow_core-0.2.0` wheel from the release assets and place it in `wheels/`.
+
+Windows, Python 3.11:
+
+```bat
+python -m pip install wheels\shadow_core-0.2.0-cp311-cp311-win_amd64.whl
+```
+
+Linux, Python 3.11:
 
 ```bash
-pip install wheels/shadow_core-0.1.0-<python-tag>-<platform-tag>.whl
+python -m pip install wheels/shadow_core-0.2.0-cp311-cp311-manylinux_2_17_x86_64.whl
 ```
 
-The exact wheel tag must match the local Python version, operating system, CPU architecture, and CUDA/PyTorch environment.
-
-Check the environment:
+Run the environment check. It compiles and executes a small CuPy projection and compares its output with the CPU reference:
 
 ```bash
 python scripts/check_environment.py
 ```
 
-## Run The Real DEM Sample
+See the [CuPy installation guide](https://docs.cupy.dev/en/v13.5.1/install.html) for driver, CUDA Toolkit, NVRTC, and library-path configuration. Do not install multiple CuPy distributions in one environment.
 
-This terrain DEM sample uses the Beijing-time simulation specified for June 15, 2018 at 18:00.
+## Examples
 
-```bash
-python run_demo.py \
-  --input demo_data/sample_dem_117p5_27p3.tif \
-  --output outputs/sample_dem_117p5_27p3_sunlit.tif \
-  --datetime "2018-06-15 18:00:00" \
-  --tz-offset 8
-```
-
-Compare against the bundled expected output:
+Terrain DEM, 15 June 2018 at 18:00 UTC+8:
 
 ```bash
-python scripts/compare_to_expected.py \
-  --generated outputs/sample_dem_117p5_27p3_sunlit.tif \
-  --expected demo_data/sample_dem_117p5_27p3_sunlit_expected.tif
+python run_demo.py --input demo_data/sample_dem_117p5_27p3.tif --output outputs/sample_dem_117p5_27p3_sunlit.tif --datetime "2018-06-15 18:00:00" --tz-offset 8
 ```
 
-## Run The Real DSM Sample
-
-This JAX_355 sample includes building heights. Its timestamp is read from `S_EO_shadow_validation_samples_v2/03_metadata/processed_shadow_dsm_native_10m_metadata_v7.json` for `crop_id=0`:
-
-- Metadata timestamp: `20141005160138`
-- Demo datetime: `2014-10-05 16:01:38`
-- Metadata solar elevation: `50.8 deg`
-- Metadata solar azimuth: `150.3 deg`
-
-Use UTC offset `0` unless your project-specific metadata convention states otherwise.
+Urban DSM, 5 October 2014 at 16:01:38 UTC:
 
 ```bash
-python run_demo.py \
-  --input demo_data/sample_dsm_jax_355.tif \
-  --output outputs/sample_dsm_jax_355_sunlit.tif \
-  --datetime "2014-10-05 16:01:38" \
-  --tz-offset 0
+python run_demo.py --input demo_data/sample_dsm_jax_355.tif --output outputs/sample_dsm_jax_355_sunlit.tif --datetime "2014-10-05 16:01:38" --tz-offset 0
 ```
 
-Compare against the bundled expected output:
+Run and verify both examples with one command:
 
 ```bash
-python scripts/compare_to_expected.py \
-  --generated outputs/sample_dsm_jax_355_sunlit.tif \
-  --expected demo_data/sample_dsm_jax_355_sunlit_expected.tif
+python scripts/verify_examples.py
 ```
 
-Windows users can run both examples with:
+The reference rasters in this version use `deduction=1.0`, adaptive height steps without a fixed minimum, and the v0.2.0 coordinate conventions. They are software regression references, not independent shadow observations.
 
-```bat
-examples\run_demo_windows.bat
-```
+## Parameters and output
 
-Linux/macOS users can run both examples with:
+The command line defaults to `--backend cupy --device 0 --deduction 1.0 --min-height-bin 0`. A CUDA failure stops execution; it does not silently switch to a CPU or PyTorch implementation. `--backend numpy` explicitly selects the CPU reference implementation, which is intended for verification and small inputs.
 
-```bash
-bash examples/run_demo_linux.sh
-```
+`--deduction` controls the final envelope correction in units of the adaptive height step. Its default is **1.0**. `--min-height-bin 0` leaves the step fully adaptive to solar direction and pixel dimensions. A positive minimum is an explicit legacy option and can skip spatial samples at low solar elevations. `--max-iterations` optionally limits the number of height samples; exceeding it raises an error rather than returning a partial result.
 
-## Output Encoding
+The output is a single-band `uint8` GeoTIFF with the input grid and georeferencing:
 
-The demo writes a single-band `uint8` GeoTIFF:
+| Value | Meaning |
+|---|---|
+| 0 | Shadow |
+| 1 | Sunlit |
+| 255 | NoData |
 
-```text
-0   = shadow
-1   = sunlit
-255 = nodata / invalid
-```
+Timing JSON records the backend, version, parameters, solar geometry, and elapsed stages. Projection elapsed time includes data transfers and kernel initialization where applicable.
 
-The compiled core returns the opposite binary convention:
+## Input conventions
 
-```text
-1 = shadow
-0 = non-shadow / sunlit
-```
+Use a north-up, single-band DEM, DSM, or building-height GeoTIFF with CRS metadata. Heights must be in metres; convert storey counts before use. Projected horizontal units are converted to metres, and solar azimuth is corrected for grid convergence. Geographic pixel dimensions are estimated at the raster centre.
 
-The public wrapper converts the core output into the public `0/1/255` encoding.
+NoData cells are filled with the minimum valid height during projection and restored to 255 in the output. This fill cannot reconstruct missing obstacles. Shadows from outside the supplied raster are not modelled; include a suitable surrounding buffer when edge shadows matter.
 
-## Input Data Requirements
+The default core cutoff is `sun_vector[2] > 0.03`, approximately 1.72° elevation. Unsupported positive daylight angles raise an error. The CLI writes all valid pixels as shadow at or below the horizon.
 
-Input rasters must be single-band height GeoTIFFs with CRS and transform metadata. DEM, DSM, building-height rasters, and other meter-based height surfaces are supported.
+See [Input specification](docs/INPUT_SPEC.md), [Core API](docs/CORE_API.md), and [Changes](CHANGELOG.md).
 
-For geographic CRS inputs such as EPSG:4326, the demo estimates meter-scale pixel size from the center latitude. For projected CRS inputs, transform units are assumed to be meters.
+## Other workflows
 
-More details are in [docs/INPUT_SPEC.md](docs/INPUT_SPEC.md).
+Building-storey estimation, radiation estimation, and statistical/RPV examples are available separately on the [public-release-demos branch](https://github.com/SiqingLyu/SHADE/tree/public-release-demos).
 
-## Core Wheel API
+## License
 
-The compiled wheel must expose:
-
-```python
-from shadow_core import project_shadows_graphical
-```
-
-See [docs/CORE_API.md](docs/CORE_API.md) for the expected function signature and data conventions.
+See [LICENSE.md](LICENSE.md). The projection engine is supplied as a compiled binary. Third-party software and data retain their respective terms.

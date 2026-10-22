@@ -1,99 +1,32 @@
-# Core Wheel API
-
-This document defines the API expected from the compiled `shadow_core` wheel used by the demo.
-
-## Import Contract
-
-The public demo imports the core function as:
+# Core API
 
 ```python
-from shadow_core import project_shadows_graphical
-```
+from shadow_core import __version__, project_shadows_graphical
 
-The installed wheel must therefore provide a Python package or extension module named `shadow_core`.
-
-## Function Signature
-
-The package must expose a callable function compatible with:
-
-```python
-project_shadows_graphical(
-    dem,
-    sun_vector,
-    dx,
-    dy=None,
-    *,
+shadow = project_shadows_graphical(
+    dem, sun_vector, dx, dy=None,
     min_sun_z=0.03,
     component_eps=1e-8,
     horizontal_eps=1e-8,
-    min_height_bin=0.5,
-    max_iterations=20000,
+    min_height_bin=0.0,
+    max_iterations=None,
     return_envelope=False,
+    deduction=1.0,
+    backend="cupy",
+    device=0,
 )
 ```
 
-The public demo currently forwards `dem`, `sun_vector`, `dx`, `dy`, `min_sun_z`, `min_height_bin`, `max_iterations`, and `return_envelope`.
+`dem` is a non-empty, finite 2-D NumPy array of heights in metres. The CuPy backend also accepts a CuPy array and returns a NumPy result after synchronization. Input values are copied and internally shifted by their minimum; input arrays are not modified. Fill invalid cells before calling the core.
 
-## Inputs
+`sun_vector` is a finite unit vector with axes east, south, and up, expressed relative to the raster grid. `dx` and `dy` are positive pixel dimensions in metres. With `dy=None`, both dimensions equal `dx`.
 
-`dem` is a 2D NumPy array:
+`backend="cupy"` selects fused CUDA updates and requires CuPy, a compatible NVIDIA GPU, and NVRTC. `device` is the CUDA device index. There is no automatic fallback. `backend="numpy"` explicitly selects the CPU reference.
 
-```python
-np.ndarray, dtype=float32, shape=(rows, cols)
-```
+The adaptive height step is half the minimum of `abs(vz*dx/vx)` and `abs(vz*dy/vy)` for horizontal vector components exceeding `component_eps`. With the default `min_height_bin=0`, no fixed height floor is applied. Height samples descend from the maximum relative height. Rounded integer displacements retain the first sample of each consecutive repeated displacement. Samples without raster overlap are omitted. The final envelope subtracts `deduction * height_step`, with **deduction=1.0 by default**.
 
-Values are height values in meters. Invalid cells are filled before calling the core and restored to `255` in the public output.
+`max_iterations=None` permits the full height-sample sequence. A positive integer sets an explicit cap; exceeding it raises `RuntimeError`. Invalid geometry, non-finite values, non-unit sun vectors, and daylight vectors at or below `min_sun_z` raise errors. Near-vertical sun or a flat surface produces an empty shadow mask.
 
-`sun_vector` is a length-3 unit vector:
+The default result is a `numpy.uint8` mask: **1=shadow, 0=sunlit**. With `return_envelope=True`, the result is the corrected relative `numpy.float32` envelope at shadowed cells and zero elsewhere. The GeoTIFF wrapper converts the mask to **0=shadow, 1=sunlit, 255=NoData**.
 
-```python
-[vx, vy, vz]
-```
-
-Coordinate convention:
-
-```text
-x = east
-y = south
-z = up
-```
-
-`dx` and `dy` are pixel sizes in meters. If `dy=None`, the core should treat `dy` as equal to `dx`.
-
-## Parameters
-
-`min_sun_z` is a low-sun filter threshold. The public default is `0.03`.
-
-`min_height_bin` is the minimum height discretization interval in meters. The public default is `0.5`.
-
-`max_iterations` is an execution cap. The public default is `20000`.
-
-`return_envelope` controls the return type:
-
-- `False`: return a binary shadow mask.
-- `True`: return the core-defined height envelope.
-
-## Return Values
-
-When `return_envelope=False`, return a 2D array convertible to `numpy.uint8` with:
-
-```text
-1 = shadow
-0 = non-shadow / sunlit
-```
-
-The public demo converts this to:
-
-```text
-0   = shadow
-1   = sunlit
-255 = nodata / invalid
-```
-
-When `return_envelope=True`, return the core-defined envelope array, typically `numpy.float32`.
-
-## Error Handling
-
-The core package should raise clear exceptions for invalid inputs, unsupported devices, CUDA/PyTorch mismatches, memory exhaustion, invalid sun vectors, non-positive pixel sizes, and execution-limit failures.
-
-The public demo records major runtime stages in a timing JSON file to help diagnose failures.
+Version 0.2.0 preserves the height-slice sampling convention while changing the default execution engine and removing the fixed 0.5 m height floor. Results can differ from v1.0 reference files. The supplied v0.2.0 reference outputs use the new defaults.

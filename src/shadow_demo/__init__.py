@@ -1,3 +1,3 @@
-"""Public demo wrapper for closed-source shadow simulation core."""
+"""SHADE terrain and building shadow simulation."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

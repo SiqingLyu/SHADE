@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "shadow-demo-public"
-version = "0.1.0"
-description = "Public demo wrapper for single-time terrain/building shadow simulation using a private compiled core."
+version = "0.2.0"
+description = "SHADE terrain and building shadow simulation with a compiled CuPy projection engine."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

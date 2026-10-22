@@ -8,7 +8,7 @@ Coordinate convention for the returned sun vector:
     y = south
     z = up
 
-The vector is compatible with the private ``project_shadows_graphical`` core.
+The vector is compatible with the compiled ``project_shadows_graphical`` core.
 """
 
 from __future__ import annotations
