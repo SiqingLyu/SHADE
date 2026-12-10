@@ -4,6 +4,7 @@ This repository accompanies the manuscript *Dynamic terrain-building shadows res
 
 ## Package contents
 
+- `paper_2018/` contains the **production SHADE source used for the paper**. National building, national terrain and city production each have their own archived kernel and driver. The source hashes, run commands and regression results are in the [production guide](paper_2018/README.md). The [associated dataset](https://doi.org/10.5281/zenodo.25038264) contains the national building heights used to reconstruct the building inputs.
 - `storey_estimation/`: SEASONet building-storey inference with the compatible checkpoint, a real four-band Sentinel-2 patch, expected GeoTIFF outputs, and a numerical verification script.
 - `radiation_estimation/`: Stage-1 station-sequence Rs/Kd models and the Stage-2 pixel model, processed test subsets, training/inference entry points, and a data/model smoke test.
 - `statistical_analysis/`: real-data demonstrations for main Figs. 1–5, selected Extended Data validation summaries, Nanjing intermediate products, and the RPV estimation workflow.
@@ -64,4 +65,4 @@ The full-resolution imagery, nationwide predictions and complete training/evalua
 
 ## License
 
-Author-created source code and example artifacts are supplied under the [MIT License](LICENSE). Third-party data and software remain subject to their original terms.
+Author-owned code in this revision is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Contact the corresponding author about commercial use outside the permitted purposes. Beijing Normal University has filed Chinese patent application 202611352483.0 concerning SHADE (inventors: Siqing Lyu and Hong Tang); the application is under substantive examination. See the [notices](NOTICE.md) for historical licences, third-party material and data terms.

@@ -1,0 +1,33 @@
+{
+  "production_geometry": "Frozen exact rounded-shift production kernel, not benchmark alpha=0.3 or v1.6.",
+  "files": [
+    {
+      "file": "vendor/building_cpu_reference.py",
+      "sha256": "e8bcf1a853cfc7c6e7e5bf0534797c63d98199a88387f0878113ea489e5a1e6a"
+    },
+    {
+      "file": "vendor/building_geometry.py",
+      "sha256": "1228ed5c5c0acd4cc19003597f5f58a86deee29812e2c8e116771bc8e37fae46"
+    },
+    {
+      "file": "vendor/resident_engine.py",
+      "sha256": "8580b10e57c3c06b7aff2e3c5b63d039d9d7b5ba8291358f4096f123522abf03"
+    },
+    {
+      "file": "vendor/cuda_driver.py",
+      "sha256": "6e3687ab9a66ea1b8c2deba1bdedfae8124b81289d3e8283e620d374fb3c8f12"
+    },
+    {
+      "file": "vendor/shade_resident.cu",
+      "sha256": "b93085a6a64f662ac09a4a75210785d7c9879eab74aaa90fab7344bc10e314fa"
+    },
+    {
+      "file": "vendor/solar_utc.py",
+      "sha256": "bee5b2b1d4ce419d404dcb4252e854e58a93b9010b621cf75c0d0ebd0fc3ad53"
+    },
+    {
+      "file": "vendor/terrain_cpu_reference.py",
+      "sha256": "b82bbb1d252182e36c02f5e91fcc4783388652a90581233e9ef82a3491f8385c"
+    }
+  ]
+}

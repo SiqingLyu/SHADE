@@ -1,0 +1,23 @@
+{
+  "schema": "nine-city-full-chain-daily-6GPU-v1",
+  "year": 2018,
+  "include_previous_utc_day": true,
+  "output_root": "/home/tang/lsq/ShadowProduct/Experiments",
+  "experiment_name": "NineCity_2018_daily_dekad_6GPU_v1",
+  "building_roots": ["/home/tang/lsq/ShadowProduct/CBRA_masked_2018"],
+  "dem_roots": ["/www/lsq/DEM/China_0p5_DEM_SRTM_30m"],
+  "window_degrees": 0.5,
+  "buffer_degrees_each_side": 0.1,
+  "building_resolution_m": 10.0,
+  "floor_height_m": 3.0,
+  "building_missing_tiles_as_zero": true,
+  "representative_days": [5, 15, 25],
+  "min_solar_elevation_deg": 5.0,
+  "sun_min_z": 0.01,
+  "max_simulation_pixels": 120000000,
+  "dem_plausible_min_m": -600.0,
+  "dem_plausible_max_m": 9000.0,
+  "building_height_cap_m": 255,
+  "allow_missing_buffer": false,
+  "compression": "LZW"
+}

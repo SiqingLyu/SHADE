@@ -1,0 +1,5102 @@
+[
+  {
+    "id": "105p0_28p8",
+    "longitude": 105.25,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      105.0,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p0_28p8.tif",
+    "dem_filename": "DEM_105.0_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p0_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "105p0_29p3",
+    "longitude": 105.25,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      105.0,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p0_29p3.tif",
+    "dem_filename": "DEM_105.0_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p0_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "105p5_28p8",
+    "longitude": 105.75,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      105.5,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p5_28p8.tif",
+    "dem_filename": "DEM_105.5_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p5_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "105p5_29p3",
+    "longitude": 105.75,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      105.5,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p5_29p3.tif",
+    "dem_filename": "DEM_105.5_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p5_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "105p5_29p8",
+    "longitude": 105.75,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      105.5,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p5_29p8.tif",
+    "dem_filename": "DEM_105.5_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p5_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "105p5_30p3",
+    "longitude": 105.75,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      105.5,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_105p5_30p3.tif",
+    "dem_filename": "DEM_105.5_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        105.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_105p5_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p0_28p3",
+    "longitude": 106.25,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      106.0,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p0_28p3.tif",
+    "dem_filename": "DEM_106.0_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p0_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p0_28p8",
+    "longitude": 106.25,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      106.0,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p0_28p8.tif",
+    "dem_filename": "DEM_106.0_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p0_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p0_29p3",
+    "longitude": 106.25,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      106.0,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p0_29p3.tif",
+    "dem_filename": "DEM_106.0_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p0_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p0_29p8",
+    "longitude": 106.25,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      106.0,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p0_29p8.tif",
+    "dem_filename": "DEM_106.0_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p0_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p0_30p3",
+    "longitude": 106.25,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      106.0,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p0_30p3.tif",
+    "dem_filename": "DEM_106.0_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p0_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p5_28p3",
+    "longitude": 106.75,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      106.5,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p5_28p3.tif",
+    "dem_filename": "DEM_106.5_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p5_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p5_28p8",
+    "longitude": 106.75,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      106.5,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p5_28p8.tif",
+    "dem_filename": "DEM_106.5_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p5_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p5_29p3",
+    "longitude": 106.75,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      106.5,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p5_29p3.tif",
+    "dem_filename": "DEM_106.5_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p5_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p5_29p8",
+    "longitude": 106.75,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      106.5,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p5_29p8.tif",
+    "dem_filename": "DEM_106.5_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p5_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "106p5_30p3",
+    "longitude": 106.75,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      106.5,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_106p5_30p3.tif",
+    "dem_filename": "DEM_106.5_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        106.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_106p5_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_28p3",
+    "longitude": 107.25,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      107.0,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_28p3.tif",
+    "dem_filename": "DEM_107.0_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_28p8",
+    "longitude": 107.25,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      107.0,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_28p8.tif",
+    "dem_filename": "DEM_107.0_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_29p3",
+    "longitude": 107.25,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      107.0,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_29p3.tif",
+    "dem_filename": "DEM_107.0_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_29p8",
+    "longitude": 107.25,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      107.0,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_29p8.tif",
+    "dem_filename": "DEM_107.0_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_30p3",
+    "longitude": 107.25,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      107.0,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_30p3.tif",
+    "dem_filename": "DEM_107.0_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p0_30p8",
+    "longitude": 107.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      107.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p0_30p8.tif",
+    "dem_filename": "DEM_107.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_28p8",
+    "longitude": 107.75,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      107.5,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p5_28p8.tif",
+    "dem_filename": "DEM_107.5_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_29p3",
+    "longitude": 107.75,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      107.5,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p5_29p3.tif",
+    "dem_filename": "DEM_107.5_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_29p8",
+    "longitude": 107.75,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      107.5,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p5_29p8.tif",
+    "dem_filename": "DEM_107.5_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_30p3",
+    "longitude": 107.75,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      107.5,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p5_30p3.tif",
+    "dem_filename": "DEM_107.5_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_30p8",
+    "longitude": 107.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      107.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_107p5_30p8.tif",
+    "dem_filename": "DEM_107.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "107p5_33p8",
+    "longitude": 107.75,
+    "latitude": 34.05,
+    "tile_lower_left": [
+      107.5,
+      33.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_107p5_33p8.tif",
+    "dem_filename": "DEM_107.5_33.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        107.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_107p5_33p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_28p3",
+    "longitude": 108.25,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      108.0,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_28p3.tif",
+    "dem_filename": "DEM_108.0_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_28p8",
+    "longitude": 108.25,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      108.0,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_28p8.tif",
+    "dem_filename": "DEM_108.0_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_29p3",
+    "longitude": 108.25,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      108.0,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_29p3.tif",
+    "dem_filename": "DEM_108.0_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_29p8",
+    "longitude": 108.25,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      108.0,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_29p8.tif",
+    "dem_filename": "DEM_108.0_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_30p3",
+    "longitude": 108.25,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      108.0,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_30p3.tif",
+    "dem_filename": "DEM_108.0_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_30p8",
+    "longitude": 108.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      108.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_30p8.tif",
+    "dem_filename": "DEM_108.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_31p3",
+    "longitude": 108.25,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      108.0,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_31p3.tif",
+    "dem_filename": "DEM_108.0_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_31p8",
+    "longitude": 108.25,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      108.0,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p0_31p8.tif",
+    "dem_filename": "DEM_108.0_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_33p8",
+    "longitude": 108.25,
+    "latitude": 34.05,
+    "tile_lower_left": [
+      108.0,
+      33.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_108p0_33p8.tif",
+    "dem_filename": "DEM_108.0_33.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_33p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p0_34p3",
+    "longitude": 108.25,
+    "latitude": 34.55,
+    "tile_lower_left": [
+      108.0,
+      34.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_108p0_34p3.tif",
+    "dem_filename": "DEM_108.0_34.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p0_34p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_27p8",
+    "longitude": 108.75,
+    "latitude": 28.05,
+    "tile_lower_left": [
+      108.5,
+      27.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_27p8.tif",
+    "dem_filename": "DEM_108.5_27.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_27p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_28p3",
+    "longitude": 108.75,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      108.5,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_28p3.tif",
+    "dem_filename": "DEM_108.5_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_28p8",
+    "longitude": 108.75,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      108.5,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_28p8.tif",
+    "dem_filename": "DEM_108.5_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_29p3",
+    "longitude": 108.75,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      108.5,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_29p3.tif",
+    "dem_filename": "DEM_108.5_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_29p8",
+    "longitude": 108.75,
+    "latitude": 30.05,
+    "tile_lower_left": [
+      108.5,
+      29.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_29p8.tif",
+    "dem_filename": "DEM_108.5_29.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_29p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_30p3",
+    "longitude": 108.75,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      108.5,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_30p3.tif",
+    "dem_filename": "DEM_108.5_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_30p8",
+    "longitude": 108.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      108.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_30p8.tif",
+    "dem_filename": "DEM_108.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_31p3",
+    "longitude": 108.75,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      108.5,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_31p3.tif",
+    "dem_filename": "DEM_108.5_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_31p8",
+    "longitude": 108.75,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      108.5,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_108p5_31p8.tif",
+    "dem_filename": "DEM_108.5_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_33p3",
+    "longitude": 108.75,
+    "latitude": 33.55,
+    "tile_lower_left": [
+      108.5,
+      33.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_108p5_33p3.tif",
+    "dem_filename": "DEM_108.5_33.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        33.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_33p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_33p8",
+    "longitude": 108.75,
+    "latitude": 34.05,
+    "tile_lower_left": [
+      108.5,
+      33.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_108p5_33p8.tif",
+    "dem_filename": "DEM_108.5_33.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_33p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "108p5_34p3",
+    "longitude": 108.75,
+    "latitude": 34.55,
+    "tile_lower_left": [
+      108.5,
+      34.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_108p5_34p3.tif",
+    "dem_filename": "DEM_108.5_34.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        108.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_108p5_34p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_27p8",
+    "longitude": 109.25,
+    "latitude": 28.05,
+    "tile_lower_left": [
+      109.0,
+      27.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_27p8.tif",
+    "dem_filename": "DEM_109.0_27.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_27p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_28p3",
+    "longitude": 109.25,
+    "latitude": 28.55,
+    "tile_lower_left": [
+      109.0,
+      28.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_28p3.tif",
+    "dem_filename": "DEM_109.0_28.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        28.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_28p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_28p8",
+    "longitude": 109.25,
+    "latitude": 29.05,
+    "tile_lower_left": [
+      109.0,
+      28.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_28p8.tif",
+    "dem_filename": "DEM_109.0_28.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_28p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_29p3",
+    "longitude": 109.25,
+    "latitude": 29.55,
+    "tile_lower_left": [
+      109.0,
+      29.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_29p3.tif",
+    "dem_filename": "DEM_109.0_29.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        29.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_29p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_30p3",
+    "longitude": 109.25,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      109.0,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_30p3.tif",
+    "dem_filename": "DEM_109.0_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_30p8",
+    "longitude": 109.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      109.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_30p8.tif",
+    "dem_filename": "DEM_109.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_31p3",
+    "longitude": 109.25,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      109.0,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_31p3.tif",
+    "dem_filename": "DEM_109.0_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_31p8",
+    "longitude": 109.25,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      109.0,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p0_31p8.tif",
+    "dem_filename": "DEM_109.0_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_33p8",
+    "longitude": 109.25,
+    "latitude": 34.05,
+    "tile_lower_left": [
+      109.0,
+      33.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_109p0_33p8.tif",
+    "dem_filename": "DEM_109.0_33.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_33p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p0_34p3",
+    "longitude": 109.25,
+    "latitude": 34.55,
+    "tile_lower_left": [
+      109.0,
+      34.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_109p0_34p3.tif",
+    "dem_filename": "DEM_109.0_34.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p0_34p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p5_30p3",
+    "longitude": 109.75,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      109.5,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p5_30p3.tif",
+    "dem_filename": "DEM_109.5_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p5_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p5_30p8",
+    "longitude": 109.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      109.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p5_30p8.tif",
+    "dem_filename": "DEM_109.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p5_31p3",
+    "longitude": 109.75,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      109.5,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_109p5_31p3.tif",
+    "dem_filename": "DEM_109.5_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p5_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "109p5_33p8",
+    "longitude": 109.75,
+    "latitude": 34.05,
+    "tile_lower_left": [
+      109.5,
+      33.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "西安市"
+    ],
+    "building_filename": "CBRA_NoS_109p5_33p8.tif",
+    "dem_filename": "DEM_109.5_33.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        109.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        34.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_109p5_33p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "110p0_30p8",
+    "longitude": 110.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      110.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_110p0_30p8.tif",
+    "dem_filename": "DEM_110.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        110.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_110p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "110p0_31p3",
+    "longitude": 110.25,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      110.0,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "重庆"
+    ],
+    "building_filename": "CBRA_NoS_110p0_31p3.tif",
+    "dem_filename": "DEM_110.0_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        110.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_110p0_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "112p5_23p3",
+    "longitude": 112.75,
+    "latitude": 23.55,
+    "tile_lower_left": [
+      112.5,
+      23.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_112p5_23p3.tif",
+    "dem_filename": "DEM_112.5_23.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        112.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_112p5_23p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p0_22p3",
+    "longitude": 113.25,
+    "latitude": 22.55,
+    "tile_lower_left": [
+      113.0,
+      22.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p0_22p3.tif",
+    "dem_filename": "DEM_113.0_22.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        22.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p0_22p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p0_22p8",
+    "longitude": 113.25,
+    "latitude": 23.05,
+    "tile_lower_left": [
+      113.0,
+      22.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p0_22p8.tif",
+    "dem_filename": "DEM_113.0_22.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p0_22p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p0_23p3",
+    "longitude": 113.25,
+    "latitude": 23.55,
+    "tile_lower_left": [
+      113.0,
+      23.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p0_23p3.tif",
+    "dem_filename": "DEM_113.0_23.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p0_23p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p5_22p3",
+    "longitude": 113.75,
+    "latitude": 22.55,
+    "tile_lower_left": [
+      113.5,
+      22.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p5_22p3.tif",
+    "dem_filename": "DEM_113.5_22.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        22.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p5_22p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p5_22p8",
+    "longitude": 113.75,
+    "latitude": 23.05,
+    "tile_lower_left": [
+      113.5,
+      22.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p5_22p8.tif",
+    "dem_filename": "DEM_113.5_22.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p5_22p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p5_23p3",
+    "longitude": 113.75,
+    "latitude": 23.55,
+    "tile_lower_left": [
+      113.5,
+      23.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p5_23p3.tif",
+    "dem_filename": "DEM_113.5_23.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p5_23p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "113p5_23p8",
+    "longitude": 113.75,
+    "latitude": 24.05,
+    "tile_lower_left": [
+      113.5,
+      23.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_113p5_23p8.tif",
+    "dem_filename": "DEM_113.5_23.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        113.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        24.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_113p5_23p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "114p0_23p3",
+    "longitude": 114.25,
+    "latitude": 23.55,
+    "tile_lower_left": [
+      114.0,
+      23.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_114p0_23p3.tif",
+    "dem_filename": "DEM_114.0_23.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        114.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        23.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_114p0_23p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "114p0_23p8",
+    "longitude": 114.25,
+    "latitude": 24.05,
+    "tile_lower_left": [
+      114.0,
+      23.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "广州市"
+    ],
+    "building_filename": "CBRA_NoS_114p0_23p8.tif",
+    "dem_filename": "DEM_114.0_23.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        114.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        24.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_114p0_23p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "115p0_39p3",
+    "longitude": 115.25,
+    "latitude": 39.55,
+    "tile_lower_left": [
+      115.0,
+      39.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_115p0_39p3.tif",
+    "dem_filename": "DEM_115.0_39.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        115.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        39.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_115p0_39p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "115p0_39p8",
+    "longitude": 115.25,
+    "latitude": 40.05,
+    "tile_lower_left": [
+      115.0,
+      39.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_115p0_39p8.tif",
+    "dem_filename": "DEM_115.0_39.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        115.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_115p0_39p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "115p5_39p3",
+    "longitude": 115.75,
+    "latitude": 39.55,
+    "tile_lower_left": [
+      115.5,
+      39.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_115p5_39p3.tif",
+    "dem_filename": "DEM_115.5_39.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        115.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        39.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_115p5_39p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "115p5_39p8",
+    "longitude": 115.75,
+    "latitude": 40.05,
+    "tile_lower_left": [
+      115.5,
+      39.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_115p5_39p8.tif",
+    "dem_filename": "DEM_115.5_39.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        115.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_115p5_39p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "115p5_40p3",
+    "longitude": 115.75,
+    "latitude": 40.55,
+    "tile_lower_left": [
+      115.5,
+      40.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_115p5_40p3.tif",
+    "dem_filename": "DEM_115.5_40.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        115.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_115p5_40p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p0_39p3",
+    "longitude": 116.25,
+    "latitude": 39.55,
+    "tile_lower_left": [
+      116.0,
+      39.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p0_39p3.tif",
+    "dem_filename": "DEM_116.0_39.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        39.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p0_39p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p0_39p8",
+    "longitude": 116.25,
+    "latitude": 40.05,
+    "tile_lower_left": [
+      116.0,
+      39.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p0_39p8.tif",
+    "dem_filename": "DEM_116.0_39.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p0_39p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p0_40p3",
+    "longitude": 116.25,
+    "latitude": 40.55,
+    "tile_lower_left": [
+      116.0,
+      40.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p0_40p3.tif",
+    "dem_filename": "DEM_116.0_40.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p0_40p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p0_40p8",
+    "longitude": 116.25,
+    "latitude": 41.05,
+    "tile_lower_left": [
+      116.0,
+      40.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p0_40p8.tif",
+    "dem_filename": "DEM_116.0_40.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p0_40p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p5_39p3",
+    "longitude": 116.75,
+    "latitude": 39.55,
+    "tile_lower_left": [
+      116.5,
+      39.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p5_39p3.tif",
+    "dem_filename": "DEM_116.5_39.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        39.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p5_39p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p5_39p8",
+    "longitude": 116.75,
+    "latitude": 40.05,
+    "tile_lower_left": [
+      116.5,
+      39.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p5_39p8.tif",
+    "dem_filename": "DEM_116.5_39.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p5_39p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p5_40p3",
+    "longitude": 116.75,
+    "latitude": 40.55,
+    "tile_lower_left": [
+      116.5,
+      40.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p5_40p3.tif",
+    "dem_filename": "DEM_116.5_40.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p5_40p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "116p5_40p8",
+    "longitude": 116.75,
+    "latitude": 41.05,
+    "tile_lower_left": [
+      116.5,
+      40.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_116p5_40p8.tif",
+    "dem_filename": "DEM_116.5_40.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        116.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_116p5_40p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "117p0_39p8",
+    "longitude": 117.25,
+    "latitude": 40.05,
+    "tile_lower_left": [
+      117.0,
+      39.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_117p0_39p8.tif",
+    "dem_filename": "DEM_117.0_39.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        117.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_117p0_39p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "117p0_40p3",
+    "longitude": 117.25,
+    "latitude": 40.55,
+    "tile_lower_left": [
+      117.0,
+      40.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_117p0_40p3.tif",
+    "dem_filename": "DEM_117.0_40.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        117.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_117p0_40p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "117p5_40p3",
+    "longitude": 117.75,
+    "latitude": 40.55,
+    "tile_lower_left": [
+      117.5,
+      40.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "北京"
+    ],
+    "building_filename": "CBRA_NoS_117p5_40p3.tif",
+    "dem_filename": "DEM_117.5_40.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        117.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        40.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_117p5_40p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "118p0_31p8",
+    "longitude": 118.25,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      118.0,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_118p0_31p8.tif",
+    "dem_filename": "DEM_118.0_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        118.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_118p0_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "118p5_30p8",
+    "longitude": 118.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      118.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_118p5_30p8.tif",
+    "dem_filename": "DEM_118.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        118.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_118p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "118p5_31p3",
+    "longitude": 118.75,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      118.5,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_118p5_31p3.tif",
+    "dem_filename": "DEM_118.5_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        118.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_118p5_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "118p5_31p8",
+    "longitude": 118.75,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      118.5,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_118p5_31p8.tif",
+    "dem_filename": "DEM_118.5_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        118.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_118p5_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "118p5_32p3",
+    "longitude": 118.75,
+    "latitude": 32.55,
+    "tile_lower_left": [
+      118.5,
+      32.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_118p5_32p3.tif",
+    "dem_filename": "DEM_118.5_32.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        118.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_118p5_32p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "119p0_30p8",
+    "longitude": 119.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      119.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_119p0_30p8.tif",
+    "dem_filename": "DEM_119.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        119.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_119p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "119p0_31p3",
+    "longitude": 119.25,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      119.0,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_119p0_31p3.tif",
+    "dem_filename": "DEM_119.0_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        119.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_119p0_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "119p0_31p8",
+    "longitude": 119.25,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      119.0,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_119p0_31p8.tif",
+    "dem_filename": "DEM_119.0_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        119.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_119p0_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "119p0_32p3",
+    "longitude": 119.25,
+    "latitude": 32.55,
+    "tile_lower_left": [
+      119.0,
+      32.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "南京"
+    ],
+    "building_filename": "CBRA_NoS_119p0_32p3.tif",
+    "dem_filename": "DEM_119.0_32.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        119.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_119p0_32p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "120p5_30p8",
+    "longitude": 120.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      120.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_120p5_30p8.tif",
+    "dem_filename": "DEM_120.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        120.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_120p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p0_30p3",
+    "longitude": 121.25,
+    "latitude": 30.55,
+    "tile_lower_left": [
+      121.0,
+      30.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p0_30p3.tif",
+    "dem_filename": "DEM_121.0_30.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        30.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p0_30p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p0_30p8",
+    "longitude": 121.25,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      121.0,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p0_30p8.tif",
+    "dem_filename": "DEM_121.0_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p0_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p0_31p3",
+    "longitude": 121.25,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      121.0,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p0_31p3.tif",
+    "dem_filename": "DEM_121.0_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p0_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p0_31p8",
+    "longitude": 121.25,
+    "latitude": 32.05,
+    "tile_lower_left": [
+      121.0,
+      31.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p0_31p8.tif",
+    "dem_filename": "DEM_121.0_31.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        32.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p0_31p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p5_30p8",
+    "longitude": 121.75,
+    "latitude": 31.05,
+    "tile_lower_left": [
+      121.5,
+      30.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p5_30p8.tif",
+    "dem_filename": "DEM_121.5_30.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.300000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p5_30p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "121p5_31p3",
+    "longitude": 121.75,
+    "latitude": 31.55,
+    "tile_lower_left": [
+      121.5,
+      31.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "上海"
+    ],
+    "building_filename": "CBRA_NoS_121p5_31p3.tif",
+    "dem_filename": "DEM_121.5_31.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        121.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        31.800000000000068,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_121p5_31p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p0_41p3",
+    "longitude": 122.25,
+    "latitude": 41.55,
+    "tile_lower_left": [
+      122.0,
+      41.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p0_41p3.tif",
+    "dem_filename": "DEM_122.0_41.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p0_41p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p0_41p8",
+    "longitude": 122.25,
+    "latitude": 42.05,
+    "tile_lower_left": [
+      122.0,
+      41.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p0_41p8.tif",
+    "dem_filename": "DEM_122.0_41.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p0_41p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p5_40p8",
+    "longitude": 122.75,
+    "latitude": 41.05,
+    "tile_lower_left": [
+      122.5,
+      40.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p5_40p8.tif",
+    "dem_filename": "DEM_122.5_40.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p5_40p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p5_41p3",
+    "longitude": 122.75,
+    "latitude": 41.55,
+    "tile_lower_left": [
+      122.5,
+      41.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p5_41p3.tif",
+    "dem_filename": "DEM_122.5_41.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p5_41p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p5_41p8",
+    "longitude": 122.75,
+    "latitude": 42.05,
+    "tile_lower_left": [
+      122.5,
+      41.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p5_41p8.tif",
+    "dem_filename": "DEM_122.5_41.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p5_41p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "122p5_42p3",
+    "longitude": 122.75,
+    "latitude": 42.55,
+    "tile_lower_left": [
+      122.5,
+      42.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_122p5_42p3.tif",
+    "dem_filename": "DEM_122.5_42.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        122.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_122p5_42p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_41p3",
+    "longitude": 123.25,
+    "latitude": 41.55,
+    "tile_lower_left": [
+      123.0,
+      41.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_41p3.tif",
+    "dem_filename": "DEM_123.0_41.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_41p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_41p8",
+    "longitude": 123.25,
+    "latitude": 42.05,
+    "tile_lower_left": [
+      123.0,
+      41.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_41p8.tif",
+    "dem_filename": "DEM_123.0_41.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_41p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_42p3",
+    "longitude": 123.25,
+    "latitude": 42.55,
+    "tile_lower_left": [
+      123.0,
+      42.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_42p3.tif",
+    "dem_filename": "DEM_123.0_42.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_42p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_42p8",
+    "longitude": 123.25,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      123.0,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_42p8.tif",
+    "dem_filename": "DEM_123.0_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_43p3",
+    "longitude": 123.25,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      123.0,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_43p3.tif",
+    "dem_filename": "DEM_123.0_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p0_43p8",
+    "longitude": 123.25,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      123.0,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_123p0_43p8.tif",
+    "dem_filename": "DEM_123.0_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p0_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_41p3",
+    "longitude": 123.75,
+    "latitude": 41.55,
+    "tile_lower_left": [
+      123.5,
+      41.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_41p3.tif",
+    "dem_filename": "DEM_123.5_41.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        41.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_41p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_41p8",
+    "longitude": 123.75,
+    "latitude": 42.05,
+    "tile_lower_left": [
+      123.5,
+      41.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_41p8.tif",
+    "dem_filename": "DEM_123.5_41.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_41p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_42p3",
+    "longitude": 123.75,
+    "latitude": 42.55,
+    "tile_lower_left": [
+      123.5,
+      42.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_42p3.tif",
+    "dem_filename": "DEM_123.5_42.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        42.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_42p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_42p8",
+    "longitude": 123.75,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      123.5,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "沈阳市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_42p8.tif",
+    "dem_filename": "DEM_123.5_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_43p3",
+    "longitude": 123.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      123.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_43p3.tif",
+    "dem_filename": "DEM_123.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "123p5_43p8",
+    "longitude": 123.75,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      123.5,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_123p5_43p8.tif",
+    "dem_filename": "DEM_123.5_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        123.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_123p5_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p0_42p8",
+    "longitude": 124.25,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      124.0,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p0_42p8.tif",
+    "dem_filename": "DEM_124.0_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p0_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p0_43p3",
+    "longitude": 124.25,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      124.0,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p0_43p3.tif",
+    "dem_filename": "DEM_124.0_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p0_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p0_43p8",
+    "longitude": 124.25,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      124.0,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p0_43p8.tif",
+    "dem_filename": "DEM_124.0_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p0_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p5_42p8",
+    "longitude": 124.75,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      124.5,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p5_42p8.tif",
+    "dem_filename": "DEM_124.5_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p5_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p5_43p3",
+    "longitude": 124.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      124.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p5_43p3.tif",
+    "dem_filename": "DEM_124.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "124p5_43p8",
+    "longitude": 124.75,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      124.5,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_124p5_43p8.tif",
+    "dem_filename": "DEM_124.5_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        124.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_124p5_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "125p0_42p8",
+    "longitude": 125.25,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      125.0,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_125p0_42p8.tif",
+    "dem_filename": "DEM_125.0_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        125.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_125p0_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "125p0_43p3",
+    "longitude": 125.25,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      125.0,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_125p0_43p3.tif",
+    "dem_filename": "DEM_125.0_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        125.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_125p0_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "125p0_43p8",
+    "longitude": 125.25,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      125.0,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_125p0_43p8.tif",
+    "dem_filename": "DEM_125.0_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        125.00000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_125p0_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "125p5_42p8",
+    "longitude": 125.75,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      125.5,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_125p5_42p8.tif",
+    "dem_filename": "DEM_125.5_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        125.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_125p5_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "125p5_43p3",
+    "longitude": 125.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      125.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "四平市"
+    ],
+    "building_filename": "CBRA_NoS_125p5_43p3.tif",
+    "dem_filename": "DEM_125.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        125.50000000000011,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_125p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "86p5_42p8",
+    "longitude": 86.75,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      86.5,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_86p5_42p8.tif",
+    "dem_filename": "DEM_86.5_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        86.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_86p5_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "86p5_43p3",
+    "longitude": 86.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      86.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_86p5_43p3.tif",
+    "dem_filename": "DEM_86.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        86.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_86p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p0_42p8",
+    "longitude": 87.25,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      87.0,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p0_42p8.tif",
+    "dem_filename": "DEM_87.0_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p0_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p0_43p3",
+    "longitude": 87.25,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      87.0,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p0_43p3.tif",
+    "dem_filename": "DEM_87.0_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p0_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p0_43p8",
+    "longitude": 87.25,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      87.0,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p0_43p8.tif",
+    "dem_filename": "DEM_87.0_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p0_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p5_42p8",
+    "longitude": 87.75,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      87.5,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p5_42p8.tif",
+    "dem_filename": "DEM_87.5_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p5_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p5_43p3",
+    "longitude": 87.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      87.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p5_43p3.tif",
+    "dem_filename": "DEM_87.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p5_43p8",
+    "longitude": 87.75,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      87.5,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p5_43p8.tif",
+    "dem_filename": "DEM_87.5_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p5_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "87p5_44p3",
+    "longitude": 87.75,
+    "latitude": 44.55,
+    "tile_lower_left": [
+      87.5,
+      44.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_87p5_44p3.tif",
+    "dem_filename": "DEM_87.5_44.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        87.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        44.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_87p5_44p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "88p0_42p8",
+    "longitude": 88.25,
+    "latitude": 43.05,
+    "tile_lower_left": [
+      88.0,
+      42.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_88p0_42p8.tif",
+    "dem_filename": "DEM_88.0_42.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        88.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_88p0_42p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "88p0_43p3",
+    "longitude": 88.25,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      88.0,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_88p0_43p3.tif",
+    "dem_filename": "DEM_88.0_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        88.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_88p0_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "88p0_43p8",
+    "longitude": 88.25,
+    "latitude": 44.05,
+    "tile_lower_left": [
+      88.0,
+      43.8
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_88p0_43p8.tif",
+    "dem_filename": "DEM_88.0_43.8.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        88.00000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        44.30000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_88p0_43p8.tif",
+      "crs": "EPSG:4326"
+    }
+  },
+  {
+    "id": "88p5_43p3",
+    "longitude": 88.75,
+    "latitude": 43.55,
+    "tile_lower_left": [
+      88.5,
+      43.3
+    ],
+    "region": "nine_city_full_chain",
+    "cities": [
+      "乌鲁木齐市"
+    ],
+    "building_filename": "CBRA_NoS_88p5_43p3.tif",
+    "dem_filename": "DEM_88.5_43.3.tif",
+    "building_reference_grid": {
+      "transform": [
+        8.983152799999899e-05,
+        0.0,
+        88.50000000000006,
+        0.0,
+        -8.983152800000026e-05,
+        43.80000000000007,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "shape": [
+        5566,
+        5566
+      ],
+      "source": "CBRA_2018_88p5_43p3.tif",
+      "crs": "EPSG:4326"
+    }
+  }
+]
