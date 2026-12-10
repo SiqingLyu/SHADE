@@ -62,7 +62,7 @@ Lower the batch size if memory is insufficient. CUDA is used when available; CPU
 
 ## Validation design and objectives
 
-The training entry points support shuffled ten-fold sample validation (`kfold`) and independent held-out-station validation (`station`). Stage-1 Rs and Stage 2 use 13 held-out stations; Stage-1 Kd/Rdif uses the five stations with diffuse-radiation observations. Held-out target observations are excluded from training, and held-out Rs stations are also removed from auxiliary training sequences.
+The training entry points support shuffled ten-fold sample validation (`kfold`) and independent held-out-station validation (`station`). Stage-1 Rs and Stage 2 use 13 held-out stations; Stage-1 Kd/Rdif uses the five stations with diffuse-radiation observations. Held-out target observations are excluded from training, and held-out Rs stations are also removed from auxiliary training sequences. Of the 13 held-out Rs stations, 11 contribute matched observations and estimates to the independent 2018 benchmark reported in the manuscript (Supplementary Note 6.2).
 
 Stage-1 Rs uses 17 features per station token and minimizes Rs mean squared error. Stage-1 Kd uses 18 features, sigmoid-bounds Kd, and minimizes weighted Kd mean squared error. Stage 2 uses 22 main, three spatial and eight temporal features; Softplus constrains Rs and sigmoid constrains Kd. Training reports RMSE, MAE and mean bias error.
 

@@ -27,7 +27,7 @@ from resident_engine import Engine,metadata,sun_jobs
 
 BJ="116p0_39p8"
 DATES=[dt.date(2018,m,d) for m in range(1,13) for d in (5,15,25)]
-DEFAULT_FLOORS=Path("/home/tang/lsq/ShadowProduct/CBRA_masked_2018")
+DEFAULT_FLOORS=Path(os.path.join(os.environ.get('SHADE_PROJECT_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'CBRA_masked_2018'))
 LOW24=(1<<24)-1
 
 

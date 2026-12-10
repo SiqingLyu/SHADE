@@ -2,33 +2,33 @@
 """
 national_physical_from_radiation_typearea.py
 
-用途
-----
-根据两个已有脚本合并得到全国 1 km、分功能区的“物理潜力”结果：
+Purpose
+-------
+National 1 km physical potential by functional type, combining two existing scripts:
 
-1) 物理潜力计算公式继承：
+1) Physical-potential formula from:
    CFphysical_1km_fromRadiation_bboxRoofTotal.py
 
       physical(type) = Σ_h [ Rad_h(kWh/m²) × type_area_h(type, m²) ]
 
-   不引入 CF、PF、DF、POWER_DENSITY 等技术潜力参数。
+   No CF, PF, DF or POWER_DENSITY technical parameters are used.
 
-2) 分功能区逐小时累计流程继承：
+2) Hourly accumulation by functional type from:
    national_tech.py
 
-   支持 type_area 两种格式：
-   - 4 波段：rural / urban_residential / industry / public
-   - 3 波段：urban_residential / industry / public
-             此时 rural = valid_area - 三类城市功能区面积之和
+   Two type_area formats are supported:
+   - 4 bands: rural / urban_residential / industry / public
+   - 3 bands: urban_residential / industry / public
+             with rural = valid_area - sum of the three urban types
 
-3) 时间口径：
-   - 辐射文件名按 UTC 的 YYYYMMDDHH 解析；
-   - valid_area/type_area 路径按北京时间(UTC+8) 的 month/rep_day 选择旬代表日目录；
-   - valid_area/type_area 文件名中的 HH 仍为 UTC 小时；
-   - 若辐射数据是“旬代表日逐小时”，可按旬天数加权。
+3) Time basis:
+   - radiation file names are parsed as UTC YYYYMMDDHH;
+   - valid_area/type_area directories are selected by the Beijing-time (UTC+8) month/rep_day of the dekadal representative day;
+   - HH in valid_area/type_area file names is the UTC hour;
+   - representative-day hourly radiation can be weighted by dekad length.
 
-输出
-----
+Outputs
+-------
 OUT_DIR/
   physical/1000m/
     physical_ours_dynamic_rural_1000m.tif
@@ -37,20 +37,20 @@ OUT_DIR/
     physical_ours_dynamic_public_1000m.tif
     physical_ours_dynamic_total_1000m.tif
 
-    # 可选检查项，默认输出
-    physical_theory_rooftotal_1000m.tif       # Rad × roof_total，不考虑阴影
-    physical_actual_validarea_1000m.tif       # Rad × valid_area，理论上应接近/等于四类总和
+    # optional checks, written by default
+    physical_theory_rooftotal_1000m.tif       # Rad × roof_total, no shadow
+    physical_actual_validarea_1000m.tif       # Rad × valid_area, approximately equal to the sum of the four types
 
   mid_products/
-    annual_radiation_sum_kwh_m2_1km.tif       # 年累计辐射，单位 kWh/m²
-    annual_type_area_rad_multiband_1000m.tif  # 4 波段分功能区物理潜力
+    annual_radiation_sum_kwh_m2_1km.tif       # annual radiation, kWh/m²
+    annual_type_area_rad_multiband_1000m.tif  # 4-band physical potential by functional type
 
   annual_physical_summary_2018.csv
   run_config.json
 
-单位
-----
-若 RAD_TO_KWH_M2_SCALE 设置正确，输出 raster 和 summary 均为 kWh/pixel 或全国 kWh 总量。
+Units
+-----
+With a correct RAD_TO_KWH_M2_SCALE, rasters are in kWh/pixel and the summary gives national kWh totals.
 """
 
 from __future__ import annotations
@@ -80,74 +80,71 @@ from tqdm import tqdm
 YEAR_LOCAL = 2018
 UTC_OFFSET_HOURS = 8
 
-# -------- 辐射输入：文件名必须包含 UTC 时间 YYYYMMDDHH --------
-RAD_DIR = r"K:\1.SourceData\SunRadiaton\stage2_results_CBRAROI"
+# -------- radiation input: file names must contain UTC time YYYYMMDDHH --------
+RAD_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/SunRadiaton/stage2_results_CBRAROI')
 RAD_GLOB = r"**\*.tif"
 
-# 若辐射栅格不是 kWh/m²/hour，通过该系数转换到 kWh/m²/hour
+# scale factor converting radiation to kWh/m²/hour if needed
 # - Wh/m²/hour  -> 0.001
 # - W/m² hourly mean -> 0.001
-# - 已经是 kWh/m²/hour -> 1.0
+# - already kWh/m²/hour -> 1.0
 RAD_TO_KWH_M2_SCALE = 0.001
 
-# RAD -> 1km 重采样
+# RAD -> 1 km resampling
 RAD_RESAMPLE_METHOD = "nearest"  # nearest / bilinear
 RAD_DST_NODATA = -9999.0
 
-# 旬度权重模式：
-# - auto：自动判断是否像“旬代表日数据”，若是则按旬天数加权
-# - none：不加权
-# - dekad_days：强制按旬天数加权
+# dekadal weighting mode:
+# - auto: detect representative-day data and weight by dekad length
+# - none: no weighting
+# - dekad_days: always weight by dekad length
 TIME_WEIGHT_MODE = "auto"
 
-# -------- 动态 valid_area / type_area 输入 --------
-# 建议使用 national_tech.py 中的 4-band EULUC4_GUB 版本，以便输出 rural/urban_residential/industry/public 四类
+# -------- dynamic valid_area / type_area inputs --------
+# the 4-band EULUC4_GUB version of national_tech.py gives rural/urban_residential/industry/public
 AREA_BASE_DIR_1KM = (
-    r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea"
-    r"\ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream\OverallArea"
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream/OverallArea')
 )
 
 # "auto" / 3 / 4
 TYPE_AREA_BAND_MODE = 4
 
-# 3 波段时：1=urban_residential, 2=industry, 3=public
+# 3 bands: 1=urban_residential, 2=industry, 3=public
 TYPE_AREA_3BAND_ORDER = ["urban_residential", "industry", "public"]
 
-# 4 波段时：1=rural, 2=urban_residential, 3=industry, 4=public
+# 4 bands: 1=rural, 2=urban_residential, 3=industry, 4=public
 TYPE_AREA_4BAND_ORDER = ["rural", "urban_residential", "industry", "public"]
 
 TYPE_ORDER = ["rural", "urban_residential", "industry", "public"]
 
-# -------- 参考模板/年度总屋顶面积 --------
-# 用于：
-# 1) 决定全国 1km 输出网格；
-# 2) 计算 bbox；
-# 3) 可选输出 Rad × roof_total 的无阴影理论物理潜力。
+# -------- reference template / annual total rooftop area --------
+# used to:
+# 1) define the national 1 km output grid;
+# 2) compute the bbox;
+# 3) optionally write the unshaded theoretical physical potential Rad × roof_total.
 REF_TIF = (
-    r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea"
-    r"\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea"
-    r"\Annual\2018_roof_area_total.tif"
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif')
 )
 ROOF_TOTAL_TIF = REF_TIF
 
-# bbox padding（像元）：继承 CFphysical 的 bboxRoofTotal 思路，只计算屋顶 bbox 范围
+# bbox padding (pixels): only the rooftop bbox is computed, as in CFphysical bboxRoofTotal
 BBOX_PAD_PIXELS = 5
 
-# 输出目录
-OUT_DIR = r"K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea"
+# output directory
+OUT_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_PHYSICAL_National_from_Radiation_TypeArea')
 
-# 输出可选检查结果
+# optional check outputs
 SAVE_THEORY_ROOFTOTAL = True
 SAVE_ACTUAL_VALIDAREA = True
 SAVE_ANNUAL_RADIATION_SUM = True
 SAVE_TYPE_MULTIBAND = True
 
-# 其他
+# other
 OVERWRITE = True
 DT_REGEX = r"(\d{10})"
 DT_FORMAT = "%Y%m%d%H"
 
-# GeoTIFF 参数
+# GeoTIFF options
 COMPRESS = "lzw"
 PREDICTOR = 2
 TILED = True
@@ -155,7 +152,7 @@ BLOCK_SIZE = 512
 BIGTIFF = "YES"
 SPARSE_OK = "YES"
 
-# area 数据集缓存
+# area dataset cache
 AREA_CACHE_MAX_OPEN = 48
 
 
@@ -213,7 +210,7 @@ def type_path_for_utc_dt(dt_utc: datetime) -> str:
     rep = dekad_rep_day(dt_local.day)
     hh = dt_utc.hour
 
-    # national_tech.py 的逻辑：优先尝试 4band 命名，再尝试旧命名
+    # as in national_tech.py: 4-band names first, then legacy names
     p4 = os.path.join(AREA_BASE_DIR_1KM, str(month), str(rep), f"{hh:02d}_type_area_4band.tif")
     if os.path.exists(p4):
         return p4
@@ -248,7 +245,7 @@ def list_rad_files_for_local_year(rad_dir: str, year_local: int) -> List[str]:
 
 def infer_time_weight_mode(files: List[str]) -> str:
     """
-    若本地日期种类很少且文件总数较少，认为是“旬代表日逐小时辐射”，按旬天数加权。
+    Few distinct local dates and few files indicate representative-day hourly radiation, which is weighted by dekad length.
     """
     if not files:
         return "none"
@@ -344,10 +341,10 @@ def compute_nonzero_bbox(ds: rasterio.DatasetReader, pad: int = 0, thr: float = 
 def read_ref_profile_and_bbox(ref_tif: str, pad: int) -> Tuple[dict, Window]:
     with rasterio.open(ref_tif) as ds:
         if ds.crs is None or ds.transform is None:
-            raise ValueError(f"REF_TIF 缺少 CRS 或 transform: {ref_tif}")
+            raise ValueError(f"REF_TIF lacks a CRS or transform: {ref_tif}")
         bbox = compute_nonzero_bbox(ds, pad=pad, thr=0.0)
         if bbox is None:
-            raise ValueError(f"REF_TIF 全为 0 或无有效屋顶: {ref_tif}")
+            raise ValueError(f"REF_TIF is all zero or has no valid rooftops: {ref_tif}")
         profile = ds.profile.copy()
     return profile, bbox
 
@@ -414,10 +411,10 @@ def reproject_rad_to_bbox(
     resampling: Resampling,
 ) -> np.ndarray:
     """
-    继承 CFphysical_1km_fromRadiation_bboxRoofTotal.py:
-    - 若辐射文件有 >=24 个 band，则使用 band=UTC小时+1；
-    - 否则使用 band=1；
-    - 重采样到 ref/bbox。
+    As in CFphysical_1km_fromRadiation_bboxRoofTotal.py:
+    - radiation files with >= 24 bands use band = UTC hour + 1;
+    - otherwise band = 1;
+    - resampled to ref/bbox.
     """
     band = int(dt_utc.hour) + 1 if rad_ds.count >= 24 else 1
 
@@ -532,7 +529,7 @@ def read_type_area_dict_bbox(
         rural = valid_area - (out["urban_residential"] + out["industry"] + out["public"])
         out["rural"] = np.where(rural > 0, rural, 0.0).astype(np.float32)
 
-    # 与 national_tech.py 保持一致：若四类总面积略大于 valid_area，则等比例缩放
+    # as in national_tech.py: if the four type areas slightly exceed valid_area, they are scaled proportionally
     sum_type = out["rural"] + out["urban_residential"] + out["industry"] + out["public"]
     over = sum_type > valid_area
     if np.any(over):
@@ -642,7 +639,7 @@ def main():
     prof_1 = make_out_profile(ref_profile, count=1, nodata=None)
     prof_4 = make_out_profile(ref_profile, count=4, nodata=None)
 
-    # 年累计数组：只保留 bbox 范围，输出时写回全幅 tif
+    # annual accumulation arrays cover the bbox only and are written back to the full-extent tif
     annual_phys: Dict[str, np.ndarray] = {
         typ: np.zeros((h, w), dtype=np.float32) for typ in TYPE_ORDER
     }
@@ -674,7 +671,7 @@ def main():
             # ---------- radiation ----------
             with rasterio.open(rad_path) as rad_ds:
                 if rad_ds.crs is None or rad_ds.transform is None:
-                    raise ValueError(f"Radiation tif 缺少 CRS 或 transform: {rad_path}")
+                    raise ValueError(f"Radiation tif lacks a CRS or transform: {rad_path}")
                 rad = reproject_rad_to_bbox(rad_ds, dt_utc, bbox, ref_profile, rad_resampling)
 
             rad = rad * float(RAD_TO_KWH_M2_SCALE) * float(time_weight(dt_utc))

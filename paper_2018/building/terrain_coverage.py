@@ -1,4 +1,5 @@
 """Read BJT representative terrain from one UTC24 file and inventory the 36 source dates."""
+import os
 import argparse
 import csv
 import datetime as dt
@@ -91,7 +92,7 @@ def headers(path,lon,lat,date,expected):
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--terrain",type=Path,default=Path("/www/lsq/2_Shadow/Shadow_buildings_2024/ChinaShadow/terrain_only"))
+    cli.add_argument("--terrain",type=Path,default=Path(os.path.join(os.environ.get('SHADE_SERVER_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), '2_Shadow/Shadow_buildings_2024/ChinaShadow/terrain_only')))
     cli.add_argument("--report",type=Path,required=True)
     cli.add_argument("--headers",action="store_true",help="Verify every contributing file's tags; reads headers only")
     args=cli.parse_args()

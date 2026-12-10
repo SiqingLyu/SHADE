@@ -691,9 +691,9 @@ def arguments():
     p.add_argument('--mode',choices=['missing','all'],default='missing',help='Missing filenames only, or all DEMs x configured dates. Both resume by default.')
     p.add_argument('--missing-list',default=str(Path(__file__).with_name('missing_Terrain_filenames.txt')),help='UTF-8 TXT or CSV with expected_filename/filename column.')
     p.add_argument('--dem-root',action='append',help='Repeatable recursive regular DEM roots.')
-    p.add_argument('--polar-dem-root',action='append',help='Merged PolarDEM root containing DEM_INDEX.csv, REMOVED_ALL_ZERO_20261015.csv, Arctic and Antarctica; default /media/lsq/Polar_DEM if present.')
-    p.add_argument('--no-default-polar-root',action='store_true',help='Do not auto-add /media/lsq/Polar_DEM.')
-    p.add_argument('--out-root',default='/media/lsq/GlobalShadow/Terrain_202610')
+    p.add_argument('--polar-dem-root',action='append',help='Merged PolarDEM root containing DEM_INDEX.csv, REMOVED_ALL_ZERO_20261015.csv, Arctic and Antarctica; default Polar_DEM if present.')
+    p.add_argument('--no-default-polar-root',action='store_true',help='Do not auto-add Polar_DEM.')
+    p.add_argument('--out-root',default=os.path.join(os.environ.get('SHADE_MEDIA_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'GlobalShadow/Terrain_202610'))
     p.add_argument('--audit-root',help='Optional separate audit directory on fast local storage.')
     p.add_argument('--years',nargs='+',type=int,default=[2018],help='Full mode only. Missing mode takes year/month/day from each filename.')
     p.add_argument('--months',nargs='+',type=int,default=list(range(1,13)),help='Full mode only.')
@@ -732,8 +732,8 @@ def arguments():
     if not 0<a.max_nodata_ratio<=1 or a.max_zero_ratio<0 or a.progress_seconds<=0:p.error('Invalid skip/progress settings.')
     if not all(math.isfinite(x) for x in (a.projected_res_m,a.max_memory_gb,a.progress_seconds,a.min_solar_elevation_deg,a.sun_min_z,a.high_lat_threshold)):p.error('Numeric settings must be finite.')
     if a.max_sim_pixels<1 or not 0<a.high_lat_threshold<=90:p.error('Invalid maximum grid size / high latitude threshold.')
-    a.dem_root=a.dem_root or ['/media/lsq/00030-RemoteImages-World_STRMDEM-2010-30']
-    a.polar_dem_root=a.polar_dem_root or ([] if a.no_default_polar_root or not Path('/media/lsq/Polar_DEM').is_dir() else ['/media/lsq/Polar_DEM'])
+    a.dem_root=a.dem_root or [os.path.join(os.environ.get('SHADE_MEDIA_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), '00030-RemoteImages-World_STRMDEM-2010-30')]
+    a.polar_dem_root=a.polar_dem_root or ([] if a.no_default_polar_root or not Path(os.path.join(os.environ.get('SHADE_MEDIA_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'Polar_DEM')).is_dir() else [os.path.join(os.environ.get('SHADE_MEDIA_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'Polar_DEM')])
     for root in a.dem_root+a.polar_dem_root:
         if not Path(root).is_dir():p.error('DEM root unavailable: '+root)
     if a.patch_id:

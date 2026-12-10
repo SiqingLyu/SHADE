@@ -1,0 +1,16 @@
+{
+  "sha256": "de86e87fa22bcc9b9b723df963748ea7489adcbae2a2daff999909ffcaa31b4c",
+  "size_bytes": 280795887,
+  "best_epoch": 86,
+  "validation_loss": 13.774832924710044,
+  "state_dict_entries": 444,
+  "first_convolution_name": "body.uencoder1.layer0.conv1.weight",
+  "first_convolution_shape": [
+    64,
+    4,
+    7,
+    7
+  ],
+  "heldout_cities_match_original_split": true,
+  "weights_only": true
+}

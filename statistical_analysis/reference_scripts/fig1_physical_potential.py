@@ -1,37 +1,37 @@
 # -*- coding: utf-8 -*-
 """
-【物理潜力(Physical) · 1km 输出：theory / actual / type（月+年）】
+[Physical potential · 1 km outputs: theory / actual / type (monthly + annual)]
 
-本脚本由 “CFdeployedPV_1km_theory_actual_type_from0p05CF_bboxRoofTotal.py” 改造而来：
-- 去掉 CF Map（容量因子）与“可部署比例/功率密度”等技术潜力假设
-- 改为直接统计“辐射能量 × 屋顶面积”的物理量（kWh/pixel，或按你的辐射单位）
+Adapted from "CFdeployedPV_1km_theory_actual_type_from0p05CF_bboxRoofTotal.py":
+- CF maps and technical assumptions (deployable fraction, power density) are removed
+- the physical quantity "radiation energy × rooftop area" is computed directly (kWh/pixel, or in the unit of the radiation input)
 
-你要的输出（与原脚本结构一致）：
-- 每个月一套：3 张 tif
-    1) theory：使用 年度总屋顶面积 roof_total（不考虑阴影）
-    2) actual：使用 旬代表日/逐小时 valid_area（考虑阴影后的有效屋顶面积，即排除阴影后的屋顶面积）
-    3) type：  使用 旬代表日/逐小时 type_area（三类面积；输出 3 波段 tif）
-- 全年一套：同上 3 张
+Outputs (same structure as the original script):
+- monthly: 3 tifs
+    1) theory: annual total rooftop area roof_total (no shadow)
+    2) actual: dekadal representative-day hourly valid_area (rooftop area excluding shadow)
+    3) type:   dekadal representative-day hourly type_area (three types; 3-band tif)
+- annual: the same 3 tifs
 
-核心公式（每小时，单位由你的辐射单位决定；若辐射已转为 kWh/m²，则输出为 kWh/pixel）：
+Hourly formulas (units follow the radiation input; with radiation in kWh/m², outputs are kWh/pixel):
   E_hour_theory = Rad_hour(kWh/m²) * RoofTotal(m²)
   E_hour_actual = Rad_hour(kWh/m²) * ValidArea(m²)
   E_hour_type   = Rad_hour(kWh/m²) * TypeArea(m²)
 
-【非常重要：时间对齐口径（保持与原脚本一致）】
-- 辐射文件名中的时间按 UTC 解析（YYYYMMDDHH）
-- valid_area/type_area 的目录 month/rep_day 按 “北京时间(UTC+8) 的月/日” 选择旬代表日（05/15/25）
-- valid_area/type_area 的文件名 HH 仍使用 UTC 小时（与辐射文件天然对应）
+[Time alignment (as in the original script)]
+- times in radiation file names are parsed as UTC (YYYYMMDDHH)
+- valid_area/type_area directories month/rep_day are selected by the Beijing-time (UTC+8) month/day of the dekadal representative day (05/15/25)
+- HH in valid_area/type_area file names is the UTC hour (matching the radiation files)
 
-【旬度辐射数据的权重（可选，默认 AUTO）】
-很多情况下你只有“旬代表日”的辐射（例如每月 3 天 × 24h ≈ 864 个小时文件）：
-- 若这些辐射表示“代表日的每小时辐射”（而不是 10 天累计），想得到全年总量通常需要乘以该旬天数（10 或当月最后一旬的剩余天数）。
-本脚本提供 TIME_WEIGHT_MODE：
-- "auto"：自动判断是否像“旬代表日数据”（文件数量较少、日期数较少）并按旬天数加权
-- "none"：不加权（适用于你已经有逐日逐小时辐射，或辐射文件已是旬累计）
-- "dekad_days"：强制按旬天数加权
+[Weights for dekadal radiation (optional, default AUTO)]
+When radiation is available only for dekadal representative days (e.g. 3 days × 24 h ≈ 864 hourly files per year):
+- if the files represent hourly radiation on the representative day (not 10-day totals), annual totals require multiplication by the number of days in the dekad (10, or the remaining days of the last dekad of the month).
+TIME_WEIGHT_MODE:
+- "auto": detect representative-day data (few files and dates) and weight by dekad length
+- "none": no weighting (for daily hourly radiation or radiation already accumulated by dekad)
+- "dekad_days": always weight by dekad length
 
-依赖：pip install rasterio numpy tqdm
+Dependencies: pip install rasterio numpy tqdm
 """
 
 import os
@@ -53,57 +53,57 @@ from tqdm import tqdm
 # -----------------------------
 # CONFIG
 # -----------------------------
-YEAR = 2018  # 这里指“北京时间(UTC+8) 年”
+YEAR = 2018  # Beijing-time (UTC+8) year
 
-# 辐射栅格输入：要求文件名包含 YYYYMMDDHH（UTC）
-# 你需要把它改成你的辐射数据目录（可以是任意分辨率/投影；会重采样到 1km）
-RAD_DIR = r"H:\1.SourceData\SunRadiaton\stage2_results_CBRAROI"  # Hourly radiation source directory.
-RAD_GLOB = r"**\*.tif"  # 递归搜 tif
+# radiation raster input: file names must contain YYYYMMDDHH (UTC)
+# radiation data directory (any resolution/projection; resampled to 1 km)
+RAD_DIR = os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/SunRadiaton/stage2_results_CBRAROI')  # Hourly radiation source directory.
+RAD_GLOB = r"**\*.tif"  # recursive tif search
 
-# 1km 有效面积 / 类型面积（旬代表日目录结构；保持不变）
-AREA_BASE_DIR_1KM = r"H:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea"
+# 1 km valid area / type area (dekadal representative-day directory structure)
+AREA_BASE_DIR_1KM = os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea')
 
-# 年度屋顶总面积（1km）用于 theory（保持不变）
-ROOF_TOTAL_TIF = r"H:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea\Annual\2018_roof_area_total.tif"
+# annual total rooftop area (1 km) for theory
+ROOF_TOTAL_TIF = os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif')
 
-# RAD -> 1km 的重采样方法："nearest"(更快) 或 "bilinear"(更平滑)
+# RAD -> 1 km resampling: "nearest" (faster) or "bilinear" (smoother)
 RAD_RESAMPLE_METHOD = "nearest"
 
-# 如果你的辐射栅格不是 kWh/m²（每小时），可以用这个系数转换到 kWh/m²（每小时）
-# 常见例子：
-# - 若输入是 Wh/m²（每小时），RAD_TO_KWH_M2_SCALE = 0.001
-# - 若输入是 W/m²（该小时平均功率密度），要得到 kWh/m²（每小时）：RAD_TO_KWH_M2_SCALE = 1/1000
+# scale factor converting radiation rasters to kWh/m² per hour if they are in other units
+# examples:
+# - input in Wh/m² per hour: RAD_TO_KWH_M2_SCALE = 0.001
+# - input in W/m² (mean power density over the hour), giving kWh/m² per hour: RAD_TO_KWH_M2_SCALE = 1/1000
 RAD_TO_KWH_M2_SCALE = 0.001
 
-# 旬度权重模式：auto / none / dekad_days
+# dekadal weighting mode: auto / none / dekad_days
 TIME_WEIGHT_MODE = "auto"
 
-# 北京时间：UTC+8
+# Beijing time: UTC+8
 UTC_OFFSET_HOURS = 8
 
-# bbox padding（像元）
+# bbox padding (pixels)
 BBOX_PAD_PIXELS = 5
 
-# valid/type 数据集 LRU 缓存
+# LRU cache of valid/type datasets
 AREA_CACHE_MAX_OPEN = 32
 
-# 输出目录（建议单独放一个）
-OUT_DIR = r"H:\2.Statistic\Capacity\PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal"
+# output directory
+OUT_DIR = os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal')
 
-# 解析时间（必须能在文件名里找到 YYYYMMDDHH）
+# parse time (YYYYMMDDHH must be present in the file name)
 DT_REGEX = r"(\d{10})"
 DT_FORMAT = "%Y%m%d%H"
 
-# nodata（仅用于 RAD 重采样的 dst_nodata；最终输出 bbox 外为 0）
+# nodata (dst_nodata for RAD resampling only; outputs are 0 outside the bbox)
 RAD_DST_NODATA = -9999.0
 
-# GeoTIFF 创建参数（保持原脚本设置）
+# GeoTIFF creation options (as in the original script)
 COMPRESS = "lzw"
 PREDICTOR = 2
 TILED = True
 BLOCK_SIZE = 512
 BIGTIFF = "YES"
-SPARSE_OK = "YES"  # 关键：bbox 外不写块，文件稀疏且读出为 0
+SPARSE_OK = "YES"  # blocks outside the bbox are not written; the file is sparse and reads as 0
 
 
 # -----------------------------
@@ -126,7 +126,7 @@ def utc_to_local(dt_utc: datetime) -> datetime:
 
 
 def dekad_rep_day(day_local: int) -> int:
-    """将本地日映射到旬代表日（05/15/25）。"""
+    """Map a local date to its dekadal representative day (05/15/25)."""
     if day_local <= 10:
         return 5
     elif day_local <= 20:
@@ -136,7 +136,7 @@ def dekad_rep_day(day_local: int) -> int:
 
 
 def dekad_length_days(dt_local: datetime) -> int:
-    """给定本地时间，返回该旬代表的天数（1-10/11-20/21-月底）。"""
+    """Return the number of days represented by the dekad of a local time (1-10/11-20/21-end of month)."""
     y, m, d = dt_local.year, dt_local.month, dt_local.day
     dim = calendar.monthrange(y, m)[1]
     if d <= 10:
@@ -149,7 +149,7 @@ def dekad_length_days(dt_local: datetime) -> int:
 
 def valid_path_for_utc_dt(dt_utc: datetime) -> str:
     """
-    目录：{month_local}/{rep_day_local}/{HH_utc}_valid_area.tif
+    Directory: {month_local}/{rep_day_local}/{HH_utc}_valid_area.tif
     """
     dt_local = utc_to_local(dt_utc)
     month = dt_local.month
@@ -195,7 +195,7 @@ def _resampling_enum(name: str) -> Resampling:
 
 
 class RasterLRUCache:
-    """简单 LRU：缓存 rasterio dataset，避免频繁 open/close。"""
+    """Simple LRU cache of rasterio datasets to avoid repeated open/close."""
     def __init__(self, max_open: int = 32):
         self.max_open = int(max_open)
         self._cache = OrderedDict()
@@ -230,14 +230,14 @@ class RasterLRUCache:
 
 def compute_nonzero_bbox(ds: rasterio.DatasetReader, pad: int = 0, thr: float = 0.0) -> Optional[Window]:
     """
-    扫描 ds band1，返回非零(>thr)像元外接 bbox：Window(xoff,yoff,w,h)
-    返回 None 表示全为 0。
+    Scan ds band1 and return the bounding box of non-zero (>thr) pixels as Window(xoff,yoff,w,h).
+    Returns None if all values are 0.
     """
     H, W = ds.height, ds.width
     min_r, min_c = H, W
     max_r, max_c = -1, -1
 
-    # 优先用 block_windows（tiled 会更快）
+    # block_windows are preferred (faster for tiled rasters)
     for _, win in ds.block_windows(1):
         arr = ds.read(1, window=win, masked=False).astype(np.float32, copy=False)
         m = np.isfinite(arr) & (arr > thr)
@@ -269,10 +269,10 @@ def compute_nonzero_bbox(ds: rasterio.DatasetReader, pad: int = 0, thr: float = 
 def read_roof_total_and_bbox(roof_tif: str, pad: int) -> Tuple[dict, Window, np.ndarray]:
     with rasterio.open(roof_tif) as ds:
         if ds.crs is None or ds.transform is None:
-            raise ValueError("roof_total tif 缺少 CRS 或 transform，请先确保其地理参考正确。")
+            raise ValueError("roof_total tif lacks a CRS or transform; valid georeferencing is required.")
         bbox = compute_nonzero_bbox(ds, pad=pad, thr=0.0)
         if bbox is None:
-            raise ValueError("roof_total 全为 0（未找到非零像元），无法计算 bbox。")
+            raise ValueError("roof_total is all zero (no non-zero pixels); bbox cannot be computed.")
         arr = ds.read(1, window=bbox, masked=False).astype(np.float32, copy=False)
         arr[~np.isfinite(arr)] = 0.0
         arr[arr < 0] = 0.0
@@ -286,11 +286,11 @@ def reproject_rad_to_bbox(rad_ds: rasterio.DatasetReader,
                           dst_profile: dict,
                           resampling: Resampling) -> np.ndarray:
     """
-    将辐射栅格重采样到目标 bbox（1km）上，返回 (h,w) float32。
+    Resample the radiation raster to the target 1 km bbox and return (h,w) float32.
 
-    band 选择规则（与原脚本一致）：
-      - 若 rad_ds.count >= 24：使用 band=dt.hour+1
-      - 否则 band=1
+    Band selection (as in the original script):
+      - if rad_ds.count >= 24: band = dt.hour + 1
+      - otherwise band = 1
     """
     band = int(dt_utc.hour) + 1 if rad_ds.count >= 24 else 1
 
@@ -328,7 +328,7 @@ def make_out_profile(base_profile: dict, count: int) -> dict:
         driver="GTiff",
         dtype=rasterio.float32,
         count=count,
-        nodata=None,  # bbox 外写 0，因此不使用 nodata；避免外部 0 被当成 nodata
+        nodata=None,  # 0 outside the bbox, so nodata is not used; prevents 0 outside from being read as nodata
         compress=COMPRESS,
         predictor=PREDICTOR,
         tiled=TILED,
@@ -346,7 +346,7 @@ def write_full_tif_with_bbox(out_path: str,
                              data_bbox: np.ndarray,
                              band_desc: Optional[List[str]] = None):
     """
-    创建全幅 GeoTIFF，并把 data_bbox 写入 bbox window。
+    Create a full-extent GeoTIFF and write data_bbox into the bbox window.
     data_bbox:
       - 2D: (h,w) -> count=1
       - 3D: (3,h,w) -> count=3
@@ -367,14 +367,14 @@ def write_full_tif_with_bbox(out_path: str,
 
 def infer_time_weight_mode(files: List[str]) -> str:
     """
-    自动判断是否像“旬代表日”辐射：
-    - 若本地日期种类很少（<= 40）且文件总数也较少（<= 2000），则认为是旬度代表日，采用 dekad_days
-    - 否则 none
+    Detect dekadal representative-day radiation:
+    - if the number of distinct local dates is small (<= 40) and the number of files is small (<= 2000), dekad_days is used
+    - otherwise none
     """
     if not files:
         return "none"
 
-    # 统计本地日期种类（YYYYMMDD）
+    # count distinct local dates (YYYYMMDD)
     dates = set()
     for f in files[:min(len(files), 5000)]:
         dt_utc = parse_dt_utc_from_filename(f)
@@ -406,7 +406,7 @@ def main():
     # template from roof_total
     base_profile, bbox, roof_total_bbox = read_roof_total_and_bbox(ROOF_TOTAL_TIF, pad=BBOX_PAD_PIXELS)
     base_profile["crs"] = base_profile.get("crs") or base_profile.get("crs_wkt")
-    # rasterio profile 的 crs 通常已是 CRS object；这里保持兼容
+    # the crs of a rasterio profile is usually a CRS object; kept compatible here
 
     # output profiles
     prof_1 = make_out_profile(base_profile, count=1)
@@ -450,7 +450,7 @@ def main():
         return 1.0
 
     def flush_month(m: int):
-        """写出当前 month 的 3 张 tif（theory/actual/type）。"""
+        """Write the 3 tifs (theory/actual/type) of the current month."""
         ym = f"{YEAR}{m:02d}"
         out_m_dir = os.path.join(OUT_DIR, "monthly", str(YEAR), f"{m:02d}")
         ensure_dir(out_m_dir)
@@ -495,7 +495,7 @@ def main():
             # --- Radiation (warp to bbox) ---
             with rasterio.open(rad_path) as rad_ds:
                 if rad_ds.crs is None or rad_ds.transform is None:
-                    raise ValueError(f"Radiation tif 缺少 CRS 或 transform: {rad_path}")
+                    raise ValueError(f"Radiation tif lacks a CRS or transform: {rad_path}")
                 rad_bbox = reproject_rad_to_bbox(rad_ds, dt_utc, bbox, base_profile, resampling=resampling)
 
             # unit / time scaling
@@ -511,7 +511,7 @@ def main():
             vp = valid_path_for_utc_dt(dt_utc)
             if not os.path.exists(vp):
                 miss_valid += 1
-                # 没有 valid_area，则 actual/type 都跳过这一小时
+                # without valid_area, actual/type are skipped for this hour
                 continue
             vds = cache.get(vp)
             v_area = vds.read(1, window=bbox, masked=False).astype(np.float32, copy=False)

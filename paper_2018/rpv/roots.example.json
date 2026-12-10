@@ -1,0 +1,18 @@
+{
+  "AUTHOR_HOME": "<local path>",
+  "DRIVE_D": "<local path>",
+  "DRIVE_F": "<local path>",
+  "DRIVE_H": "<local path>",
+  "DRIVE_K": "<local path>",
+  "DRIVE_L": "<local path>",
+  "DRIVE_M": "<local path>",
+  "DRIVE_N": "<local path>",
+  "LINUX_DATA": "<local path>",
+  "LINUX_HOME": "<local path>",
+  "LINUX_MEDIA": "<local path>",
+  "LINUX_PROJECT": "<local path>",
+  "PROJECT": "<local path>",
+  "FIGURE_INPUTS": "<set figure-input directory>",
+  "GRID_ARCHIVE": "<directory containing the archived national geometry and annual inputs>",
+  "FIGURE_DECK": "<directory containing the reference figure presentation>"
+}

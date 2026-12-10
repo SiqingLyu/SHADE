@@ -532,7 +532,7 @@ def arguments():
     p.add_argument('--mode',choices=['missing','all'],default='missing')
     p.add_argument('--missing-list',default=str(Path(__file__).with_name('missing_Building_filenames.txt')))
     p.add_argument('--building-root',action='append',help='Repeatable recursive source root; earlier root wins duplicate IDs.')
-    p.add_argument('--out-root',default='/home/tang/lsq/ShadowProduct/Building_202610')
+    p.add_argument('--out-root',default=os.path.join(os.environ.get('SHADE_PROJECT_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'Building_202610'))
     p.add_argument('--audit-root',help='Optional separate directory for progress and audit logs.')
     p.add_argument('--years',nargs='+',type=int,default=[2019],help='All mode only; missing mode takes dates from filenames.')
     p.add_argument('--months',nargs='+',type=int,default=list(range(1,13)))
@@ -567,7 +567,7 @@ def arguments():
     if not all(math.isfinite(x) for x in [a.max_memory_gb,a.min_solar_elevation_deg,a.sun_min_z,a.buffer_deg,a.res_m,a.building_max_height_m,a.progress_seconds]):p.error('Numeric settings must be finite.')
     if a.max_memory_gb<0 or a.max_sim_pixels<1 or not 0<=a.buffer_deg<=.5 or a.res_m<=0:p.error('Invalid memory/buffer/resolution settings.')
     if not 0<=a.min_solar_elevation_deg<90 or not 0<=a.sun_min_z<1 or not 1<=a.building_max_height_m<=255:p.error('Invalid solar/height settings.')
-    a.building_root=a.building_root or ['/home/tang/lsq/ShadowProduct/Building_GBA']
+    a.building_root=a.building_root or [os.path.join(os.environ.get('SHADE_PROJECT_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'Building_GBA')]
     for root in a.building_root:
         if not Path(root).is_dir():p.error('Building root unavailable: '+root)
     if a.patch_id:

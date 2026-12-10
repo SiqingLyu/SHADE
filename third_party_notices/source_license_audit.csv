@@ -1,0 +1,217 @@
+file,scope,evidence
+paper_2018/building/buildings.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/building/common.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/building/inputs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/building/run_buildings.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/building/terrain_coverage.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/building/vendor/building_cpu_reference.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/building_cpu_reference.py
+paper_2018/building/vendor/building_geometry.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/building_geometry.py
+paper_2018/building/vendor/cuda_driver.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/cuda_driver.py
+paper_2018/building/vendor/resident_engine.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/resident_engine.py
+paper_2018/building/vendor/shade_resident.cu,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/shade_resident.cu
+paper_2018/building/vendor/solar_utc.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/solar_utc.py
+paper_2018/building/vendor/terrain_cpu_reference.py,Author-owned portions subject to root licence,Byte-identical to project source National_Shadow_2018_center5/national_building_2018_uint8/vendor/terrain_cpu_reference.py
+paper_2018/height/evaluation/compare_heldout20_predictions.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/evaluation/draw.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/evaluation/shared_pixels.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/evaluation/verify_holdout_checkpoint.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/evaluation/verify_holdout_rasters.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/augmentations/__init__.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/height/Unet/augmentations/augmentations.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/height/Unet/augmentations/diyaugmentation.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/Data/empatches022.py,MIT / EMPatches 0.2.2,Compared to PyPI 0.2.2 source distribution; retains @author talha; local change in BatchPatching and minor documentation edits.
+paper_2018/height/Unet/Data/ImageProcessor.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/Data/LabelTargetProcessor.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/dataloaders/dataloader_national.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/dataloaders/dataloaders.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/models/__init__.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/height/Unet/models/Season_Unet.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/models/sup_models.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/pytorch_tools.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/tools.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/train_val_test/Produce_whole.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/height/Unet/train_val_test/train_41cities_holdout20_forWhole.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/height/Unet/train_val_test/train_61cities_forWhole.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/height/Unet/train_val_test/utils.py,MIT / pytorch-semseg upstream portions,"Compared against upstream transforms, model factory, utilities or training program; scope in root NOTICE."
+paper_2018/prepare_floor_inputs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/aggregate.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/area_inputs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/cli/status.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/roof_area.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/run.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/solar_utc.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/roof_area/verify_fill.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/drive_d_scripts/PythonProjects/Shadow_new/Part4_Method/CapacityFactorMap.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/drive_d_scripts/PythonProjects/ShadowAnalysis/Main_truearea/Analysis/Comparison/Shi/rebuild_shi_PF_from_ref12.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/drive_d_scripts/PythonProjects/ShadowAnalysis/Main_truearea/Statistics/PV/CF/CapacityFactorMap.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/fig2b_source.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/materialize.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/replay_optimizer.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/era5_cf_shi_pf/recompute_cf_era5.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/era5_cf_shi_pf/recompute_pf_chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/era5_cf_shi_pf/cf_national_eight_city/recompute_national_fast.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/fig5_si9_figures/plotting/update_fig5_si9.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/build_pf_and_national.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/conditional_public_urban_mechanisms.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/decompose_deployable_to_net.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/grid_deployable_to_net.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/optimal_cf.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/restore_native_fig5.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/run_schemes.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/annual_yield_optimal_2018/adapted_chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/annual_yield_optimal_2018/adapted_grid.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/annual_yield_optimal_2018/summarize_plot.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/Shi_geometry_Jacobson2018/adapted_chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/Shi_geometry_Jacobson2018/adapted_grid.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/schemes/Shi_geometry_Jacobson2018/summarize_plot.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/geometric_pf_chain/summarize_public_urban_amplification.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/static_coefficients_national_grid/audit_roof_registration.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/static_coefficients_national_grid/build_common_roof_grid.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/cf_uncertainty_figures/run_revision.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/rpv_scenarios/cf_uncertainty_figures/summarize_plot.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Contribution_validation_significance/analyse_spatial.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Contribution_validation_significance/analyse_spatial_hac.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Contribution_validation_significance/draw_validation.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Contribution_validation_significance/prepare_native_samples.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Contribution_validation_significance/write_report_and_check.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Figure5_mechanism_importance/grid_mechanism_frequencies.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/Four_layer_urban_density_relief_0_500/prepare_groups.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/aggregate.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/area_inputs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/cli/status.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/roof_area.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/run.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/solar_utc.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/National_Shadow_2018_center5/roof_area_2018_v3/verify_fill.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/aggregate.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/bitmap_io.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/finish.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/report.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/selfcheck.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/settings.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/verify_and_decompose.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Daily_Dekad_FullChain_2018/code/weather.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/common.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/experiment.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/inputs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/joint_reader.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/produce.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/run_6gpu.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/smoke_check.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/building_cpu_reference.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/building_cpu_reference.py
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/building_geometry.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/building_geometry.py
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/cuda_driver.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/cuda_driver.py
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/resident_engine.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/resident_engine.py
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/shade_resident.cu,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/shade_resident.cu
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/solar_utc.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/solar_utc.py
+paper_2018/rpv/templates/NineCity_Shadow_Production_2018_6GPU/vendor/terrain_cpu_reference.py,Author-owned portions subject to root licence,Byte-identical to project source project_archive/07_shadow_production/code/source/NineCity_Shadow_Production_2018_6GPU/vendor/terrain_cpu_reference.py
+paper_2018/rpv/templates/nine_city_chain_uncertainty/project.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/audit_roofs.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/build_analysis_cells.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/correct_national.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/master.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/release_domain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/roof_register.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_aggregation/static_and_city.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/eligibility.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/fig12.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/fig4_si8.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/integrate.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/job.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/national_final.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/code/strata.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_fig4/code/artwork.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_fig4/code/deck.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_fig4/code/probe.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_fig4/code/spatial.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_fig4/code/temporal.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_cell_area_fixed_window/code/data.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_cell_area_fixed_window/code/export.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_cell_area_fixed_window/code/figure.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_cell_area_fixed_window/code/final_deck.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/fig1_cell_area_fixed_window/code/ten_hours.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/advance_periods.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/beijing_hourly.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/city_chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/city_grid.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/city_notes.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/city_report.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/city_tilts.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/fig5_scale.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/figure12_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/grid_tables.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/height_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/national_finish.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/national_hours.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/paper_tables.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/code/physical.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/eight_city/annual_yield_optimal_2018/adapted_chain_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/eight_city/annual_yield_optimal_2018/adapted_grid_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/eight_city/Shi_geometry_Jacobson2018/adapted_chain_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/eight_city/Shi_geometry_Jacobson2018/adapted_grid_c.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure1/draw_figure1.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure1/plot_loader.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/fig2b_source.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/build_figure2.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/common.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/draw_map_editable.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/editable_svg.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/ppt_annotations.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/quick_log_colour_m30_p10_softened.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/code/text_qa.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/map_template/plot_loader.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure2/render_bc.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/Figure4/draw.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/national_common_grid/national_shadow_center5/common_time_domain/figures/project/SI8/draw_four_layers.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/beijing_2018_chain/code/originals/dynamic.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/eleven_city_weather_tariffs/fill_weather.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/uncertainty_bcd_common_baseline/code/prepare_weather.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/uncertainty_bcd_common_baseline/code/protocol.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/uncertainty_bcd_common_baseline/code/rerun_chain.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/uncertainty_bcd_common_baseline/code/summarize.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/rpv/templates/spatial_inference/spatial_tests.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/run_demo.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/si2_workflow.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_core/__init__.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_core/_core.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/__init__.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/cli.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/core_interface.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/raster_io.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/solar.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/src/shadow_demo/timing.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/shade/verify_examples.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/china_region.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/cuda_driver.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/io_control.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/plan_china.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/resident_engine.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/run_china.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/shade_resident.cu,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/solar_utc.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/terrain_cpu_reference.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/terrain/terrain_gpu_parallel.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/verify_figures.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+paper_2018/verify_national.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/inspect_matching_rows.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rdif_derived_train.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rdif_inference_Kd_all.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rs_dataset_inference_all.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rs_derived_dataset.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rs_derived_model.py,Author code; PolyForm Noncommercial 1.0.0,Author-confirmed source: https://github.com/SiqingLyu/SHADE/tree/public-release-demos/radiation_estimation/stage1
+radiation_estimation/stage1/Rs_derived_train.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage1/Rs_derived_utiles.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage2/stage2_dataset.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage2/stage2_inference_Kd.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage2/stage2_model.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage2/stage2_train_Kd.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/stage2/stage2_utiles.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+radiation_estimation/verify_installation.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+run_all_demos.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/infer.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/make_demo_input.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/model.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/run_demo.bat,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/run_demo.sh,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.
+storey_estimation/verify_demo.py,Author-owned portions subject to root licence,Reviewed header and attribution strings in the staged source.

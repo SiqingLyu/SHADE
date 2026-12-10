@@ -8,11 +8,11 @@ Evaluate multiple 10 m building-height products against city-level building-floo
 truth rasters, and compare product accuracy across height bins and low/mid/high
 building groups.
 
-This script is designed for your data structure, e.g.:
-  Truth floors: D:\Dataset\BACKUP\10Experiments\Label_bk0_nodata0\Aomen.tif
-  3DGloBFP height: D:\Dataset\BACKUP\10Experiments\3DGloBFP\Aomen.tif
+The script expects the following data structure, e.g.:
+  Truth floors: Dataset\BACKUP\10Experiments\Label_bk0_nodata0\Aomen.tif
+  3DGloBFP height: Dataset\BACKUP\10Experiments\3DGloBFP\Aomen.tif
   Our preprocessed city-level product:
-      H:\Buffer\Metrics\61_WGS\WholeYearUnet_84\Aomen.tif
+      Buffer\Metrics\61_WGS\WholeYearUnet_84\Aomen.tif
 
 Main operations
 ---------------
@@ -82,24 +82,24 @@ CONFIG = {
     # Input roots
     # -------------------------------------------------------------------------
     # City-level truth rasters. Each raster stores building floors/layers.
-    "TRUTH_DIR": r"D:\Dataset\BACKUP\10Experiments\Label_bk0_nodata0",
+    "TRUTH_DIR": os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/Label_bk0_nodata0'),
 
     # Product rasters. File name is assumed to be {city}.tif, e.g. Aomen.tif.
     # These products are assumed to store height in metres.
     "PRODUCT_ROOTS_HEIGHT_M": {
-        "3DGloBFP": r"D:\Dataset\BACKUP\10Experiments\3DGloBFP",
-        "CMAB":     r"D:\Dataset\BACKUP\10Experiments\CMAB",
-        "CNBH":     r"D:\Dataset\BACKUP\10Experiments\CNBH",
-        "GABLE":    r"D:\Dataset\BACKUP\10Experiments\GABLE",
+        "3DGloBFP": os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/3DGloBFP'),
+        "CMAB":     os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/CMAB'),
+        "CNBH":     os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/CNBH'),
+        "GABLE":    os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/GABLE'),
     },
 
     # Our preprocessed city-level product. File name is assumed to be {city}.tif,
-    # e.g. H:\Buffer\Metrics\61_WGS\WholeYearUnet_84\Aomen.tif.
+    # e.g. Buffer\Metrics\61_WGS\WholeYearUnet_84\Aomen.tif.
     #
     # OURS_INPUT_UNIT:
     #   "floor"    : raster values are building floors/layers; height = value * 3 m.
     #   "height_m" : raster values are already building height in metres.
-    "OURS_PREPROCESSED_ROOT": r"H:\Buffer\Metrics\61_WGS\WholeYearUnet_84",
+    "OURS_PREPROCESSED_ROOT": os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), 'Buffer/Metrics/61_WGS/WholeYearUnet_84'),
     "OURS_PREPROCESSED_GLOB": "{city}.tif",
     "OURS_PRODUCT_NAME": "Ours",
     "OURS_INPUT_UNIT": "floor",
@@ -107,7 +107,7 @@ CONFIG = {
     # -------------------------------------------------------------------------
     # Output root
     # -------------------------------------------------------------------------
-    "OUT_ROOT": r"D:\Dataset\BACKUP\10Experiments\height_product_accuracy_eval_outputs",
+    "OUT_ROOT": os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'Dataset/BACKUP/10Experiments/height_product_accuracy_eval_outputs'),
 
     # If True, existing aligned rasters are reused. Set False to force regeneration.
     "USE_CACHE_ALIGNED_RASTERS": True,
@@ -148,7 +148,7 @@ CONFIG = {
     # Resampling rules when aligning rasters to the truth grid
     # -------------------------------------------------------------------------
     # For continuous height products. Use "bilinear" if products are on different
-    # grids/resolutions; use "near" if you want strict nearest-neighbour comparison.
+    # grids/resolutions; "near" gives a strict nearest-neighbour comparison.
     "HEIGHT_PRODUCT_RESAMPLE": "near",
     # For floor/layer products. Keep nearest-neighbour because layer number is discrete.
     "FLOOR_PRODUCT_RESAMPLE": "near",
@@ -443,7 +443,7 @@ def align_ours_tiles_to_city(
             output_type=gdal.GDT_Float32,
         )
     finally:
-        # Keep temporary VRT only if you want to inspect it; default remove.
+        # The temporary VRT is removed by default.
         try:
             os.remove(vrt_path)
         except Exception:

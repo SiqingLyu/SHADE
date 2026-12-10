@@ -2,24 +2,24 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-南京市 Ours 动态主线（统一 master grid 版）
-=========================================
-核心原则
---------
-1) 先从 ROOF_TOTAL_TIF_1KM + 南京市行政区生成唯一的 1km master grid；
-2) 所有 1km 结果都只在这张 master grid 上生成：
+Nanjing dynamic pathway (unified master-grid version)
+=====================================================
+Principles
+----------
+1) A single 1 km master grid is generated from ROOF_TOTAL_TIF_1KM and the Nanjing administrative boundary;
+2) All 1 km results are produced on this master grid only:
    - rebuild_type_area_1km
    - hourly_generation_ours_1km_nanjing.csv
    - technical/1000m/*.tif
    - deployable/1000m/*.tif
-3) 不再让 type_area、technical、deployable 各自用不同 bbox；
-4) theta 仍沿用 Shi 风格的负荷 / 收益 / self-consumption / ramp 约束。
+3) type_area, technical and deployable share the same bbox;
+4) theta follows the Shi-style load / revenue / self-consumption / ramp constraints.
 
-说明
-----
-- 本脚本只输出 1km 结果。
-- 动态 type_area 仍由 10m shadow-bit + CBRA + EULUC 重建，但最终直接聚合到 master grid；roof 口径统一为 eq255。
-- 年技术潜力直接在 master grid 上按小时累计，确保与 hourly_generation、theta、deployable 完全共网格。
+Notes
+-----
+- Only 1 km results are written.
+- Dynamic type_area is rebuilt from 10 m shadow bits, CBRA and EULUC and aggregated directly to the master grid; rooftops are defined by eq255.
+- Annual technical potential is accumulated hourly on the master grid, sharing the grid with hourly_generation, theta and deployable.
 """
 
 from __future__ import annotations
@@ -53,36 +53,36 @@ from affine import Affine
 # =============================================================================
 CONFIG = dict(
     CITY_NAME="南京市",
-    AOI_SHP=r"K:\1.SourceData\ShpRoIs\ChinaAdminDivisonSHP-master\3. City\city.shp",
+    AOI_SHP=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/ShpRoIs/ChinaAdminDivisonSHP-master/3. City/city.shp'),
     AOI_FIELD="ct_name",
-    GUB_SHP=r"K:\1.SourceData\GUB2018\China\GUB_China_wgs84.shp",
+    GUB_SHP=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/GUB2018/China/GUB_China_wgs84.shp'),
 
     YEAR=2018,
     YEAR_LOCAL=2018,
     LOCAL_UTC_OFFSET_H=8,
 
     # 10m source data
-    CBRA_DIR=r"K:\1.SourceData\CBRA\2018-10m",
+    CBRA_DIR=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/CBRA/2018-10m'),
     CBRA_YEAR=2018,
-    EULUC_DIR=r"K:\1.SourceData\EULUC_10m",
+    EULUC_DIR=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/EULUC_10m'),
     SHADOW_KIND="BOTH",
-    SHADOW_ROOT=r"L:\Shadows_fixed\BothShadow\2018",
+    SHADOW_ROOT=os.path.join(os.environ.get('SHADE_DRIVE_L', os.environ.get('SHADE_DATA_ROOT', '.')), 'Shadows_fixed/BothShadow/2018'),
     SHADOW_FILE_PATTERN="{PREFIX}_{LON}_{LAT}_shadows.tif",
-    ROOF_VALID_MODE="eq255",  # 统一 roof 口径：eq255
+    ROOF_VALID_MODE="eq255",  # rooftop definition: eq255
 
     # 1km reference / static factors
-    # ROOF_TOTAL_TIF_1KM=r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream\OverallArea\Annual\2018_roof_area_total.tif",
-    ROOF_TOTAL_TIF_1KM=r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea\Annual\2018_roof_area_total.tif", # old one,
-    PHYSICAL_ACTUAL_TIF_1KM=r"K:\2.Statistic\Capacity\PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal\annual\physical_rad_actual_2018.tif",
-    PHYSICAL_THEORY_TIF_1KM=r"K:\2.Statistic\Capacity\PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal\annual\physical_rad_theory_2018.tif",
-    PF_TIF_1KM=r"K:\3.Analysis\PV_Potential\rebuild_ByShi\PF\PF_aligned_shi2025_4820.tif",
-    REBUILD_DIR_1KM=r"K:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults_v2",
+    # ROOF_TOTAL_TIF_1KM=r"2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream\OverallArea\Annual\2018_roof_area_total.tif",
+    ROOF_TOTAL_TIF_1KM=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif'), # old one,
+    PHYSICAL_ACTUAL_TIF_1KM=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal/annual/physical_rad_actual_2018.tif'),
+    PHYSICAL_THEORY_TIF_1KM=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal/annual/physical_rad_theory_2018.tif'),
+    PF_TIF_1KM=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/rebuild_ByShi/PF/PF_aligned_shi2025_4820.tif'),
+    REBUILD_DIR_1KM=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults_v2'),
 
     # CF / load / economy
-    CF_DIR=r"K:\2.Statistic\Capacity\CF_maps",
+    CF_DIR=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/CF_maps'),
     CF_PATTERN="{YYYY}{MM:02d}{DD:02d}{HH:02d}_CF.tif",
     CF_RESAMPLE_METHOD="bilinear",
-    LOAD_SHAPE_DIR=r"K:\3.Analysis\Comparison\Shi et.al.,2025\Load_shape_by_building_0221\3A\JiangsuNanjing",
+    LOAD_SHAPE_DIR=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/Load_shape_by_building_0221/3A/JiangsuNanjing'),
 
     POWER_DENSITY_KW_M2=0.168,
     BBOX_PAD_PIXELS=5,
@@ -134,9 +134,9 @@ CONFIG = dict(
     THETA_GRID_SIZE=1001,
 
     # master-grid aligned cache / output
-    OUT_DIR=r"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic_areafixed_oldone",
+    OUT_DIR=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/Nanjing_shi_vs_ours_mastergrid_v2/01_ours_dynamic_areafixed_oldone'),
     REBUILT_TYPE_AREA_1KM_DIRNAME="rebuild_type_area_1km",
-    REUSE_REBUILT_TYPE_AREA_1KM=False,  # 统一 roof 口径后必须重建缓存，避免沿用旧的 gt0 结果
+    REUSE_REBUILT_TYPE_AREA_1KM=False,  # caches are rebuilt for the eq255 rooftop definition (gt0 results are not reused)
     EXISTING_REBUILT_TYPE_AREA_1KM_DIR=r"",
 )
 
@@ -505,7 +505,7 @@ def build_roof_mask(cbra: np.ndarray, mode: str) -> np.ndarray:
     return cbra > 0
 
 def row_pixel_area_m2_from_ds(ds: rasterio.DatasetReader, row_off: int, nrows: int) -> np.ndarray:
-    # CBRA 是 10m 投影栅格，这里优先直接用投影分辨率
+    # CBRA is a 10 m projected raster; the projected resolution is used directly
     if ds.crs is not None and ds.crs.is_projected:
         rx, ry = ds.res
         return np.full((nrows,), abs(float(rx) * float(ry)), dtype=np.float64)
@@ -728,7 +728,7 @@ def compute_dynamic_type_area_template_1km(cfg: dict,
                 idx = blk.target_flat_idx[sunlit].astype(np.int64, copy=False)
                 area = blk.area_m2[sunlit].astype(np.float32, copy=False)
 
-                # 只保留 master grid 内的城市有效区
+                # keep only the valid city area within the master grid
                 keep_city = master.city_mask.ravel()[idx]
                 if not np.any(keep_city):
                     continue
@@ -889,7 +889,7 @@ def prepare_static_capacity_ours(cfg: dict, master: MasterGrid, out_dir: str) ->
             fr_res, fr_pub, fr_ind, fr_rur]
     missing = [p for p in need if (not p) or (not os.path.exists(p))]
     if missing:
-        raise FileNotFoundError("Missing required 1km inputs:\n" + "\n".join(map(str, missing)))
+        raise FileNotFoundError("Missing required 1km inputs:" "\n" + "\n".join(map(str, missing)))
 
     with rasterio.open(cfg["ROOF_TOTAL_TIF_1KM"]) as ref:
         resamp = Resampling.nearest

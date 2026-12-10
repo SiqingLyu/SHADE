@@ -1,0 +1,278 @@
+{
+  "training_cities": [
+    "Aomen",
+    "Baoding",
+    "Changzhou",
+    "Chongqing",
+    "Dalian",
+    "Dongguan",
+    "Eerduosi",
+    "Foshan",
+    "Guangzhou",
+    "Haerbin",
+    "Huhehaote",
+    "Huizhou",
+    "Jiaxing",
+    "Jinhua",
+    "Lasa",
+    "Luoyang",
+    "Nanchang",
+    "Nanning",
+    "Nantong",
+    "Qingdao",
+    "Quanzhou",
+    "Sanya",
+    "Shantou",
+    "Shaoxing",
+    "Shenzhen",
+    "Shijiazhuang",
+    "Taiyuan",
+    "Taizhou",
+    "Tangshan",
+    "Tianjin",
+    "Wenzhou",
+    "Wuhu",
+    "Wuxi",
+    "Xian",
+    "Xianggang",
+    "Xining",
+    "Xuzhou",
+    "Yangzhou",
+    "Yinchuan",
+    "Zhengzhou",
+    "Zhongshan"
+  ],
+  "heldout_cities": [
+    "Beijing",
+    "Changchun",
+    "Changsha",
+    "Chengdu",
+    "Fuzhou",
+    "Guiyang",
+    "Haikou",
+    "Hangzhou",
+    "Hefei",
+    "Jinan",
+    "Kunming",
+    "Lanzhou",
+    "Nanjing",
+    "Ningbo",
+    "Shanghai",
+    "Shenyang",
+    "Suzhou",
+    "Wuhan",
+    "Xiamen",
+    "Zhuhai"
+  ],
+  "patch_counts": {
+    "Aomen": {
+      "all_positive_patches": 63,
+      "train_patches": 50,
+      "val_patches": 13
+    },
+    "Baoding": {
+      "all_positive_patches": 253,
+      "train_patches": 202,
+      "val_patches": 51
+    },
+    "Changzhou": {
+      "all_positive_patches": 528,
+      "train_patches": 422,
+      "val_patches": 106
+    },
+    "Chongqing": {
+      "all_positive_patches": 763,
+      "train_patches": 610,
+      "val_patches": 153
+    },
+    "Dalian": {
+      "all_positive_patches": 1033,
+      "train_patches": 826,
+      "val_patches": 207
+    },
+    "Dongguan": {
+      "all_positive_patches": 863,
+      "train_patches": 690,
+      "val_patches": 173
+    },
+    "Eerduosi": {
+      "all_positive_patches": 135,
+      "train_patches": 108,
+      "val_patches": 27
+    },
+    "Foshan": {
+      "all_positive_patches": 3909,
+      "train_patches": 3127,
+      "val_patches": 782
+    },
+    "Guangzhou": {
+      "all_positive_patches": 1238,
+      "train_patches": 990,
+      "val_patches": 248
+    },
+    "Haerbin": {
+      "all_positive_patches": 754,
+      "train_patches": 603,
+      "val_patches": 151
+    },
+    "Huhehaote": {
+      "all_positive_patches": 248,
+      "train_patches": 198,
+      "val_patches": 50
+    },
+    "Huizhou": {
+      "all_positive_patches": 283,
+      "train_patches": 226,
+      "val_patches": 57
+    },
+    "Jiaxing": {
+      "all_positive_patches": 397,
+      "train_patches": 318,
+      "val_patches": 79
+    },
+    "Jinhua": {
+      "all_positive_patches": 280,
+      "train_patches": 224,
+      "val_patches": 56
+    },
+    "Lasa": {
+      "all_positive_patches": 224,
+      "train_patches": 179,
+      "val_patches": 45
+    },
+    "Luoyang": {
+      "all_positive_patches": 412,
+      "train_patches": 330,
+      "val_patches": 82
+    },
+    "Nanchang": {
+      "all_positive_patches": 166,
+      "train_patches": 133,
+      "val_patches": 33
+    },
+    "Nanning": {
+      "all_positive_patches": 654,
+      "train_patches": 523,
+      "val_patches": 131
+    },
+    "Nantong": {
+      "all_positive_patches": 156,
+      "train_patches": 125,
+      "val_patches": 31
+    },
+    "Qingdao": {
+      "all_positive_patches": 743,
+      "train_patches": 594,
+      "val_patches": 149
+    },
+    "Quanzhou": {
+      "all_positive_patches": 460,
+      "train_patches": 368,
+      "val_patches": 92
+    },
+    "Sanya": {
+      "all_positive_patches": 560,
+      "train_patches": 448,
+      "val_patches": 112
+    },
+    "Shantou": {
+      "all_positive_patches": 432,
+      "train_patches": 346,
+      "val_patches": 86
+    },
+    "Shaoxing": {
+      "all_positive_patches": 166,
+      "train_patches": 133,
+      "val_patches": 33
+    },
+    "Shenzhen": {
+      "all_positive_patches": 1273,
+      "train_patches": 1018,
+      "val_patches": 255
+    },
+    "Shijiazhuang": {
+      "all_positive_patches": 661,
+      "train_patches": 529,
+      "val_patches": 132
+    },
+    "Taiyuan": {
+      "all_positive_patches": 643,
+      "train_patches": 514,
+      "val_patches": 129
+    },
+    "Taizhou": {
+      "all_positive_patches": 367,
+      "train_patches": 294,
+      "val_patches": 73
+    },
+    "Tangshan": {
+      "all_positive_patches": 427,
+      "train_patches": 342,
+      "val_patches": 85
+    },
+    "Tianjin": {
+      "all_positive_patches": 1445,
+      "train_patches": 1156,
+      "val_patches": 289
+    },
+    "Wenzhou": {
+      "all_positive_patches": 692,
+      "train_patches": 554,
+      "val_patches": 138
+    },
+    "Wuhu": {
+      "all_positive_patches": 303,
+      "train_patches": 242,
+      "val_patches": 61
+    },
+    "Wuxi": {
+      "all_positive_patches": 689,
+      "train_patches": 551,
+      "val_patches": 138
+    },
+    "Xian": {
+      "all_positive_patches": 996,
+      "train_patches": 797,
+      "val_patches": 199
+    },
+    "Xianggang": {
+      "all_positive_patches": 438,
+      "train_patches": 350,
+      "val_patches": 88
+    },
+    "Xining": {
+      "all_positive_patches": 292,
+      "train_patches": 234,
+      "val_patches": 58
+    },
+    "Xuzhou": {
+      "all_positive_patches": 367,
+      "train_patches": 294,
+      "val_patches": 73
+    },
+    "Yangzhou": {
+      "all_positive_patches": 265,
+      "train_patches": 212,
+      "val_patches": 53
+    },
+    "Yinchuan": {
+      "all_positive_patches": 178,
+      "train_patches": 142,
+      "val_patches": 36
+    },
+    "Zhengzhou": {
+      "all_positive_patches": 898,
+      "train_patches": 718,
+      "val_patches": 180
+    },
+    "Zhongshan": {
+      "all_positive_patches": 329,
+      "train_patches": 263,
+      "val_patches": 66
+    }
+  },
+  "validation_fraction_within_training_cities": 0.2,
+  "seed": 33,
+  "epochs": 100,
+  "best_validation_loss": 13.774832924710044
+}

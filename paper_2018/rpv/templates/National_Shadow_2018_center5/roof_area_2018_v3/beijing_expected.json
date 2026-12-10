@@ -1,0 +1,146 @@
+{
+ "2018-01-05": {
+  "array_sha256": "407b666580b4913c3bb26a399e05a0f6fc0e22845fa1d9e1fc8213cf55ae5522",
+  "eligible_bjt": 130560
+ },
+ "2018-01-15": {
+  "array_sha256": "c67319341ba8481956760190d7ebfe299486592afbabff2df44b72a315d5c6dd",
+  "eligible_bjt": 130560
+ },
+ "2018-01-25": {
+  "array_sha256": "1fe75496cf3825b20f42bc0e6550c4c52005740efd4353f5c31464f4b73975fb",
+  "eligible_bjt": 130560
+ },
+ "2018-02-05": {
+  "array_sha256": "ff5bf3cad738da73e1eb8e41de8cec778fb1eea16d33748139c569a90ef1b471",
+  "eligible_bjt": 261888
+ },
+ "2018-02-15": {
+  "array_sha256": "22d3b2d6d1cd182d29e9f0cb64849adff62a0da83d9f2f257a4d0bd0d1a9eb38",
+  "eligible_bjt": 261888
+ },
+ "2018-02-25": {
+  "array_sha256": "71e4153f6307ed857765458024a3a56df8d9b3b74f90378683f3d880b9d2621e",
+  "eligible_bjt": 261888
+ },
+ "2018-03-05": {
+  "array_sha256": "4e8b2463ca63446a2a3b1664cd31d3d1cd28e7b0c875f4af2c78b37e75dc6793",
+  "eligible_bjt": 261888
+ },
+ "2018-03-15": {
+  "array_sha256": "8aa3a25ad70f3d22256c1b37253dd47bc3e32ae39dab2bf69ffba8c8440fe331",
+  "eligible_bjt": 262016
+ },
+ "2018-03-25": {
+  "array_sha256": "551f6db91299bd2ebf40f8b5cbd5680f8ec29a7c84a134cddf2a615487c84a7f",
+  "eligible_bjt": 524160
+ },
+ "2018-04-05": {
+  "array_sha256": "82ca2c1ebd2edee6e18915b12798579c8ca35d5555e1e19b7cef749552f42476",
+  "eligible_bjt": 524160
+ },
+ "2018-04-15": {
+  "array_sha256": "ec462db780a7a0f6342052d468d00e452aa1fceaa97a52d4cc63ab52b32650ae",
+  "eligible_bjt": 524160
+ },
+ "2018-04-25": {
+  "array_sha256": "2b45bf265f6c92488e95db6729333a6dbdaea988c784089be050be8a617c5885",
+  "eligible_bjt": 524224
+ },
+ "2018-05-05": {
+  "array_sha256": "768d924c5671ff6dfb5e290674bc320f229c55592ed783151063981a54439706",
+  "eligible_bjt": 524224
+ },
+ "2018-05-15": {
+  "array_sha256": "2ad4afa5d48cc62d2bb50c2d437e071f124c03ed7227f33a374d1b5afe252049",
+  "eligible_bjt": 524224
+ },
+ "2018-05-25": {
+  "array_sha256": "05bf9adf502f74c0b1bc5edf169d365a97bd754eb8d45c6e3ab4486b6ee54bb5",
+  "eligible_bjt": 524224
+ },
+ "2018-06-05": {
+  "array_sha256": "a721f5afa9db74e2c7847a547eee0a9f794fed9a32fa925bb8a23eacd782935d",
+  "eligible_bjt": 1048512
+ },
+ "2018-06-15": {
+  "array_sha256": "6bb23ae0953565bd62cc54d7dbebcd66a4c071ae1aa6ec75551373f639ae59e3",
+  "eligible_bjt": 1048512
+ },
+ "2018-06-25": {
+  "array_sha256": "4a9eb1eb08fe90409801161ab24035781a74baf0029f6f8ae964e83cbaefd3ec",
+  "eligible_bjt": 1048512
+ },
+ "2018-07-05": {
+  "array_sha256": "287bf49ba4ec49dd9c0f72e7d6c29d1d7fb4b7fd87e6ccb96ec8242bf0b037ae",
+  "eligible_bjt": 1048512
+ },
+ "2018-07-15": {
+  "array_sha256": "2cc0935885fe7d324ea4f4ef266987522431cb8e439d81618abc72babec55641",
+  "eligible_bjt": 1048512
+ },
+ "2018-07-25": {
+  "array_sha256": "8f3c1fb520f06781f0fb66b5e95e1275648c85fcce98b9d6be03c86636d62b3c",
+  "eligible_bjt": 1048512
+ },
+ "2018-08-05": {
+  "array_sha256": "dc0355bc201882e3624248409e92237bbce0ef9930c010b4bb2795a5953beefc",
+  "eligible_bjt": 524224
+ },
+ "2018-08-15": {
+  "array_sha256": "2f0e6582cc069830c78effebc6b61455dc58c24752fa03edd05cf17ba0d171ce",
+  "eligible_bjt": 524224
+ },
+ "2018-08-25": {
+  "array_sha256": "3f34ba54f86d0fd03c1a01c203b1922937ddf4da2a3e19bb674b37e3f352dffe",
+  "eligible_bjt": 524160
+ },
+ "2018-09-05": {
+  "array_sha256": "10a95bbb6de35c14416efcf7a4be05b38c295c882c2ff6a4eb538584d2bea4cf",
+  "eligible_bjt": 524160
+ },
+ "2018-09-15": {
+  "array_sha256": "af373031a37e45ea2961bd2b78650667b670fba7c0ea1ccf9cd04d30cdc896c3",
+  "eligible_bjt": 262016
+ },
+ "2018-09-25": {
+  "array_sha256": "f68efa4bd2db0790f14912c394bbfb330338ddc73dbf07ff98da15156fcea02c",
+  "eligible_bjt": 262016
+ },
+ "2018-10-05": {
+  "array_sha256": "1f0ea8723e2ceaba77216ac003ee816939484bf86e21a019f16bd156baa45b96",
+  "eligible_bjt": 262016
+ },
+ "2018-10-15": {
+  "array_sha256": "34156646dca8998a2a806e366dfff56ba8d16f2cae04b8b2c68aa3020e96a24b",
+  "eligible_bjt": 262016
+ },
+ "2018-10-25": {
+  "array_sha256": "c6d067f1d1d5130df385802ec678acfdc210924a4f520d5cec9aeecc12d81c30",
+  "eligible_bjt": 130816
+ },
+ "2018-11-05": {
+  "array_sha256": "834ff9d90c048478a6b900214ee2a6ef0456e8175367965a6cd299684884e4bc",
+  "eligible_bjt": 130816
+ },
+ "2018-11-15": {
+  "array_sha256": "5feb15aa74599e9b845dd711f6d6a96808027a825e6b318c07836d9129b84d99",
+  "eligible_bjt": 130816
+ },
+ "2018-11-25": {
+  "array_sha256": "f4faf893d63cacbb73f215c5bea0f73fd21c2e48fcdaaffa506e8e13fab1a091",
+  "eligible_bjt": 130816
+ },
+ "2018-12-05": {
+  "array_sha256": "43e2c930370f0f8f3f4207c4d68e411888a0003b9404e6cbcca1b0ceaa947709",
+  "eligible_bjt": 130816
+ },
+ "2018-12-15": {
+  "array_sha256": "4e05fa11acd23d9b340a27d1dd3acd9820559ae2fc55bb56878eb9d60273e3ae",
+  "eligible_bjt": 130560
+ },
+ "2018-12-25": {
+  "array_sha256": "1db4037adbbcd254cc4883b033e1b9aa50e6dfff672e547d64dc2ea608e427b6",
+  "eligible_bjt": 130560
+ }
+}

@@ -151,9 +151,9 @@ def arguments():
     p.add_argument('--mode',choices=['missing','all'],default='all',help='China ROI x configured dates, or selected missing filenames.')
     p.add_argument('--missing-list',default=str(Path(__file__).with_name('missing_Terrain_filenames.txt')),help='UTF-8 TXT or CSV with expected_filename/filename column.')
     p.add_argument('--dem-root',action='append',help='Repeatable recursive regular DEM roots.')
-    p.add_argument('--polar-dem-root',action='append',help='Merged PolarDEM root containing DEM_INDEX.csv, REMOVED_ALL_ZERO_20261015.csv, Arctic and Antarctica; default /media/lsq/Polar_DEM if present.')
-    p.add_argument('--no-default-polar-root',action='store_true',help='Do not auto-add /media/lsq/Polar_DEM.')
-    p.add_argument('--out-root',default='/www/lsq/2_Shadow/Shadow_buildings_2024/ChinaShadow')
+    p.add_argument('--polar-dem-root',action='append',help='Merged PolarDEM root containing DEM_INDEX.csv, REMOVED_ALL_ZERO_20261015.csv, Arctic and Antarctica; default Polar_DEM if present.')
+    p.add_argument('--no-default-polar-root',action='store_true',help='Do not auto-add Polar_DEM.')
+    p.add_argument('--out-root',default=os.path.join(os.environ.get('SHADE_SERVER_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), '2_Shadow/Shadow_buildings_2024/ChinaShadow'))
     p.add_argument('--roi',default=str(Path(__file__).with_name('assets')/'china_mainland_taiwan_wgs84.geojson'),help='WGS84 GeoJSON Polygon/MultiPolygon or FeatureCollection.')
     p.add_argument('--io-readers',type=int,default=2,help='Global concurrent DEM read/preparation limit across all GPUs.')
     p.add_argument('--io-writers',type=int,default=2,help='Global concurrent TIFF write/verify/fsync limit.')
@@ -213,7 +213,7 @@ def arguments():
     if not all(math.isfinite(x) for x in (a.projected_res_m,a.max_memory_gb,a.progress_seconds,a.min_solar_elevation_deg,a.sun_min_z,a.high_lat_threshold)):p.error('Numeric settings must be finite.')
     if a.max_sim_pixels<1 or not 0<a.high_lat_threshold<=90:p.error('Invalid maximum grid size / high latitude threshold.')
     if not a.dem_root:
-        a.dem_root=['/www/lsq/2_Shadow/World_DEM']
+        a.dem_root=[os.path.join(os.environ.get('SHADE_SERVER_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), '2_Shadow/World_DEM')]
     if a.polar_dem_root:p.error('This China release uses only explicitly configured WorldDEM roots')
     a.polar_dem_root=[]
     for root in a.dem_root+a.polar_dem_root:

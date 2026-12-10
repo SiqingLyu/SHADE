@@ -11,7 +11,7 @@ UPDATED:
 Inputs:
 1) Dekad hourly valid roof area rasters (1km), organized as:
    {area_root}/{month}/{day_folder}/{HH}_valid_area.tif
-   e.g. K:\...\OverallArea\1\5\00_valid_area.tif
+   e.g. ...\OverallArea\1\5\00_valid_area.tif
 2) Static total roof area raster (1km):
    ...\OverallArea\Annual\2018_roof_area_total.tif
 3) Hourly CF rasters (0.05°), named:
@@ -113,14 +113,14 @@ def parse_args():
 
     # Paths
     p.add_argument("--area_root", type=str,
-                   default=r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea",
-                   help=r"Root of dekad hourly valid_area folders, e.g. K:\...\OverallArea")
+                   default=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea'),
+                   help=r"Root of dekad hourly valid_area folders, e.g. ...\OverallArea")
     p.add_argument("--roof_total_tif", type=str,
-                   default=r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea\Annual\2018_roof_area_total.tif",
+                   default=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif'),
                    help=r"Static roof total area tif, e.g. ...\Annual\2018_roof_area_total.tif")
     p.add_argument("--cf_root", type=str,
-                   default=r"K:\2.Statistic\Capacity\CF_maps",
-                   help=r"Root folder for hourly CF tifs (0.05°), e.g. K:\2.Statistic\Capacity\CF_maps")
+                   default=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/CF_maps'),
+                   help=r"Root folder for hourly CF tifs (0.05°), e.g. 2.Statistic\Capacity\CF_maps")
 
     # Dekad identification
     p.add_argument("--year", type=int, default=2018, help="Year for CF files (YYYYMMDDHH).")
@@ -130,13 +130,13 @@ def parse_args():
 
     # ROI
     p.add_argument("--roi_shp", type=str,
-                   default=r"K:\1.SourceData\ShpRoIs\ChinaAdminDivisonSHP-master\3. City\city.shp",
+                   default=os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/ShpRoIs/ChinaAdminDivisonSHP-master/3. City/city.shp'),
                    help=r"ROI shapefile path. e.g. ...\3. City\city.shp or ...\1. Country\country.shp")
     p.add_argument("--roi_field", type=str, default="ct_name",
                    help="Field name to select ROI feature (default: ct_name).")
     p.add_argument("--roi_name", type=str,
                    default="北京城区",
-                   help="Feature value for roi_field, e.g. 北京城区. If not found, fallback to using all features.")
+                   help="Feature value for roi_field (an urban-district name in the boundary data). If not found, all features are used.")
     p.add_argument("--all_touched", action="store_true",
                    help="Use all_touched=True when masking rasters (default False).")
 
@@ -149,7 +149,7 @@ def parse_args():
 
     # Output
     p.add_argument("--out_dir", type=str,
-                   default=r"D:\PythonProjects\ShadowAnalysis\Main_truearea\Analysis\Shadows\hourly_results",
+                   default=os.path.join(os.environ.get('SHADE_DRIVE_D', os.environ.get('SHADE_DATA_ROOT', '.')), 'PythonProjects/ShadowAnalysis/Main_truearea/Analysis/Shadows/hourly_results'),
                    help="Output directory for figures and CSV.")
     p.add_argument("--loss_clip_nonnegative", action="store_true",
                    help="Optionally clip loss<0 to 0 (if valid_area slightly > roof_total due to artifacts).")
@@ -411,9 +411,9 @@ def main():
     fig1 = plt.figure(figsize=(9, 4.8))
     plt.plot(hours_arr, cf_sm, marker="o")
     plt.xticks(hours_arr)
-    plt.xlabel("UTC小时（0–23）")
-    plt.ylabel("平均容量因子CF（仅CF>0像元）")
-    plt.title(f"旬度逐小时CF变化 | 区域={args.roi_name} | {start}–{end} (UTC)")
+    plt.xlabel("UTC hour (0–23)")
+    plt.ylabel("Mean capacity factor CF (pixels with CF>0 only)")
+    plt.title(f"Hourly CF by dekad | region={args.roi_name} | {start}–{end} (UTC)")
     plt.grid(True, linestyle="--", alpha=0.4)
     out_cf_png = os.path.join(
         args.out_dir, f"CF_vs_hour_{args.year}{args.month:02d}_day{args.day_folder:02d}_{args.roi_name}.png"
@@ -426,9 +426,9 @@ def main():
     fig2 = plt.figure(figsize=(9, 4.8))
     plt.plot(hours_arr, loss_sm, marker="o")
     plt.xticks(hours_arr)
-    plt.xlabel("UTC小时（0–23）")
-    plt.ylabel("平均阴影损失面积（roof_total - valid_area，仅CF>0像元）")
-    plt.title(f"旬度逐小时阴影损失面积变化 | 区域={args.roi_name} | {start}–{end} (UTC)")
+    plt.xlabel("UTC hour (0–23)")
+    plt.ylabel("Mean shadow-loss area (roof_total - valid_area, pixels with CF>0 only)")
+    plt.title(f"Hourly shadow-loss area by dekad | region={args.roi_name} | {start}–{end} (UTC)")
     plt.grid(True, linestyle="--", alpha=0.4)
     out_loss_png = os.path.join(
         args.out_dir, f"Loss_vs_hour_{args.year}{args.month:02d}_day{args.day_folder:02d}_{args.roi_name}.png"
@@ -442,9 +442,9 @@ def main():
     ax2 = ax1.twinx()
 
     # Loss on left axis
-    l1, = ax1.plot(hours_arr, loss_sm, marker="o", linewidth=2, label="阴影损失面积")
-    ax1.set_xlabel("UTC小时（0–23）")
-    ax1.set_ylabel("平均阴影损失面积")
+    l1, = ax1.plot(hours_arr, loss_sm, marker="o", linewidth=2, label="Shadow-loss area")
+    ax1.set_xlabel("UTC hour (0–23)")
+    ax1.set_ylabel("Mean shadow-loss area")
     ax1.set_xticks(hours_arr)
     ax1.grid(True, linestyle="--", alpha=0.35)
     finite_loss = np.isfinite(loss_sm)
@@ -452,13 +452,13 @@ def main():
         ax1.fill_between(hours_arr, 0, loss_sm, where=finite_loss, alpha=args.fill_alpha)
 
     # CF on right axis
-    l2, = ax2.plot(hours_arr, cf_sm, marker="o", linewidth=2, label="容量因子CF")
-    ax2.set_ylabel("平均容量因子CF")
+    l2, = ax2.plot(hours_arr, cf_sm, marker="o", linewidth=2, label="Capacity factor CF")
+    ax2.set_ylabel("Mean capacity factor CF")
     finite_cf = np.isfinite(cf_sm)
     if finite_cf.any():
         ax2.fill_between(hours_arr, 0, cf_sm, where=finite_cf, alpha=args.fill_alpha)
 
-    ax1.set_title(f"旬度逐小时：阴影损失面积 & 容量因子CF（仅CF>0像元）\n区域={args.roi_name} | {start}–{end} (UTC)")
+    ax1.set_title(f"Hourly by dekad: shadow-loss area and capacity factor CF (pixels with CF>0 only)\nregion={args.roi_name} | {start}–{end} (UTC)")
 
     # Combined legend
     lines = [l1, l2]

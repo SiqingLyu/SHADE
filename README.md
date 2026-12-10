@@ -66,3 +66,7 @@ The full-resolution imagery, nationwide predictions and complete training/evalua
 ## License
 
 Author-owned code in this revision is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Contact the corresponding author about commercial use outside the permitted purposes. Beijing Normal University has filed Chinese patent application 202611352483.0 concerning SHADE (inventors: Siqing Lyu and Hong Tang); the application is under substantive examination. See the [notices](NOTICE.md) for historical licences, third-party material and data terms.
+
+## Full study workflows
+
+[Workflows and input requirements](paper_2018/WORKFLOWS.md) cover the two height models, roof aggregation, RPV assessment, statistical analyses and figure checks. The [static-factor entry point](paper_2018/rpv/static_factors.py) reconstructs the factors on the released national domain.

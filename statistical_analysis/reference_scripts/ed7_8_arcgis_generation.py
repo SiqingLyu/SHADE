@@ -41,9 +41,9 @@ Requirements
 
 Example
 -------
-C:\Python27\ArcGIS10.8\python.exe arcgis_solar_radiation_instant_shadow_arcmap27.py ^
-  --dem "D:\DEM\DEM_99.5_39.3.tif" ^
-  --out-dir "D:\ArcGIS_Solar_Shadow\DEM_99p5_39p3_20220315_0900" ^
+Python27\ArcGIS10.8\python.exe arcgis_solar_radiation_instant_shadow_arcmap27.py ^
+  --dem "DEM\DEM_99.5_39.3.tif" ^
+  --out-dir "ArcGIS_Solar_Shadow\DEM_99p5_39p3_20220315_0900" ^
   --year 2022 --month 3 --day 15 ^
   --local-hour 9 --local-minute 0 ^
   --time-window-minutes 2 ^

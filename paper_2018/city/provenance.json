@@ -3,7 +3,8 @@
   "files": [
     {
       "file": "vendor/building_cpu_reference.py",
-      "sha256": "e8bcf1a853cfc7c6e7e5bf0534797c63d98199a88387f0878113ea489e5a1e6a"
+      "sha256": "bb6d12a6d248a6c1beb691431261be7148e822b17002892d2bfc9fa228bc90cc",
+      "archive_sha256": "e8bcf1a853cfc7c6e7e5bf0534797c63d98199a88387f0878113ea489e5a1e6a"
     },
     {
       "file": "vendor/building_geometry.py",
@@ -27,7 +28,8 @@
     },
     {
       "file": "vendor/terrain_cpu_reference.py",
-      "sha256": "b82bbb1d252182e36c02f5e91fcc4783388652a90581233e9ef82a3491f8385c"
+      "sha256": "fbbbced6b3f29a9be939a712db6dc36a860b7976fe55ee5306843e231568db16",
+      "archive_sha256": "b82bbb1d252182e36c02f5e91fcc4783388652a90581233e9ef82a3491f8385c"
     }
   ]
 }

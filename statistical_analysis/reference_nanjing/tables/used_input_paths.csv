@@ -1,32 +1,32 @@
 ﻿stage,method,group,path_type,path
-physical,ours,total,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_total_1000m.tif
-physical,ours,rural,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_rural_1000m.tif
-physical,ours,urban_residential,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_urban_residential_1000m.tif
-physical,ours,industry,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_industry_1000m.tif
-physical,ours,public,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_public_1000m.tif
-physical,shi,total,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_total_1000m.tif
-physical,shi,rural,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_rural_1000m.tif
-physical,shi,urban_residential,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_urban_residential_1000m.tif
-physical,shi,industry,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_industry_1000m.tif
-physical,shi,public,physical_group_raster,K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_public_1000m.tif
-technical,ours,total,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_total_1000m.tif"
-technical,shi,total,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_total_1000m.tif"
-technical,ours,rural,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_rural_1000m.tif"
-technical,shi,rural,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_rural_1000m.tif"
-technical,ours,urban_residential,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_urban_residential_1000m.tif"
-technical,shi,urban_residential,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_urban_residential_1000m.tif"
-technical,ours,industry,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_industry_1000m.tif"
-technical,shi,industry,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_industry_1000m.tif"
-technical,ours,public,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_public_1000m.tif"
-technical,shi,public,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_public_1000m.tif"
-deployable,ours,total,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_total_1000m.tif"
-deployable,shi,total,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_total_1000m.tif"
-deployable,ours,rural,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_rural_1000m.tif"
-deployable,shi,rural,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_rural_1000m.tif"
-deployable,ours,urban_residential,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_urban_residential_1000m.tif"
-deployable,shi,urban_residential,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_urban_residential_1000m.tif"
-deployable,ours,industry,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_industry_1000m.tif"
-deployable,shi,industry,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_industry_1000m.tif"
-deployable,ours,public,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_public_1000m.tif"
-deployable,shi,public,raster,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_public_1000m.tif"
-revenue,both,all,csv/export_mode=historical_fixed_fit/component=total,"K:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\04_revenue_compare_by_type_dual_denom_areafixed_with_totalamount_oldone\tables\revenue_by_type_dual_denom_summary_all.csv"
+physical,ours,total,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_total_1000m.tif
+physical,ours,rural,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_rural_1000m.tif
+physical,ours,urban_residential,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_urban_residential_1000m.tif
+physical,ours,industry,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_industry_1000m.tif
+physical,ours,public,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_ours_dynamic_public_1000m.tif
+physical,shi,total,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_total_1000m.tif
+physical,shi,rural,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_rural_1000m.tif
+physical,shi,urban_residential,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_urban_residential_1000m.tif
+physical,shi,industry,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_industry_1000m.tif
+physical,shi,public,physical_group_raster,2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea\physical\1000m\physical_shi_static_public_1000m.tif
+technical,ours,total,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_total_1000m.tif"
+technical,shi,total,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_total_1000m.tif"
+technical,ours,rural,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_rural_1000m.tif"
+technical,shi,rural,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_rural_1000m.tif"
+technical,ours,urban_residential,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_urban_residential_1000m.tif"
+technical,shi,urban_residential,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_urban_residential_1000m.tif"
+technical,ours,industry,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_industry_1000m.tif"
+technical,shi,industry,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_industry_1000m.tif"
+technical,ours,public,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\technical\1000m\tech_ours_dynamic_public_1000m.tif"
+technical,shi,public,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\technical\1000m\tech_shi_static_public_1000m.tif"
+deployable,ours,total,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_total_1000m.tif"
+deployable,shi,total,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_total_1000m.tif"
+deployable,ours,rural,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_rural_1000m.tif"
+deployable,shi,rural,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_rural_1000m.tif"
+deployable,ours,urban_residential,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_urban_residential_1000m.tif"
+deployable,shi,urban_residential,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_urban_residential_1000m.tif"
+deployable,ours,industry,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_industry_1000m.tif"
+deployable,shi,industry,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_industry_1000m.tif"
+deployable,ours,public,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\01_ours_dynamic\deployable\1000m\deployable_ours_dynamic_public_1000m.tif"
+deployable,shi,public,raster,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\02_shi_static\deployable\1000m\deployable_shi_static_public_1000m.tif"
+revenue,both,all,csv/export_mode=historical_fixed_fit/component=total,"3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2\04_revenue_compare_by_type_dual_denom_areafixed_with_totalamount_oldone\tables\revenue_by_type_dual_denom_summary_all.csv"

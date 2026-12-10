@@ -10,7 +10,7 @@ Each production driver loads its own kernel. The national building kernel accept
 
 ## Source verification
 
-From the repository root, run `(cd paper_2018 && sha256sum -c production_sha256.txt)`. The [manifest](production_sha256.txt) covers the original bytes of 48 files from the following production archives, including all three CUDA kernels. City metadata uses portable input paths and retains the numerical parameters, tile identifiers and grid geometry from the archive.
+From the repository root, run `(cd paper_2018 && sha256sum -c production_sha256.txt)`. The [manifest](production_sha256.txt) covers the current bytes of 48 files adapted from the following production archives, including all three CUDA kernels. City metadata uses portable input paths and retains the numerical parameters, tile identifiers and grid geometry from the archive.
 
 | Original archive | SHA-256 |
 |---|---|
@@ -45,7 +45,9 @@ The national building pilot checks the 36 daily arrays and their solar-eligibili
 
 ## Regression checks
 
-- **National buildings.** Using the original nine input floor tiles, the released driver reproduced all 36 archived Beijing daily bitmaps on a Quadro P620. Each bitmap contains 30,980,356 pixels. The run signature matched the archived uint8 pilot, `f0f4a1e4003eb94b8a281e56a0082dd61f9cea803b74f556caf6d203e5fdbfab`.
+- **National buildings.** Using the original nine input floor tiles, the released driver reproduced all 36 archived Beijing daily bitmaps on a Quadro P620. Each bitmap contains 30,980,356 pixels. The historical driver run signature was `f0f4a1e4003eb94b8a281e56a0082dd61f9cea803b74f556caf6d203e5fdbfab`.
 - **National terrain.** Run `python paper_2018/terrain/test_resident.py --out /path/to/test-output`. All 120 GPU outputs across 24 test cases matched the CPU reference pixel for pixel.
 - **Cities.** Run `(cd paper_2018/city && RUN_CUDA_TEST=1 python -m unittest test_experiment test_nine_city)`. All 28 tests passed, including the CUDA checks.
 - **Standalone example.** Run `python paper_2018/shade/verify_examples.py --backend numpy` for the two archived DEM/DSM examples. Both reproduced the reference output grids pixel for pixel. The script `python paper_2018/shade/si2_workflow.py si2_demo.npz` exports the intermediate arrays illustrated in Supplementary Fig. 2.
+
+Input and output locations are configurable. The default data root is the working directory. Set `SHADE_DATA_ROOT` or pass explicit paths at the command line. The production drivers also support `SHADE_PROJECT_ROOT`, `SHADE_INPUT_ROOT`, `SHADE_SERVER_ROOT` and `SHADE_MEDIA_ROOT`. Historical statistical scripts accept separate `SHADE_DRIVE_<letter>` roots. Relative paths in provenance and configuration tables refer to the corresponding data root. Materialize the RPV scripts with the bundled roots configuration before running them. `FIGURE_INPUTS` points to the archived figure inputs. Configure the national geometry archive with `GRID_ARCHIVE` and the folder containing the reference presentation with `FIGURE_DECK`. Path changes affect the driver run signature. Use a new output directory for the building pilot.

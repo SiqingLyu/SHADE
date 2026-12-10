@@ -1,5 +1,5 @@
 {
-  "source_path": "N:\\1.SourceData\\ShpRoIs\\ChinaAdminDivisonSHP-master\\2. Province\\province.shp",
+  "source_path": "\1.SourceData\\ShpRoIs\\ChinaAdminDivisonSHP-master\\2. Province\\province.shp",
   "source_project": "GaryBikini/ChinaAdminDivisonSHP",
   "source_url": "https://github.com/GaryBikini/ChinaAdminDivisonSHP",
   "source_coordinate_warning": "Source README says actual GCJ-02 despite EPSG:4326 label",

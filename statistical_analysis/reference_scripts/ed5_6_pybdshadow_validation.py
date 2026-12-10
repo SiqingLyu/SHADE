@@ -1,51 +1,49 @@
 # -*- coding: utf-8 -*-
 """
-全国城市建筑阴影验证：pybdshadow vs ours shadow slicing，中心 10 km × 10 km，可变输出分辨率。v14 内嵌 solar_utc + 单城市单时刻测试 + 多分辨率评价 + Shapefile + pybdshadow逐建筑兜底版。
+National building-shadow validation: pybdshadow versus SHADE slicing over a central 10 km × 10 km crop per city, with configurable output resolution. v14: embedded solar_utc, single-city single-time test, multi-resolution evaluation, Shapefile outputs and per-building pybdshadow fallback.
 
-适配场景：
-1) 城市建筑高度矢量文件不规则地分布在同一个根目录下，例如：
-   /www/lsq/Validation/Shps/北京建筑数据/北京建筑轮廓数据/北京.shp
-   /www/lsq/Validation/Shps/澳门/aomen.shp
-   脚本会递归搜索 shp/gpkg/geojson/json。
-2) 输入字段为 Floor，脚本自动生成 height = Floor × 3，作为 pybdshadow 和 ours 的建筑高度输入。
-3) 每个城市只在城市矢量中心点附近裁剪 10 km × 10 km 小块进行模拟和评价。
-4) 默认时间为当地时间 3/6/9/12 月 15 日 09:00–15:00，共 4×7=28 个时刻/城市。
-5) 新增 --test-one，可只测试 1 个城市的 1 个时刻，避免调试时跑完整批处理。
-6) 新增多分辨率输出：--resolution 可设为 2.5、5、10 等，pybdshadow、ours 和 confusion 都在该分辨率下评价；输出文件名自动使用 2p5m/5m/10m 等后缀。
+Scope:
+1) Building vector files may be irregularly nested under one root directory, for example:
+   Validation/Shps/<city>/<city>.shp
+   shp/gpkg/geojson/json files are searched recursively.
+2) The input field Floor is converted to height = Floor × 3, used as the building height for both pybdshadow and SHADE.
+3) Each city is cropped to 10 km × 10 km around the centre of its building vectors for simulation and evaluation.
+4) Default times are 09:00–15:00 local time on 15 March, June, September and December (4 × 7 = 28 times per city).
+5) --test-one runs one time for one city for debugging.
+6) Multi-resolution output: --resolution may be 2.5, 5, 10, etc.; pybdshadow, SHADE and confusion maps are evaluated at that resolution, and file names use the 2p5m/5m/10m suffix automatically.
 
-输出编码：
-- height_from_Floor_x*_{res}.tif      : 建筑高度，0=非建筑/地面，有效值；NoData=-9999
-- building_footprint_{res}.tif       : 1=building, 0=non-building；不设置 NoData
-- pybdshadow_shadow_ground_{res}.tif : 1=ground shadow, 0=non-shadow；不设置 NoData
-- pybdshadow_shadow_roof_{res}.tif   : 1=roof shadow, 0=non-shadow；不设置 NoData
-- pybdshadow_shadow_all_{res}.tif    : 1=ground or roof shadow, 0=non-shadow；不设置 NoData；仅作诊断
-- pybdshadow_shadow_topdown_{res}.tif: 1=从高处俯视可见阴影，0=非阴影；非建筑区采用 ground shadow，建筑区采用 roof shadow；不设置 NoData；用于默认评价
-- ours_sunlit_{res}.tif              : 1=sunlit, 0=shadow；不设置 NoData；保持 ShadowCover 原脚本编码
-- ours_shadow_{res}.tif              : 1=shadow, 0=non-shadow；不设置 NoData；用于评价
-- confusion_{res}.tif                : 0=TN, 1=TP, 2=FP(ours-only shadow), 3=FN(pybdshadow-only shadow), 255=invalid
-其中 {res} 会随 --resolution 自动变化，例如 2.5 m -> 2p5m，10 m -> 10m。
+Output encoding:
+- height_from_Floor_x*_{res}.tif      : building height; 0 = non-building/ground (valid); NoData = -9999
+- building_footprint_{res}.tif       : 1 = building, 0 = non-building; no NoData
+- pybdshadow_shadow_ground_{res}.tif : 1 = ground shadow, 0 = non-shadow; no NoData
+- pybdshadow_shadow_roof_{res}.tif   : 1 = roof shadow, 0 = non-shadow; no NoData
+- pybdshadow_shadow_all_{res}.tif    : 1 = ground or roof shadow, 0 = non-shadow; no NoData; diagnostic only
+- pybdshadow_shadow_topdown_{res}.tif: 1 = shadow visible from above, 0 = non-shadow; ground shadow outside buildings and roof shadow on buildings; no NoData; default reference
+- ours_sunlit_{res}.tif              : 1 = sunlit, 0 = shadow; no NoData; ShadowCover encoding
+- ours_shadow_{res}.tif              : 1 = shadow, 0 = non-shadow; no NoData; used for evaluation
+- confusion_{res}.tif                : 0 = TN, 1 = TP, 2 = FP (SHADE-only shadow), 3 = FN (pybdshadow-only shadow), 255 = invalid
+{res} follows --resolution, e.g. 2.5 m -> 2p5m, 10 m -> 10m.
 
-重要说明：
-v10 更新：已将 solar_utc.py 中的太阳向量计算函数内嵌到本脚本，ours shadow slicing 不再依赖 python_dem_shadows.solar_utc 模块。
-v11 更新：新增 --test-one 单城市单时刻测试模式；输出/评价分辨率完全由 --resolution 控制，文件名不再硬编码 10m。
-v12 更新：为兼容 ArcMap，脚本生成的中间矢量结果改为 ESRI Shapefile（.shp）；GPKG 仍可作为输入格式。
-v13 更新：新增 --pybdshadow-mode per-building，可逐建筑调用 pybdshadow 并输出状态表，诊断漏算建筑。
-v14 更新：新增 --pybdshadow-ensure-every-building，在逐建筑模式下若 pybdshadow 对某栋建筑返回空/失败，则使用几何投影兜底生成 ground shadow，并在状态表中标记 fallback_manual。
-pybdshadow 在 roof=True 时返回的 GeoDataFrame 可能同时包含 ground shadow、roof shadow，
-且 include_building=True 时还可能把建筑物轮廓也合并进输出。为了避免把建筑物本身或屋顶阴影误当成地面投影阴影，
-本脚本默认使用 include_building=False，并显式按 type/height 字段拆分 ground、roof、all 三类参考阴影。
-默认评价 reference 使用 topdown。v9 修正：pybdshadow 的 ground shadow 与 roof shadow 不能直接并集。应先在建筑物外部采用 ground shadow；建筑物 footprint 内先默认为非阴影，再由 roof shadow 判定哪些屋顶像素为阴影。对应 1=shadow 的栅格公式为：
+Version notes:
+v10: the sun-vector functions of solar_utc.py are embedded; SHADE slicing no longer depends on python_dem_shadows.solar_utc.
+v11: --test-one mode; output/evaluation resolution is controlled by --resolution only.
+v12: intermediate vector outputs are ESRI Shapefiles (.shp) for ArcMap compatibility; GPKG remains a supported input format.
+v13: --pybdshadow-mode per-building calls pybdshadow per building and writes a status table for diagnosing missing buildings.
+v14: --pybdshadow-ensure-every-building uses a geometric projection fallback for buildings where pybdshadow returns empty/fails, marked fallback_manual in the status table.
+With roof=True, pybdshadow may return both ground and roof shadows, and with include_building=True the building outlines may also be merged.
+To keep buildings and roof shadows separate from ground shadows, include_building=False is used and ground, roof and all reference shadows are split by the type/height fields.
+The default reference is topdown. Since v9, ground and roof shadows are not combined by union: ground shadow applies outside buildings; inside building footprints pixels are non-shadow unless marked by roof shadow. For 1 = shadow:
     topdown_shadow = where(building_footprint == 1, roof_shadow, ground_shadow)
-等价于截图中 1=sunlit,0=shadow 的逻辑：建筑物外部以 py_ground 为准，建筑物内部默认无阴影，再用 py_roof 覆盖为阴影。roof shadow 和 raw all shadow 仍保留为中间诊断结果。
+Equivalently for 1 = sunlit, 0 = shadow: py_ground outside buildings; inside buildings no shadow except py_roof. Roof shadow and raw all shadow are kept as diagnostics.
 
-依赖建议：
+Dependencies:
     conda install -c conda-forge geopandas rasterio shapely pyproj pandas numpy tqdm openpyxl -y
     pip install pybdshadow torch
 
-Linux 示例：
+Linux example:
     python national_62city_center10km_pybdshadow_ours_eval_v12_shp_outputs.py \
-      --input-root /www/lsq/Validation/Shps \
-      --out-root /www/lsq/Validation/Pybdshadow_Ours_62city_center10km \
+      --input-root Validation/Shps \
+      --out-root Validation/Pybdshadow_Ours_62city_center10km \
       --floor-field Floor \
       --floor-height-m 3 \
       --year 2022 \
@@ -55,10 +53,10 @@ Linux 示例：
       --device cuda \
       --skip-existing
 
-先测试一个城市：
+Single-city test:
     python national_62city_center10km_pybdshadow_ours_eval_v12_shp_outputs.py \
-      --input-root /www/lsq/Validation/Shps \
-      --out-root /www/lsq/Validation/Pybdshadow_Ours_test \
+      --input-root Validation/Shps \
+      --out-root Validation/Pybdshadow_Ours_test \
       --test-one \
       --test-month 3 \
       --test-hour 9 \
@@ -88,9 +86,9 @@ from shapely.geometry import box, Polygon, MultiPolygon, GeometryCollection
 from shapely.affinity import translate as shapely_translate
 from shapely.ops import unary_union
 
-# Shapely 版本兼容：
-# - Shapely >= 1.8/2.0 通常有 shapely.validation.make_valid
-# - 更旧版本没有 make_valid，这时用 buffer(0) 做几何修复兜底
+# Shapely version compatibility:
+# - Shapely >= 1.8/2.0 usually provides shapely.validation.make_valid
+# - older versions lack make_valid; buffer(0) is used as a geometry-repair fallback
 try:
     from shapely.validation import make_valid as _shapely_make_valid
 except Exception:  # older shapely fallback
@@ -345,7 +343,7 @@ def parse_int_list(text: str, lo: int, hi: int, name: str) -> List[int]:
 def infer_city_name(path: Path, input_root: Path) -> str:
     """Infer a stable city name from irregular nested paths.
 
-    优先使用文件名；若文件名是拼音/英文短名且上级目录是中文，则组合保留，避免 aomen/澳门 这类混淆。
+    The file name is preferred; if it is a short pinyin/English name and the parent directory name is Chinese, both are combined to avoid ambiguity.
     """
     stem = path.stem
     try:
@@ -354,7 +352,7 @@ def infer_city_name(path: Path, input_root: Path) -> str:
     except Exception:
         parents = list(path.parts[:-1])
 
-    # 过滤明显不是城市名的目录关键词。
+    # filter directory keywords that are not city names
     generic_tokens = ["建筑", "轮廓", "数据", "模型", "shp", "shps", "vector", "vectors", "building"]
     parent_candidates = []
     for p in parents[::-1]:
@@ -366,7 +364,7 @@ def infer_city_name(path: Path, input_root: Path) -> str:
         parent_candidates.append(pp)
 
     parent = parent_candidates[0] if parent_candidates else ""
-    # 若 stem 主要是 ASCII，而 parent 是中文，使用 parent_stem，便于澳门/aomen这种文件仍可辨认。
+    # if stem is mainly ASCII and parent is Chinese, use parent_stem so that such files remain identifiable
     stem_ascii = all(ord(ch) < 128 for ch in stem)
     parent_has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in parent)
     if stem_ascii and parent_has_cjk:
@@ -520,7 +518,7 @@ def read_full_city_buildings(
     if "building_id" not in gdf.columns:
         gdf["building_id"] = np.arange(1, len(gdf) + 1, dtype=np.int64)
 
-    # 统一到 WGS84 作为 pybdshadow 输入和 UTM 估计基础。
+    # convert to WGS84 as pybdshadow input and basis for UTM estimation
     if str(gdf.crs).upper() not in ["EPSG:4326", "WGS84"]:
         gdf = gdf.to_crs("EPSG:4326")
     else:
@@ -585,7 +583,7 @@ def make_center_crop_and_grid(
 
     width = int(round(float(crop_size_m) / float(resolution)))
     height = int(round(float(crop_size_m) / float(resolution)))
-    # 保持严格 crop_size_m × crop_size_m；像元数随 resolution 自动变化。
+    # keep a strict crop_size_m × crop_size_m crop; pixel counts follow resolution
     transform = from_origin(left, top, float(resolution), float(resolution))
     grid = GridSpec(
         crs=target_crs,
@@ -753,14 +751,14 @@ def sanitize_buildings_for_pybdshadow(buildings_wgs84: gpd.GeoDataFrame) -> gpd.
 
     h = pd.to_numeric(_first_series_by_name(bds, "height"), errors="coerce").astype(float)
 
-    # 关键修复：不要沿用原始 building_id。
-    # pybdshadow 内部执行：
+    # original building_id values are not reused
+    # pybdshadow internally runs:
     #   buildingshadow = buildingshadow.set_index(["building_id"])
     #   buildingshadow.apply(...).unstack()
-    # 在 pandas 2.2.x 中，如果 building_id 重复，unstack/stack 会报：
+    # in pandas 2.2.x, duplicated building_id values make unstack/stack fail:
     #   ValueError: Columns with duplicate values are not supported in stack
-    # 裁剪、explode、buffer(0) 都可能使原始 building_id 不再唯一，因此这里先只保留 height+geometry，
-    # 清理完几何后再重建 1..N 的唯一 building_id。
+    # clipping, explode and buffer(0) can make building_id non-unique, so only height+geometry are kept first,
+    # and unique building_id values 1..N are rebuilt after geometry cleaning.
     out = gpd.GeoDataFrame(
         {"height": h.values},
         geometry=bds.geometry.values,
@@ -885,7 +883,7 @@ def polygon_sweep_shadow_projected(poly: Polygon, dx: float, dy: float):
                 pieces.append(quad)
 
     add_ring_sweeps(poly.exterior.coords)
-    # 内洞一般不是建筑物足迹数据的重点；这里也扫一下，避免带洞 polygon 产生断裂。
+    # interior rings are scanned as well to avoid broken polygons with holes
     for interior in poly.interiors:
         add_ring_sweeps(interior.coords)
 
@@ -1105,7 +1103,7 @@ def run_pybdshadow(
     if not shadows.empty:
         write_shapefile(out_vector, shadows)
     else:
-        # 生成空标记，避免空 Shapefile 写入失败。
+        # write an empty marker to avoid failures when writing empty Shapefiles
         out_vector.with_suffix(".empty.json").write_text(
             json.dumps({"empty": True, "utc_time": str(utc_ts), "elapsed_seconds": elapsed}, ensure_ascii=False, indent=2),
             encoding="utf-8",
@@ -1305,7 +1303,7 @@ def rasterize_height(buildings_proj: gpd.GeoDataFrame, grid: GridSpec, all_touch
     bproj = buildings_proj.copy()
     bproj["height"] = pd.to_numeric(bproj["height"], errors="coerce")
     bproj = bproj[np.isfinite(bproj["height"].values) & (bproj["height"].values > 0)].copy()
-    # 低楼先写，高楼后写；重叠处保留最大高度。
+    # low buildings are written first and tall buildings last; overlaps keep the maximum height
     bproj = bproj.sort_values("height", ascending=True)
     shapes = ((geom, float(h)) for geom, h in zip(bproj.geometry, bproj["height"]) if geom is not None and not geom.is_empty)
     arr = rasterize(
@@ -1325,13 +1323,13 @@ def rasterize_shadow(shadows_wgs84: gpd.GeoDataFrame, grid: GridSpec, all_touche
     if shadows_wgs84 is None or shadows_wgs84.empty:
         return np.zeros((grid.height, grid.width), dtype=np.uint8), time.perf_counter() - t0
     sproj = shadows_wgs84.to_crs(grid.crs)
-    # 只保留与 10km 网格有交集的阴影。
+    # keep only shadows intersecting the 10 km grid
     grid_poly = box(*grid.bounds)
     sproj = sproj[valid_geom_mask(sproj)].copy()
     sproj = sproj[sproj.intersects(grid_poly)].copy()
     if sproj.empty:
         return np.zeros((grid.height, grid.width), dtype=np.uint8), time.perf_counter() - t0
-    # 裁剪到网格范围，避免超大阴影几何造成 rasterize 变慢。
+    # clip to the grid extent to avoid slow rasterization of very large shadow geometries
     try:
         crop_gdf = gpd.GeoDataFrame({"geometry": [grid_poly]}, crs=grid.crs)
         sproj = gpd.clip(sproj, crop_gdf)
@@ -1371,8 +1369,8 @@ def project_shadows_graphical_torch(
 ) -> np.ndarray:
     """Return shadow binary: 1=shadow, 0=sunlit/non-shadow.
 
-    与 ShadowCoverProducter_forbuildings_single.py 的 graphical slicing 逻辑保持一致，
-    但增加了 vx/vy 接近 0 时的保护以及 CPU fallback。
+    Follows the graphical slicing logic of ShadowCoverProducter_forbuildings_single.py,
+    with protection for vx/vy close to 0 and a CPU fallback.
     """
     if dy is None:
         dy = dx
@@ -1401,7 +1399,7 @@ def project_shadows_graphical_torch(
     if not height_bins:
         return np.zeros(arr.shape, dtype=np.uint8)
 
-    # 原脚本中相当于先按 0.01m 精度转整型后再取 min/20；这里保持近似离散步长，同时更稳健。
+    # the original converts to integers at 0.01 m precision and takes min/20; an approximately equal discrete step is kept here
     height_bin = float(min(height_bins)) / 2.0
     if not np.isfinite(height_bin) or height_bin < min_height_bin:
         height_bin = min_height_bin
@@ -1660,11 +1658,11 @@ def process_city(city_vec: CityVector, args, months: List[int], hours: List[int]
         t0 = time.perf_counter()
         height_arr = rasterize_height(clipped_proj, grid, all_touched=args.all_touched)
         height_rasterize_seconds = time.perf_counter() - t0
-        # 高度栅格中 0 表示非建筑/地面，是有效值；不要把 0 设为 NoData。
-        # 否则 GIS 中会看起来大面积 NoData，并可能误导后续检查。
+        # 0 in the height raster denotes non-building/ground and is valid; 0 is not set as NoData,
+        # otherwise large areas would appear as NoData in GIS.
         write_raster(height_tif, height_arr, grid, dtype="float32", nodata=-9999.0)
         fp = (height_arr > 0).astype(np.uint8)
-        # footprint 的 0/1 都是有效分类值，不设置 NoData。
+        # footprint values 0/1 are both valid classes; no NoData is set.
         write_raster(footprint_tif, fp, grid, dtype="uint8", nodata=None)
     if args.skip_existing and footprint_tif.exists() and footprint_tif.stat().st_size > 0:
         pass
@@ -1748,7 +1746,7 @@ def process_city(city_vec: CityVector, args, months: List[int], hours: List[int]
                 sec = float("nan")
             else:
                 arr, sec = rasterize_shadow(split[key], grid, all_touched=args.all_touched)
-                # 阴影栅格的 0/1 都是有效分类值，不设置 NoData。
+                # shadow values 0/1 are both valid classes; no NoData is set.
                 write_raster(tif_path, arr, grid, dtype="uint8", nodata=None)
             py_shadow_rasters[key] = arr
             if np.isfinite(sec):
@@ -1787,7 +1785,7 @@ def process_city(city_vec: CityVector, args, months: List[int], hours: List[int]
                 min_sun_z=float(args.min_sun_z),
             )
             ours_reused = False
-            # ours 输出同样是完整 10 km 网格上的 0/1 分类值，不设置 NoData。
+            # SHADE outputs are complete 0/1 classes over the 10 km grid; no NoData is set.
             write_raster(ours_sunlit_tif, ours_sunlit, grid, dtype="uint8", nodata=None)
             write_raster(ours_shadow_tif, ours_shadow, grid, dtype="uint8", nodata=None)
 
@@ -1905,7 +1903,7 @@ def process_city(city_vec: CityVector, args, months: List[int], hours: List[int]
 # =============================================================================
 def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="62-city center-10km pybdshadow vs ours multi-resolution shadow validation")
-    p.add_argument("--input-root", type=str, default="/www/lsq/Validation/Shps", help="Root folder containing irregular nested city vector files.")
+    p.add_argument("--input-root", type=str, default=os.path.join(os.environ.get('SHADE_SERVER_ROOT', os.environ.get('SHADE_DATA_ROOT', '.')), 'Validation/Shps'), help="Root folder containing irregular nested city vector files.")
     p.add_argument("--out-root", type=str, required=True, help="Output root folder.")
     p.add_argument("--vector-list-csv", type=str, default=None, help="Optional CSV with columns city,file[,layer].")
     p.add_argument("--layer", type=str, default=None, help="Optional layer name for GPKG input files if needed. Generated outputs are Shapefiles.")

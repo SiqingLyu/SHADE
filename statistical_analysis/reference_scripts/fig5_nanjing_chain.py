@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 r"""
-Nanjing Ours-vs-Static comparison by functional type for
+Nanjing dynamic-versus-static comparison by functional type for
 physical / technical / deployable potential.
 
 This script is adapted from the revenue comparison script, but the analysis
@@ -26,33 +26,33 @@ The tables are saved in:
   OUT_DIR/tables/deployable/
   OUT_DIR/tables/all_potential_stage_summary.csv
 
-Denominator口径
----------------
-本脚本保留 dual-denom 思路，但 physical 阶段单独使用你指定的屋顶面积文件：
-  - physical/Ours:  K:\2.Statistic\Shadows_fixed\...\2018_roof_area_total.tif
-  - physical/Static: N:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults\roof_area_1km_from_cbra.tif
+Denominators
+------------
+The dual-denominator approach is retained; the physical stage uses dedicated rooftop-area files:
+  - physical/Ours:  2.Statistic\Shadows_fixed\...\2018_roof_area_total.tif
+  - physical/Static: 3.Analysis\Comparison\Shi et.al.,2025\RebuildResults\roof_area_1km_from_cbra.tif
 
-physical 阶段的分功能区面积由“对应方法的总屋顶面积 × FR_type”得到；
-technical / deployable 阶段仍沿用原脚本的分母口径。
+Functional-type areas at the physical stage are the total rooftop area of each method × FR_type;
+the technical / deployable stages use the denominators of the original script.
 
-Numerator口径
--------------
+Numerators
+----------
   - physical:
-      Ours 直接读取 N:\3.Analysis\PV_Potential\Physical\Ours.tif；
-      Static 直接读取 N:\3.Analysis\PV_Potential\Physical\Shi.tif。
-      由于这两个输入是总物理潜力栅格，分功能区物理潜力按同一像元内
-      type_area / total_area 的比例分配。
+      Ours reads 3.Analysis\PV_Potential\Physical\Ours.tif;
+      Static reads 3.Analysis\PV_Potential\Physical\Shi.tif.
+      These are total physical-potential rasters; functional-type physical potential is
+      allocated by type_area / total_area within each pixel.
   - technical:
-      使用已有南京 1 km 分功能区 technical rasters。
+      existing Nanjing 1 km technical rasters by functional type.
   - deployable:
-      使用已有南京 1 km 分功能区 deployable rasters。
+      existing Nanjing 1 km deployable rasters by functional type.
 
-注意
-----
-1. potential raster 默认被视为“像元总量”，所以对齐时尽量采用面积重叠守恒分配。
-2. 如果你的 physical raster 与 master grid CRS 不一致，建议先自行重投影到同一 CRS；
-   本脚本默认处理同 CRS、north-up 栅格的稳健重叠对齐。
-3. boxplot 默认只统计 per-area > 0 的像元，避免大量 0 背景像元压扁分布。
+Notes
+-----
+1. Potential rasters are treated as pixel totals, so alignment uses area-overlap-conserving allocation.
+2. Physical rasters on a CRS different from the master grid should be reprojected to the same CRS first;
+   the script handles same-CRS, north-up rasters with robust overlap alignment.
+3. Box plots include only pixels with per-area > 0, so that zero-background pixels do not compress the distributions.
 """
 
 from __future__ import annotations
@@ -77,41 +77,38 @@ except Exception:
 # CONFIG
 # =============================================================================
 
-BASE_DIR = r"N:\3.Analysis\Comparison\Shi et.al.,2025\Nanjing_shi_vs_ours_mastergrid_v2"
+BASE_DIR = os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/Nanjing_shi_vs_ours_mastergrid_v2')
 
-# 分子潜力文件：使用正式 ours dynamic 目录。
-# 如果你仍想复现 oldone 版本，只需要把这里改回 01_ours_dynamic_areafixed_oldone。
+# numerator potential files: dynamic output directory
+# the oldone version is reproduced by setting this back to 01_ours_dynamic_areafixed_oldone.
 OURS_POTENTIAL_DIR = os.path.join(BASE_DIR, "01_ours_dynamic")
 SHI_DIR = os.path.join(BASE_DIR, "02_shi_static")
 
-# 分母面积文件：保持你原来的 area-fixed 口径。
+# denominator area files: area-fixed definition
 OURS_AREA_DIR = os.path.join(BASE_DIR, "01_ours_dynamic_areafixed_oldone")
 
 OUT_DIR = os.path.join(BASE_DIR, "05_potential_compare_by_type_dual_denom_use_total_physical_inputs")
 
 # ----------------------------- physical inputs --------------------------------
-# physical 阶段改为直接读取你指定的“总物理潜力”栅格。
-# 分功能区 physical potential 将在本脚本内按 type_area / total_area 分配。
-PHYSICAL_OURS_TOTAL_TIF = r"N:\3.Analysis\PV_Potential\Physical\Ours.tif"
-PHYSICAL_SHI_TOTAL_TIF = r"N:\3.Analysis\PV_Potential\Physical\Shi.tif"
+# the physical stage reads the specified total physical-potential rasters directly.
+# functional-type physical potential is allocated within this script by type_area / total_area.
+PHYSICAL_OURS_TOTAL_TIF = os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/Ours.tif')
+PHYSICAL_SHI_TOTAL_TIF = os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/Shi.tif')
 
 PHYSICAL_TOTAL_FILES = {
     "ours": PHYSICAL_OURS_TOTAL_TIF,
     "shi": PHYSICAL_SHI_TOTAL_TIF,
 }
 
-# physical 阶段对应的总屋顶面积文件。
-# 注意：这两个文件只用于 physical 阶段的分母和分功能区分配；
-# technical/deployable 阶段默认仍沿用原脚本的分母口径。
+# total rooftop area files for the physical stage.
+# these two files are used only for physical-stage denominators and functional-type allocation;
+# the technical/deployable stages use the denominators of the original script.
 PHYSICAL_OURS_ROOF_TOTAL_TIF_1KM = (
-    r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea"
-    r"\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea\Annual"
-    r"\2018_roof_area_total.tif"
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif')
 )
 
 PHYSICAL_SHI_ROOF_TOTAL_TIF_1KM = (
-    r"N:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults"
-    r"\roof_area_1km_from_cbra.tif"
+    os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults/roof_area_1km_from_cbra.tif')
 )
 
 OURS_TECH_DIR = os.path.join(OURS_POTENTIAL_DIR, "technical", "1000m")
@@ -126,19 +123,19 @@ REF_PATH = os.path.join(OURS_TECH_DIR, "tech_ours_dynamic_total_1000m.tif")
 # ----------------------------- denominators ----------------------------------
 OURS_ORIGINAL_AREA_DIR = os.path.join(OURS_AREA_DIR, "original_type_area", "1000m")
 
-# Static/Shi 默认总屋顶面积。这里同步改为你指定的 static 屋顶面积文件。
+# default total rooftop area for Static/Shi, set to the specified static rooftop-area file.
 SHI_ROOF_TOTAL_TIF_1KM = PHYSICAL_SHI_ROOF_TOTAL_TIF_1KM
 
 REBUILD_DIR_CANDIDATES = [
-    r"N:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults_v2",
-    r"N:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults",
+    os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults_v2'),
+    os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults'),
 ]
 
 # ----------------------------- optional city mask -----------------------------
-# 对 physical 全国 raster 建议打开；对 technical/deployable 如果本身已经是南京裁剪结果，
-# 打开或关闭一般影响不大。若行政区字段不同，修改 CITY_NAME_FIELD。
+# recommended for national physical rasters; for technical/deployable rasters already clipped to Nanjing,
+# the setting has little effect. CITY_NAME_FIELD is changed if the administrative field differs.
 USE_CITY_MASK = True
-CITY_SHP = r"N:\1.SourceData\ShpRoIs\ChinaAdminDivisonSHP-master\3. City\city.shp"
+CITY_SHP = os.path.join(os.environ.get('SHADE_DRIVE_N', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/ShpRoIs/ChinaAdminDivisonSHP-master/3. City/city.shp')
 CITY_NAME_FIELD = "ct_name"
 CITY_NAME_KEYWORDS = ["南京", "南京市", "Nanjing"]
 APPLY_CITY_MASK_TO_ALL_STAGES = True

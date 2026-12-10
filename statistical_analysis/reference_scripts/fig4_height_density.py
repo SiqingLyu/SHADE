@@ -9,7 +9,7 @@ INPUTS
 - ACTUAL_TIF: 1-band raster (annual actual PV generation after shadow, 1 km)
 - HEIGHT_INTENSITY_TIF: multi-band raster; we ONLY use:
     Band 1 = mean building height (height intensity)
-  (Band 2 variance is ignored per your request)
+  (Band 2 variance is not used)
 
 OUTPUTS
 - OUT_DIR/
@@ -39,11 +39,11 @@ from shapely.geometry import box
 # ----------------------------
 CITYNAME = "country"
 
-THEORY_TIF = r"K:\2.Statistic\Capacity\PV_from_CF_1km_50deployable\annual\pv_gen_theory_2018_x_PF_1km_fixstrip.tif"
-ACTUAL_TIF = r"K:\2.Statistic\Capacity\PV_from_CF_1km_50deployable\annual\pv_gen_actual_2018_x_PF_1km_fixstrip.tif"
-HEIGHT_INTENSITY_TIF = r"K:\3.Analysis\HeightIntensity\HeightMean_VarPos_1km.tif"  # Band 1 used
+THEORY_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_from_CF_1km_50deployable/annual/pv_gen_theory_2018_x_PF_1km_fixstrip.tif')
+ACTUAL_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_from_CF_1km_50deployable/annual/pv_gen_actual_2018_x_PF_1km_fixstrip.tif')
+HEIGHT_INTENSITY_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/HeightIntensity/HeightMean_VarPos_1km.tif')  # Band 1 used
 
-OUT_DIR = fr"K:\3.Analysis\out_loss_height_corr\{CITYNAME}"
+OUT_DIR = fr"3.Analysis\out_loss_height_corr\{CITYNAME}"
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # Put figures in a dedicated subfolder
@@ -53,8 +53,8 @@ os.makedirs(FIG_DIR, exist_ok=True)
 os.makedirs(CSV_DIR, exist_ok=True)
 
 # AOI: choose ONE of the following:
-# - 全国市级行政区 shp；通过 CITYNAME + ct_name 字段筛选目标城市（若 CITYNAME="country" 则不筛选）
-AOI_VECTOR = r"K:\\1.SourceData\\ShpRoIs\\ChinaAdminDivisonSHP-master\\3. City\\city.shp"  # leave "" to disable
+# - national prefecture-level shapefile; target cities are selected by CITYNAME and the ct_name field (no selection when CITYNAME="country")
+AOI_VECTOR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '/1.SourceData//ShpRoIs//ChinaAdminDivisonSHP-master//3. City//city.shp')  # leave "" to disable
 AOI_CITY_FIELD = "ct_name"
 AOI_BBOX_WGS84 = None  # (minlon, minlat, maxlon, maxlat) in EPSG:4326, e.g. (109.7, 21.2, 110.7, 21.4)
 
@@ -63,7 +63,7 @@ RESAMPLING_THEORY = Resampling.bilinear
 RESAMPLING_ACTUAL = Resampling.bilinear
 
 # Height intensity is a continuous variable; since it is the TEMPLATE, we read directly.
-# If you ever change TEMPLATE, consider bilinear for mean height.
+# Bilinear resampling is appropriate for mean height if TEMPLATE changes.
 RESAMPLING_HEIGHT = Resampling.nearest
 
 # Loss post-process
@@ -275,7 +275,7 @@ def _try_import_seaborn():
 
 def _set_nature_style():
     """
-    Style tuned for paper figures. (You can adjust font family if needed.)
+    Style tuned for paper figures.
     """
     seaborn_ok = _try_import_seaborn()
     if seaborn_ok:

@@ -2,12 +2,12 @@
 """
 national_static_physical_from_radiation_rooftotal_fr_bf.py
 
-用途
-----
-按照静态方法公式，基于与动态物理潜力同源的逐小时 Radiation 数据，
-统计全国 1 km 分功能区和总体的静态物理潜力。
+Purpose
+-------
+National 1 km static physical potential, total and by functional type, following the static formulas
+and using the same hourly radiation as the dynamic physical potential.
 
-核心公式
+Formulas
 --------
 Static total:
     Physical_static,total = Σ_h [ Radiation_h(kWh/m²) × RoofTotal(m²) × BF ]
@@ -15,16 +15,16 @@ Static total:
 Static type:
     Physical_static,type  = Σ_h [ Radiation_h(kWh/m²) × RoofTotal(m²) × FR_type × BF ]
 
-由于 RoofTotal、FR_type、BF 都是不随小时变化的空间因子，因此脚本先累计：
+RoofTotal, FR_type and BF do not vary by hour, so annual radiation is accumulated first:
     AnnualRadiation = Σ_h Radiation_h(kWh/m²)
-然后计算：
+and then:
     Physical_static,total = AnnualRadiation × RoofTotal × BF
     Physical_static,type  = AnnualRadiation × RoofTotal × FR_type × BF
 
-这与逐小时相乘后累加在数学上等价，且速度更快。
+This is mathematically equivalent to hourly multiplication and accumulation, and faster.
 
-输出
-----
+Outputs
+-------
 OUT_DIR/
   physical/1000m/
     physical_shi_static_rural_1000m.tif
@@ -33,7 +33,7 @@ OUT_DIR/
     physical_shi_static_public_1000m.tif
     physical_shi_static_total_1000m.tif
 
-    # 可选检查项
+    # optional checks
     physical_shi_static_sum_of_types_1000m.tif
     physical_theory_rooftotal_1000m.tif
 
@@ -45,13 +45,13 @@ OUT_DIR/
   annual_static_physical_summary_2018.csv
   run_config_static_physical.json
 
-单位
-----
-若 RAD_TO_KWH_M2_SCALE 设置正确，输出 raster 单位为 kWh/pixel，
-summary 中同时输出 kWh、GWh、TWh。
+Units
+-----
+With a correct RAD_TO_KWH_M2_SCALE, rasters are in kWh/pixel;
+the summary reports kWh, GWh and TWh.
 
-依赖
-----
+Dependencies
+------------
 pip install numpy rasterio tqdm
 """
 
@@ -82,7 +82,7 @@ YEAR_LOCAL = 2018
 UTC_OFFSET_HOURS = 8
 
 # -------------------- Radiation input: filename must contain UTC YYYYMMDDHH ----
-RAD_DIR = r"K:\1.SourceData\SunRadiaton\stage2_results_CBRAROI"
+RAD_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/SunRadiaton/stage2_results_CBRAROI')
 RAD_GLOB = r"**\*.tif"
 
 # Radiation unit conversion to kWh/m² per hour.
@@ -102,16 +102,14 @@ TIME_WEIGHT_MODE = "auto"
 
 # -------------------- Static factors ------------------------------------------
 ROOF_TOTAL_TIF = (
-    r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea"
-    r"\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea"
-    r"\Annual\2018_roof_area_total.tif"
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif')
 )
 
-BF_TIF = r"K:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults_v2\BF_blockscale_1km.tif"
+BF_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults_v2/BF_blockscale_1km.tif')
 
 REBUILD_DIR_CANDIDATES = [
-    r"K:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults_v2",
-    r"K:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults",
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults_v2'),
+    os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults'),
 ]
 
 FR_FILES = {
@@ -137,9 +135,9 @@ REF_TIF = ROOF_TOTAL_TIF
 BBOX_PAD_PIXELS = 5
 
 # Output path.
-# Default is the same root as your dynamic type-area physical product, but only
+# Default is the same root as the dynamic type-area physical product, but only
 # new static files are written, so dynamic outputs will not be overwritten.
-OUT_DIR = r"K:\2.Statistic\Capacity\PV_PHYSICAL_National_from_Radiation_TypeArea"
+OUT_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/PV_PHYSICAL_National_from_Radiation_TypeArea')
 
 # Output switches
 SAVE_ANNUAL_RADIATION_SUM = True

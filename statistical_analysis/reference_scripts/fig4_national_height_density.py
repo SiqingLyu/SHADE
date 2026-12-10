@@ -2,29 +2,27 @@
 """
 HeightIntensity_Variance_1km_fast.py
 
-全国生成 1km 两波段：
-  Band1: mean_height_all (m)   —— 每个 1km 像元内“面积加权平均高度”（非建筑按0计入平均；无效像元不参与平均）
-  Band2: var_height_pos (m^2)  —— 每个 1km 像元内“高度>0 的像元”的方差（只对 height>0 的像元计算；无效/非建筑不参与）
+Generates two national 1 km bands:
+  Band1: mean_height_all (m)   — area-weighted mean height within each 1 km pixel (non-building counted as 0; invalid pixels excluded)
+  Band2: var_height_pos (m^2)  — variance of pixels with height > 0 within each 1 km pixel (non-building and invalid excluded)
 
-核心提速思路（比逐窗口 reproject + sum 累加快很多）：
-- 对每个源 patch（通常是0.5° tile）只做一次“派生栅格构建”（3-band 临时文件：height, height^2, mask_pos）
-- 然后只对该 patch 覆盖范围（在 1km 网格上仅几十×几十像元）做 3 次 average resample（或等价 1 次 multi-band reproject；此处用3次band warp更稳）
-- 直接写入最终 1km 输出（假设 tiles 无重叠；若重叠，本脚本默认“已有值不覆盖”，可按需改）
+Speed-up (compared with per-window reproject + sum accumulation):
+- each source patch (usually a 0.5° tile) is converted once into a derived 3-band temporary raster (height, height^2, mask_pos)
+- only the area covered by the patch on the 1 km grid (tens × tens of pixels) is average-resampled three times (one band warp per band)
+- results are written directly to the final 1 km output (tiles assumed non-overlapping; existing values are not overwritten by default)
 
-这样避免了“每个 patch 内部再切很多window反复warp”的巨大开销。
+This avoids repeated warps over many windows within each patch.
 
-依赖：
+Dependencies:
     pip install rasterio numpy pyproj tqdm
 
-重要口径说明：
-- 输入为楼层/高度栅格：value>0 代表建筑（楼层数或高度），value==0 非建筑
-- 高度统一换算为米：height_m = value * FLOOR_HEIGHT_M
-  如果你的输入本身已经是“米”，请把 FLOOR_HEIGHT_M=1.0
+Definitions:
+- input is a floor/height raster: value > 0 is a building (floors or height), value == 0 is non-building
+- heights are converted to metres: height_m = value * FLOOR_HEIGHT_M
+  (FLOOR_HEIGHT_M = 1.0 if the input is already in metres)
 
-输出：
-- 与 REF_TIF 网格完全一致的 2-band GeoTIFF
-
-作者：为全国跑优化版
+Output:
+- a 2-band GeoTIFF on exactly the REF_TIF grid
 """
 
 from __future__ import annotations
@@ -45,37 +43,37 @@ from tqdm import tqdm
 
 
 # ==========================
-# 配置（只改这里）
+# configuration
 # ==========================
-PATCH_DIR = r"H:\BACKUP\CBRA\masked_2018\2018"
-PATCH_GLOB = "CBRA_NoS_*.tif"          # 支持子目录 rglob
+PATCH_DIR = os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), 'BACKUP/CBRA/masked_2018/2018')
+PATCH_GLOB = "CBRA_NoS_*.tif"          # subdirectories are searched with rglob
 
-REF_TIF = r"K:\2.Statistic\Consume\1kmProduct_Yanetal\China_1km_Ele_201204_201912_WGS84_cache\China_1km_Ele_2018_annual_total_kWh.tif"
-OUT_TIF = r"K:\3.Analysis\HeightIntensity\HeightMean_VarPos_1km.tif"
+REF_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Consume/1kmProduct_Yanetal/China_1km_Ele_201204_201912_WGS84_cache/China_1km_Ele_2018_annual_total_kWh.tif')
+OUT_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/HeightIntensity/HeightMean_VarPos_1km.tif')
 
-# 输入值阈值：>0 才算“高度>0”
+# input threshold: values > 0 count as height > 0
 POS_THRESHOLD = 0
 
-# 如果输入是“楼层数”，每层高度（m）
+# floor height (m) when the input is the number of floors
 FLOOR_HEIGHT_M = 3.0
 
-# 源 nodata 处理
-SRC_NODATA_OVERRIDE = None   # 若你知道源真实nodata(如255/-9999)，写这里；否则None用文件自带
-USE_MASK_BAND_IF_NO_NODATA = True  # src.nodata=None 时才读 read_masks(1) 作为有效区
-ZERO_IS_NODATA = False       # 若源nodata=0且0表示无效（而非非建筑），设True；一般False
+# source nodata handling
+SRC_NODATA_OVERRIDE = None   # true source nodata (e.g. 255/-9999) if known; None uses the value stored in the file
+USE_MASK_BAND_IF_NO_NODATA = True  # read_masks(1) defines the valid area only when src.nodata=None
+ZERO_IS_NODATA = False       # True if source nodata=0 denotes invalid (not non-building); usually False
 
-# 临时文件（强烈建议指向SSD以提速）
-TEMP_DIR = r"K:\3.Analysis\HeightIntensity\Temps"   # None=系统临时目录；建议用SSD路径
+# temporary files (an SSD path is faster)
+TEMP_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/HeightIntensity/Temps')   # None = system temporary directory
 KEEP_TEMP = False
 
-# 源派生临时栅格写入块（越大写得越快但占用缓存更高）
+# write block size of derived temporary rasters (larger is faster but uses more cache)
 DERIVE_BLOCK = 2048
 
-# Warp 线程
+# warp threads
 GDAL_NUM_THREADS = "ALL_CPUS"
 WARP_THREADS = 8
 
-# 输出 nodata
+# output nodata
 OUT_NODATA = -9999.0
 # ==========================
 
@@ -165,12 +163,12 @@ def iter_windows(width: int, height: int, tile: int):
 
 def build_derived_tmp(src: rasterio.DatasetReader, tmp_path: str) -> str:
     """
-    从源 floors/height 栅格构建一个 3-band 临时栅格（与源同网格）：
-      band1: height_m (非建筑=0；无效=nodata)
-      band2: height_m^2 (非建筑=0；无效=nodata)
-      band3: mask_pos (height>0 ->1；非建筑=0；无效=nodata)
+    Build a 3-band temporary raster on the source grid from a floors/height raster:
+      band1: height_m (non-building = 0; invalid = nodata)
+      band2: height_m^2 (non-building = 0; invalid = nodata)
+      band3: mask_pos (height > 0 -> 1; non-building = 0; invalid = nodata)
     """
-    # 输出 profile（不继承 blockx/blocky）
+    # output profile (blockx/blocky not inherited)
     H, W = src.height, src.width
     bx = _tile_size(W, 256)
     by = _tile_size(H, 256)
@@ -199,7 +197,7 @@ def build_derived_tmp(src: rasterio.DatasetReader, tmp_path: str) -> str:
         for w in iter_windows(W, H, DERIVE_BLOCK):
             arr = src.read(1, window=w)
 
-            # valid 判定：优先 nodata；若 nodata 不存在且允许，用mask band
+            # validity: nodata first; otherwise the mask band when allowed
             if src_nodata is not None:
                 if (src_nodata == 0) and (not ZERO_IS_NODATA):
                     valid = np.ones(arr.shape, dtype=bool)
@@ -212,23 +210,23 @@ def build_derived_tmp(src: rasterio.DatasetReader, tmp_path: str) -> str:
                 else:
                     valid = np.ones(arr.shape, dtype=bool)
 
-            # 计算高度（米）
-            # 非建筑：0；无效：nodata
+            # height in metres
+            # non-building: 0; invalid: nodata
             height = np.zeros(arr.shape, dtype=np.float32)
             pos = valid & (arr > POS_THRESHOLD)
             if pos.any():
                 height[pos] = (arr[pos].astype(np.float32) * np.float32(FLOOR_HEIGHT_M))
 
-            # invalid 置 nodata
+            # set invalid to nodata
             height[~valid] = np.float32(OUT_NODATA)
 
-            # height^2（invalid=nodata）
+            # height^2 (invalid = nodata)
             height2 = np.zeros(arr.shape, dtype=np.float32)
             if pos.any():
                 height2[pos] = height[pos] * height[pos]
             height2[~valid] = np.float32(OUT_NODATA)
 
-            # mask_pos（invalid=nodata；pos=1；非建筑=0）
+            # mask_pos (invalid = nodata; positive = 1; non-building = 0)
             mpos = np.zeros(arr.shape, dtype=np.float32)
             if pos.any():
                 mpos[pos] = 1.0
@@ -260,14 +258,14 @@ def main():
             out_tmp = OUT_TIF + ".tmp"
             ensure_dir(str(Path(OUT_TIF).parent))
 
-            # 创建输出并填 nodata
+            # create output filled with nodata
             if os.path.exists(out_tmp):
                 os.remove(out_tmp)
             if os.path.exists(OUT_TIF):
                 os.remove(OUT_TIF)
 
             with rasterio.open(out_tmp, "w", **out_profile) as out_ds:
-                # 初始化为 nodata
+                # initialize to nodata
                 nod = np.float32(OUT_NODATA)
                 for _, w in out_ds.block_windows(1):
                     z = np.full((w.height, w.width), nod, dtype=np.float32)
@@ -298,11 +296,11 @@ def main():
                             if clip_win is None:
                                 continue
 
-                            # 如果输出已有值（非nodata）并且你不想覆盖，可以跳过覆盖区域
-                            # 这里按“tile不重叠”假设，直接处理；若重叠，你可改成“只覆盖nodata像元”
+                            # overlapping regions with existing (non-nodata) output values can be skipped
+                            # tiles are assumed non-overlapping and processed directly; for overlapping tiles only nodata pixels would be covered
                             hit += 1
 
-                            # 生成临时派生栅格（3-band）
+                            # derived temporary raster (3 bands)
                             tmp_base = os.path.join(TEMP_DIR or tempfile.gettempdir(), f"derive_{Path(fp).stem}")
                             tmp_path = tmp_base + ".tif"
                             if os.path.exists(tmp_path):
@@ -310,14 +308,14 @@ def main():
 
                             build_derived_tmp(src, tmp_path)
 
-                        # 关闭src后再warp（避免Windows文件句柄限制）
+                        # warp after closing src (Windows file-handle limits)
                         with rasterio.open(tmp_path) as dsrc:
                             ch = int(clip_win.height)
                             cw = int(clip_win.width)
 
                             dst_t = win_transform(clip_win, ref_transform)
 
-                            # 目标缓冲
+                            # target buffer
                             mean_h = np.full((ch, cw), np.float32(OUT_NODATA), dtype=np.float32)
                             mean_h2 = np.full((ch, cw), np.float32(OUT_NODATA), dtype=np.float32)
                             frac_pos = np.full((ch, cw), np.float32(OUT_NODATA), dtype=np.float32)
@@ -356,13 +354,13 @@ def main():
                                 num_threads=int(WARP_THREADS),
                             )
 
-                            # 计算 var over positive heights
+                            # variance over positive heights
                             var_pos = np.full((ch, cw), np.float32(OUT_NODATA), dtype=np.float32)
 
-                            # 有效：mean_h != nodata 且 frac_pos > 0
+                            # valid: mean_h != nodata and frac_pos > 0
                             m_valid = (mean_h != np.float32(OUT_NODATA)) & (frac_pos > 0) & (frac_pos != np.float32(OUT_NODATA))
                             if np.any(m_valid):
-                                # 避免数值问题
+                                # numerical safeguard
                                 fpv = frac_pos[m_valid].astype(np.float32)
                                 mh = mean_h[m_valid].astype(np.float32) / fpv
                                 mh2 = mean_h2[m_valid].astype(np.float32) / fpv
@@ -370,7 +368,7 @@ def main():
                                 v = np.where(v < 0, 0.0, v).astype(np.float32)
                                 var_pos[m_valid] = v
 
-                            # 如果你希望“只覆盖输出中为nodata的像元”，打开下面注释：
+                            # to cover only nodata pixels of the output, enable the lines below:
                             # existing1 = out_ds.read(1, window=clip_win)
                             # existing2 = out_ds.read(2, window=clip_win)
                             # m1 = existing1 == np.float32(OUT_NODATA)
@@ -384,7 +382,7 @@ def main():
                             # else:
                             #     pass
 
-                            # 默认：直接写（tile不重叠最省事）
+                            # default: write directly (non-overlapping tiles)
                             out_ds.write(mean_h.astype(np.float32), 1, window=clip_win)
                             out_ds.write(var_pos.astype(np.float32), 2, window=clip_win)
 
@@ -395,7 +393,7 @@ def main():
                                 pass
 
                     except Exception:
-                        # 全国跑时遇到坏文件/投影异常直接跳过
+                        # corrupt files or projection errors are skipped in national runs
                         continue
 
                 print(f"[INFO] hit patches: {hit} / {len(patches)}")

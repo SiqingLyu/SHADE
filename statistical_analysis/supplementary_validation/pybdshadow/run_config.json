@@ -1,6 +1,6 @@
 {
-  "input_root": "/www/lsq/Validation/Shps",
-  "out_root": "/www/lsq/Validation/Pybdshadow_Ours_62city_center10km_2p5m_v12",
+  "input_root": "Validation/Shps",
+  "out_root": "Validation/Pybdshadow_Ours_62city_center10km_2p5m_v12",
   "vector_list_csv": null,
   "layer": null,
   "floor_field": "Floor",

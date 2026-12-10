@@ -1,3 +1,4 @@
+import os
 import rasterio
 import numpy as np
 
@@ -49,14 +50,14 @@ def diff_data(ours, others, save_file, area_file):
 
 
 if __name__ == '__main__':
-    # main(overall_pv=r"H:\2.Statistic\Capacity\PV_from_CF_1km_100deployable_to_rebuild_shi\annual\pv_gen_theory_2018.tif",
-    #      sf_file=r"H:\3.Analysis\Comparison\Ours\National_1km_SF.tif",
-    #      save_file=r"H:\3.Analysis\PV_Potential\Physical\Ours.tif")
-    # main(overall_pv=r"H:\2.Statistic\Capacity\PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal\annual\physical_rad_theory_2018.tif",
-    #      sf_file=r"H:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults\BF_blockscale_1km.tif",
-    #      save_file=r"H:\3.Analysis\PV_Potential\Physical\Shi.tif")
+    # main(overall_pv=r"2.Statistic\Capacity\PV_from_CF_1km_100deployable_to_rebuild_shi\annual\pv_gen_theory_2018.tif",
+    #      sf_file=r"3.Analysis\Comparison\Ours\National_1km_SF.tif",
+    #      save_file=r"3.Analysis\PV_Potential\Physical\Ours.tif")
+    # main(overall_pv=r"2.Statistic\Capacity\PV_PHYSICAL_from_Radiation_1km_bboxRoofTotal\annual\physical_rad_theory_2018.tif",
+    #      sf_file=r"3.Analysis\Comparison\Shi et.al.,2025\RebuildResults\BF_blockscale_1km.tif",
+    #      save_file=r"3.Analysis\PV_Potential\Physical\Shi.tif")
 
-    diff_data(ours=r"H:\3.Analysis\PV_Potential\Physical\Ours.tif",
-              others=r'H:\3.Analysis\PV_Potential\Physical\Shi.tif',
-              save_file=r'H:\3.Analysis\PV_Potential\Physical\diff.tif',
-              area_file=r"H:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults\roof_area_1km_from_cbra.tif")
+    diff_data(ours=os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/Ours.tif'),
+              others=os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/Shi.tif'),
+              save_file=os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/diff.tif'),
+              area_file=os.path.join(os.environ.get('SHADE_DRIVE_H', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults/roof_area_1km_from_cbra.tif'))

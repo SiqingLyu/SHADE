@@ -2,68 +2,67 @@
 """
 national_ours_dynamic_technical_from_cf_typearea.py
 
-用途
-----
-按照南京脚本的“逐小时动态累计”口径，在全国 1 km 格网上重算 ours 技术潜力：
+Purpose
+-------
+National 1 km dynamic technical potential using hourly dynamic accumulation as in the Nanjing script:
 
     annual_tech(type) = Σ_h [ CF_h × type_area_h(type) × DF(type) × PF × POWER_DENSITY ]
 
-不再使用：
+The approximation
     BF_equiv = physical_actual / physical_theory
-再乘回 pv_theory_cf 的近似路线。
+multiplied by pv_theory_cf is not used.
 
-这样可与南京本地脚本：
+The definition is consistent with the Nanjing script:
     nanjing_ours_dynamic_pipeline_1km_mastergrid_v4_unified_eq255.py
-保持一致口径。
 
 ---------------------------------
-一、输入
+1. Inputs
 ---------------------------------
-1) CF 小时栅格（全国 1 km）
-2) 动态 type_area 小时栅格（全国 1 km）
-   - 支持两种格式：
-     A. 4 波段：rural / urban_residential / industry / public
-     B. 3 波段：urban_residential / industry / public
-        此时 rural = valid_area - (前三者之和)
-3) valid_area 小时栅格（全国 1 km）
-4) PF 栅格（全国 1 km）
-5) FR_* 四类比例栅格（全国 1 km）
-6) Hp_meanheight_1km（全国 1 km）
+1) hourly CF rasters (national, 1 km)
+2) hourly dynamic type_area rasters (national, 1 km)
+   - two formats:
+     A. 4 bands: rural / urban_residential / industry / public
+     B. 3 bands: urban_residential / industry / public
+        with rural = valid_area - (sum of the three)
+3) hourly valid_area rasters (national, 1 km)
+4) PF raster (national, 1 km)
+5) FR_* proportion rasters for the four types (national, 1 km)
+6) Hp_meanheight_1km (national, 1 km)
 
 ---------------------------------
-二、输出
+2. Outputs
 ---------------------------------
-输出到 OUT_DIR：
+Written to OUT_DIR:
 - technical/1000m/tech_ours_dynamic_rural_1000m.tif
 - technical/1000m/tech_ours_dynamic_urban_residential_1000m.tif
 - technical/1000m/tech_ours_dynamic_industry_1000m.tif
 - technical/1000m/tech_ours_dynamic_public_1000m.tif
 - technical/1000m/tech_ours_dynamic_total_1000m.tif
 
-以及中间结果：
+Intermediate results:
 - DF_rural_1km.tif
 - DF_urban_residential_1km.tif
 - DF_industry_1km.tif
 - DF_public_1km.tif
-- DF_weighted_1km.tif（仅供检查）
+- DF_weighted_1km.tif (check only)
 - shared_factor_*.tif
 - annual_cf_sum_1km.tif
 - run_config.json
 
 ---------------------------------
-三、说明
+3. Notes
 ---------------------------------
-1. 这里 DF 仍然完全沿用 Shi 的分类型 DF 规则；
-   只是我们按功能区逐类累计，所以不必先压成一个 DF_weighted 再计算总潜力。
-2. 若 type_area 为 3 波段，则默认 band 顺序：
+1. DF follows the type-specific DF rules of Shi et al.;
+   accumulation is by functional type, so no DF_weighted is needed for the total.
+2. For 3-band type_area the band order is:
    band1=urban_residential, band2=industry, band3=public
-   rural = valid_area - sum(前三类)
-3. 时间口径：
-   - CF 文件名按 UTC 的 YYYYMMDDHH 解析
-   - type_area / valid_area 路径仍按北京时间(UTC+8) 的 month/rep_day 选目录
-   - 文件名小时仍使用 UTC 小时
-4. 与 CFphysical_1km_fromRadiation_bboxRoofTotal.py 类似，使用旬代表日目录逻辑；
-   但这里直接是技术潜力，不是 physical_rad。该脚本的时间映射逻辑本身可继续沿用。:contentReference[oaicite:2]{index=2}
+   rural = valid_area - sum(three types)
+3. Time basis:
+   - CF file names are parsed as UTC YYYYMMDDHH
+   - type_area / valid_area directories are selected by the Beijing-time (UTC+8) month/rep_day
+   - file-name hours are UTC hours
+4. The dekadal representative-day directory logic follows CFphysical_1km_fromRadiation_bboxRoofTotal.py,
+   applied here to technical potential instead of physical radiation.
 """
 
 from __future__ import annotations
@@ -90,47 +89,47 @@ from tqdm import tqdm
 YEAR_LOCAL = 2018
 UTC_OFFSET_HOURS = 8
 
-# -------- CF 输入（全国 1km）--------
-CF_DIR = r"K:\2.Statistic\Capacity\CF_maps"
+# -------- CF input (national, 1 km) --------
+CF_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Capacity/CF_maps')
 CF_GLOB = r"**\*.tif"
 CF_RESAMPLE_METHOD = "bilinear"   # nearest / bilinear
 
-# -------- 动态 type_area / valid_area（全国 1km）--------
-AREA_BASE_DIR_1KM = r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream\OverallArea"
+# -------- dynamic type_area / valid_area (national, 1 km) --------
+AREA_BASE_DIR_1KM = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v4_utc_EULUC4_GUB_use255_stream/OverallArea')
 
-# 这里指定 type_area 是 3 波段还是 4 波段
+# number of type_area bands (3 or 4)
 # "auto" / 3 / 4
 TYPE_AREA_BAND_MODE = 4
 
-# 当为 3 波段时，默认 band 顺序：
+# default band order for 3 bands:
 # 1=urban_residential, 2=industry, 3=public
 TYPE_AREA_3BAND_ORDER = ["urban_residential", "industry", "public"]
 
-# 当为 4 波段时，默认 band 顺序：
+# default band order for 4 bands:
 # 1=rural, 2=urban_residential, 3=industry, 4=public
 TYPE_AREA_4BAND_ORDER = ["rural", "urban_residential", "industry", "public"]
 
-# -------- 参考模板（全国 1km）--------
-REF_TIF = r"K:\2.Statistic\Shadows_fixed\ShadowResults_1km_truearea\ShadowMaskedSunRadiation_Both_v2_utc_EULUC\OverallArea\Annual\2018_roof_area_total.tif"
+# -------- reference template (national, 1 km) --------
+REF_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/Shadows_fixed/ShadowResults_1km_truearea/ShadowMaskedSunRadiation_Both_v2_utc_EULUC/OverallArea/Annual/2018_roof_area_total.tif')
 
 # -------- PF / FR / Hp --------
-PF_TIF = r"K:\3.Analysis\PV_Potential\rebuild_ByShi\PF\PF_aligned_shi2025_4820.tif"
-REBUILD_DIR = r"K:\3.Analysis\Comparison\Shi et.al.,2025\RebuildResults_v2"
+PF_TIF = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/rebuild_ByShi/PF/PF_aligned_shi2025_4820.tif')
+REBUILD_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/Comparison/Shi et.al.,2025/RebuildResults_v2')
 
-FR_RES_TIF = ""   # 可留空自动找
+FR_RES_TIF = ""   # empty for automatic search
 FR_PUB_TIF = ""
 FR_IND_TIF = ""
 FR_RUR_TIF = ""
 HP_TIF = ""
-DF_WEIGHTED_TIF = ""   # 可选，仅输出检查，不参与主计算
+DF_WEIGHTED_TIF = ""   # optional, checks only, not used in the main calculation
 
-# -------- 功率密度 --------
+# -------- power density --------
 POWER_DENSITY_KW_M2 = 0.168
 
-# -------- 输出目录 --------
-OUT_DIR = r"K:\3.Analysis_2024\PV_Potential\National_Ours_Dynamic_Technical_from_CF_TypeArea"
+# -------- output directory --------
+OUT_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis_2024/PV_Potential/National_Ours_Dynamic_Technical_from_CF_TypeArea')
 
-# -------- 其他 --------
+# -------- other --------
 OVERWRITE = True
 DT_REGEX = r"(\d{10})"
 DT_FORMAT = "%Y%m%d%H"
@@ -186,7 +185,7 @@ def type_path_for_utc_dt(dt_utc: datetime) -> str:
     month = dt_local.month
     rep = dekad_rep_day(dt_local.day)
     hh = dt_utc.hour
-    # 优先尝试 4band 命名，再尝试旧命名
+    # 4-band names first, then legacy names
     p1 = os.path.join(AREA_BASE_DIR_1KM, str(month), str(rep), f"{hh:02d}_type_area_4band.tif")
     if os.path.exists(p1):
         return p1
@@ -247,7 +246,7 @@ def ensure_match(path: str, ref: rasterio.DatasetReader, tag: str, resampling: R
 
 def ensure_match_multiband(path: str, ref: rasterio.DatasetReader, tag: str, out_dir: str) -> str:
     """
-    仅用于 type_area 多波段文件；默认 nearest。
+    For multi-band type_area files only; nearest by default.
     """
     with rasterio.open(path) as ds:
         if same_grid(ref, ds):
@@ -351,7 +350,7 @@ def build_df_maps(ref: rasterio.DatasetReader, out_dir: str):
     need = [fr_res, fr_pub, fr_ind, fr_rur, hp]
     missing = [p for p in need if (not p) or (not os.path.exists(p))]
     if missing:
-        raise FileNotFoundError("Missing FR/Hp inputs:\n" + "\n".join(map(str, missing)))
+        raise FileNotFoundError("Missing FR/Hp inputs:" "\n" + "\n".join(map(str, missing)))
 
     fr_res_u = ensure_match(fr_res, ref, "fr_res", Resampling.bilinear, out_dir)
     fr_pub_u = ensure_match(fr_pub, ref, "fr_pub", Resampling.bilinear, out_dir)
@@ -506,7 +505,7 @@ def read_type_area_dict_on_ref(type_path: str, valid_area: np.ndarray, ref: rast
         rural = np.where(rural > 0, rural, 0.0).astype(np.float32)
         out["rural"] = rural
 
-    # 再做一次上限约束，避免分类型和 > valid_area 太多
+    # upper-bound constraint so that the sum over types does not exceed valid_area by much
     sum_type = out["rural"] + out["urban_residential"] + out["industry"] + out["public"]
     over = sum_type > valid_area
     if np.any(over):
@@ -599,7 +598,7 @@ def main():
 
             # ---------- accumulate ----------
             for typ in TYPE_ORDER:
-                # 与南京脚本一致：CF × type_area × DF(type) × PF × power_density
+                # as in the Nanjing script: CF × type_area × DF(type) × PF × power_density
                 contrib = (CF * type_area[typ] * shared_factor[typ]).astype(np.float32)
                 annual_tech[typ] += contrib
 

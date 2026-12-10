@@ -1,0 +1,29 @@
+{
+  "prediction_dir": "test_predictions_floor",
+  "label_dir": "Label_bk0_nodata0",
+  "missing_pairs": [],
+  "micro_average": {
+    "raw": {
+      "cities": 20,
+      "valid_pixels": 10981640,
+      "RMSE_floors": 3.8280857516741555,
+      "MAE_floors": 2.27506309385071,
+      "Bias_floors": -0.34854001696132736,
+      "R2": 0.38598433413641475,
+      "RMSE_m": 11.484257255022467,
+      "MAE_m": 6.825189281552131,
+      "Bias_m": -1.0456200508839821
+    },
+    "rounded": {
+      "cities": 20,
+      "valid_pixels": 10981640,
+      "RMSE_floors": 3.8387523816564446,
+      "MAE_floors": 2.2559950062103655,
+      "Bias_floors": -0.3451716683482613,
+      "R2": 0.38255776372314587,
+      "RMSE_m": 11.516257144969334,
+      "MAE_m": 6.767985018631096,
+      "Bias_m": -1.0355150050447839
+    }
+  }
+}

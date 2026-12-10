@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-基于“城市行政区 + GUB建成区”划分核心区/非核心区，并统计静态法低估比例分布。
+Core/non-core zones from city administrative boundaries and GUB built-up areas, with distributions of static underestimation ratios.
 
-核心思想：
-1. 以 city.shp 中的 ct_name 作为“城市”分析单元；
-2. 以 GUB 建成区作为城市内部实际建成范围；
-3. 在每个城市的“行政区 ∩ GUB”范围内，按 1 km 像元建筑面积分位数划分核心区/非核心区；
-4. 以动态结果为分母、差异为分子，计算 ratio = diff / dynamic；
-5. 统计核心区/非核心区的分布、均值、中位数、分位数等。
+Method:
+1. ct_name in city.shp defines the city unit;
+2. GUB built-up areas define the built extent within each city;
+3. within administrative boundary ∩ GUB, core/non-core zones are defined by quantiles of 1 km building area;
+4. ratio = diff / dynamic, with the dynamic result as denominator;
+5. distributions, means, medians and quantiles are computed for core and non-core zones.
 
-注意：
-- 默认 diff = dynamic - static。若你的 diff_urban.tif 实际是 static - dynamic，请把 DIFF_SIGN 改为 -1。
-- 默认核心区阈值为城市内建筑面积第 70 百分位及以上像元（即前 30% 高密像元）。
+Notes:
+- default diff = dynamic - static; DIFF_SIGN = -1 if diff_urban.tif is static - dynamic.
+- default core threshold: pixels at or above the 70th percentile of building area within the city (top 30% density).
 """
 
 from __future__ import annotations
@@ -32,21 +32,21 @@ from shapely.ops import unary_union
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # =========================
-# 用户参数
+# parameters
 # =========================
-DIFF_PATH = r"K:\3.Analysis\PV_Potential\Physical\diff_urban.tif"
-DYNAMIC_PATH = r"K:\3.Analysis\PV_Potential\Physical\Ours_urban.tif"
-BUILDING_PATH = r"K:\2.Statistic\RoofArea\National_1km.tif"
-CITY_SHP = r"K:\1.SourceData\ShpRoIs\ChinaAdminDivisonSHP-master\3. City\city.shp"
-GUB_SHP = r"K:\1.SourceData\GUB2018\China\GUB_China_wgs84.shp"
-OUT_DIR = r"K:\3.Analysis\PV_Potential\Physical\core_noncore_admin_gub"
+DIFF_PATH = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/diff_urban.tif')
+DYNAMIC_PATH = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/Ours_urban.tif')
+BUILDING_PATH = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '2.Statistic/RoofArea/National_1km.tif')
+CITY_SHP = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/ShpRoIs/ChinaAdminDivisonSHP-master/3. City/city.shp')
+GUB_SHP = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '1.SourceData/GUB2018/China/GUB_China_wgs84.shp')
+OUT_DIR = os.path.join(os.environ.get('SHADE_DRIVE_K', os.environ.get('SHADE_DATA_ROOT', '.')), '3.Analysis/PV_Potential/Physical/core_noncore_admin_gub')
 
 CITY_NAME_FIELD = "ct_name"
-DIFF_SIGN = 1              # 1: diff = dynamic - static；-1: diff = static - dynamic
-CORE_PERCENTILE = 70.0     # 城市内部建筑面积 >= 此分位数定义为核心区
-MIN_VALID_PIXELS_CITY = 20 # 某城市最少有效像元数，小于则跳过
-MIN_VALID_PIXELS_ZONE = 5  # 某城市核心区/非核心区最少像元数，小于则不输出该城市该分区统计
-RATIO_MIN = -2.0           # 过滤极端异常值（仅用于统计，不改变原始tif）
+DIFF_SIGN = 1              # 1: diff = dynamic - static; -1: diff = static - dynamic
+CORE_PERCENTILE = 70.0     # building area >= this quantile within the city defines the core zone
+MIN_VALID_PIXELS_CITY = 20 # minimum valid pixels per city; cities below are skipped
+MIN_VALID_PIXELS_ZONE = 5  # minimum pixels per zone; zone statistics below are not reported
+RATIO_MIN = -2.0           # filter extreme values (statistics only; original tifs unchanged)
 RATIO_MAX = 2.0
 
 
@@ -72,11 +72,11 @@ def open_and_check_rasters():
     ref = ds_diff
     for ds in [ds_dyn, ds_bld]:
         if ds.width != ref.width or ds.height != ref.height:
-            raise ValueError("三个栅格的行列数不一致，请先重采样/对齐。")
+            raise ValueError("Row/column counts of the three rasters differ; resampling/alignment is required.")
         if ds.transform != ref.transform:
-            raise ValueError("三个栅格的 transform 不一致，请先重采样/对齐。")
+            raise ValueError("Transforms of the three rasters differ; resampling/alignment is required.")
         if ds.crs != ref.crs:
-            raise ValueError("三个栅格的 CRS 不一致，请先重投影/对齐。")
+            raise ValueError("CRSs of the three rasters differ; reprojection/alignment is required.")
     return ds_diff, ds_dyn, ds_bld
 
 
@@ -84,7 +84,7 @@ def read_vectors(target_crs):
     city = gpd.read_file(CITY_SHP)
     gub = gpd.read_file(GUB_SHP)
     if CITY_NAME_FIELD not in city.columns:
-        raise ValueError(f"城市边界 shp 中找不到字段: {CITY_NAME_FIELD}")
+        raise ValueError(f"Field not found in the city boundary shapefile: {CITY_NAME_FIELD}")
 
     city = city[[CITY_NAME_FIELD, "geometry"]].copy()
     city = city[city.geometry.notnull() & ~city.geometry.is_empty].copy()
@@ -103,7 +103,7 @@ def read_vectors(target_crs):
 
 
 def build_city_gub_map(city_gdf: gpd.GeoDataFrame, gub_gdf: gpd.GeoDataFrame) -> Dict[str, object]:
-    """为每个城市生成 city ∩ GUB 的并集几何。"""
+    """Union geometry of city ∩ GUB for each city."""
     res = {}
     sindex = gub_gdf.sindex
     for _, crow in city_gdf.iterrows():
@@ -137,10 +137,10 @@ def window_from_geom(ds: rasterio.DatasetReader, geom):
 def pixel_area_from_ds(ds: rasterio.DatasetReader) -> float:
     a = ds.transform.a
     e = ds.transform.e
-    # 优先假定投影坐标（m）
+    # projected coordinates (m) assumed first
     if ds.crs and ds.crs.is_projected:
         return abs(a * e)
-    # 若不是投影坐标，则退化为 1，后续直接把建筑面积本身作为“密度 proxy”使用
+    # for non-projected coordinates this falls back to 1, and building area itself is used as a density proxy
     return 1.0
 
 
@@ -174,7 +174,7 @@ def main():
 
     rows_city_zone: List[Dict] = []
     rows_summary: List[Dict] = []
-    zone_features = []  # 用于输出 zone tif，0无效、1非核心、2核心
+    zone_features = []  # zone tif: 0 invalid, 1 non-core, 2 core
     ratio_out = np.full((ds_diff.height, ds_diff.width), np.nan, dtype=np.float32)
     zone_out = np.zeros((ds_diff.height, ds_diff.width), dtype=np.uint8)
 
@@ -216,7 +216,7 @@ def main():
         if ratio_valid.sum() < MIN_VALID_PIXELS_CITY:
             continue
 
-        # 建筑密度：若建筑栅格本身就是面积，则归一化到像元面积；若CRS不是投影坐标，则退化为建筑面积本身的相对排序
+        # building density: building area normalized by pixel area; for non-projected CRSs, relative ranking of building area
         if pixel_area > 1:
             density = bld / pixel_area
         else:
@@ -252,7 +252,7 @@ def main():
         })
 
     if not rows_city_zone:
-        raise RuntimeError("没有统计到有效城市结果，请检查 shp 与栅格范围/投影/NoData 是否一致。")
+        raise RuntimeError("No valid city results; shapefile and raster extent/projection/NoData consistency should be checked.")
 
     df_city_zone = pd.DataFrame(rows_city_zone)
     df_city = pd.DataFrame(rows_summary)
@@ -260,13 +260,13 @@ def main():
     df_city_zone.to_csv(os.path.join(OUT_DIR, "core_noncore_city_stats.csv"), index=False, encoding="utf-8-sig")
     df_city.to_csv(os.path.join(OUT_DIR, "city_overview.csv"), index=False, encoding="utf-8-sig")
 
-    # 汇总到全国层面（按像元汇总，非按城市平均）
+    # national summary (pixel-based, not city averages)
     national_rows = []
     for label in ["noncore", "core"]:
         vals = []
         for _, r in df_city_zone[df_city_zone["group"] == label].iterrows():
             pass
-    # 直接从整幅 zone_out + ratio_out 重新汇总，更准确
+    # recomputed from the full zone_out + ratio_out rasters
     for label, code in [("noncore", 1), ("core", 2)]:
         vals = ratio_out[(zone_out == code) & np.isfinite(ratio_out)]
         s = summarize_values(vals, label)
@@ -274,7 +274,7 @@ def main():
         national_rows.append(s)
     pd.DataFrame(national_rows).to_csv(os.path.join(OUT_DIR, "core_noncore_national_summary.csv"), index=False, encoding="utf-8-sig")
 
-    # 输出抽样像元，便于箱线图/小提琴图，防止文件过大
+    # write a pixel sample for box/violin plots to limit file size
     sample_rows = []
     rng = np.random.default_rng(42)
     for label, code in [("noncore", 1), ("core", 2)]:
@@ -301,7 +301,7 @@ def main():
     with rasterio.open(os.path.join(OUT_DIR, "core_noncore_zone.tif"), "w", **meta_zone) as dst:
         dst.write(zone_out, 1)
 
-    print("完成：")
+    print("Done: ")
     print(os.path.join(OUT_DIR, "core_noncore_city_stats.csv"))
     print(os.path.join(OUT_DIR, "core_noncore_national_summary.csv"))
     print(os.path.join(OUT_DIR, "core_noncore_pixel_sample.csv"))
